@@ -1,8 +1,11 @@
 // Confere o site construído (_site/): ligações, fragmentos (#…) e ficheiros que existem, um só <h1>, título,
 // descrição e partilha em cada página, noindex na pré-visualização, nada de «undefined», a faixa do topo com o código
 // da primeira encomenda, o botão dos 5%, as opiniões, a frase e os vídeos da capa (pela ordem da Joyce) na página
-// inicial, as 4 horas nos cuidados, nada de 70%/30%, os produtos do cesto (loja.json), o Livro de Reclamações no
-// rodapé, o botão «Encomendar e pagar», nenhum telefone à vista e nenhuma das frases que a lei proíbe (legal-comum).
+// inicial, as 4 horas nos cuidados, nada de 70%/30%, «Conheça os nossos aromas» (a página e o rodapé), as velas de aroma
+// a 15,99 € (com a de frutos vermelhos e a de canela), as travessas a 500 ml, o Miminho de Natal (4,99 €, 80 ml), a
+// «mensagem especial» nas observações, os
+// produtos do cesto (loja.json), o Livro de Reclamações no rodapé, o botão «Encomendar e pagar», nenhum telefone à vista
+// e nenhuma das frases que a lei proíbe (legal-comum).
 // Corre depois de construir:  node scripts/testar.mjs [_site] [/base]   (--final: falha também com «[por confirmar]»)
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -26,7 +29,8 @@ const paginas = [];
     if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) paginas.push(f);
   }
 })(site);
-const esperadas = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 8;
+// início, loja, categorias, produtos e: aromas, cesto, encomenda, sobre, ajuda, contactos, termos, privacidade, 404
+const esperadas = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 9;
 if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas, há ${paginas.length}`);
 
 const existe = (href) => {
@@ -83,6 +87,15 @@ for (const f of paginas) {
   }
   if (/data-pagina="ajuda"/.test(h) && !texto.includes('mais de 4 horas seguidas')) falha(f, 'os cuidados não dizem as 4 horas seguidas');
   if (/\b70 ?%|\b30 ?% na entrega|momentos diferentes/.test(texto)) falha(f, 'pagar em duas vezes (70%/30%) saiu a pedido da Joyce');
+  // o que a Joyce pediu a 4 dez à noite: «Conheça os nossos aromas» no rodapé (e a página, com todos os aromas e a frase
+  // de cada um) e «alguma mensagem especial» no exemplo das observações (os brindes têm o exemplo deles)
+  if (!/href="[^"]*\/aromas\/">Conheça os nossos aromas</.test(h)) falha(f, 'o rodapé não tem «Conheça os nossos aromas»');
+  if (/data-pagina="aromas"/.test(h)) {
+    for (const a of catalogo.aromas) if (!h.includes(`<h2>${a.nome}</h2>`) || !a.descricao || !texto.includes(a.descricao)) falha(f, `falta o aroma ${a.nome} (com a frase dele)`);
+    if ((h.match(/<li class="aroma" /g) || []).length !== catalogo.aromas.length) falha(f, 'há aromas a mais ou a menos');
+  }
+  const exemplo = h.match(/name="obs"[^>]*placeholder="([^"]*)"/);
+  if (exemplo && !exemplo[1].startsWith('Ex.: a data do evento') && !exemplo[1].includes('alguma mensagem especial')) falha(f, 'o exemplo das observações não tem «alguma mensagem especial»');
   if (!/data-cesto-contador/.test(h)) falha(f, 'o cabeçalho não tem o contador do cesto');
   if (/data-pagina="encomenda"/.test(h) && !/Encomendar e pagar/.test(h)) falha(f, 'a encomenda não tem o botão «Encomendar e pagar»');
   if (/data-pagina="produto"/.test(h) && !/data-produto=/.test(h)) falha(f, 'a ficha não tem o formulário');
@@ -112,6 +125,18 @@ for (const p of catalogo.produtos) for (const f of p.fotos) if (!imagens[f]) fal
 for (const c of catalogo.categorias) if (!imagens[c.foto]) falha('content/produtos.json', `${c.id}: fotografia desconhecida ${c.foto}`);
 const fotosUsadas = new Map();
 for (const p of catalogo.produtos) for (const f of p.fotos) { if (fotosUsadas.has(f)) falha('content/produtos.json', `${f} em ${fotosUsadas.get(f)} e em ${p.id}`); fotosUsadas.set(f, p.id); }
+// as velas de aroma a 15,99 € (a Joyce, 4 dez), cada uma com o seu aroma, e lá estão a de frutos vermelhos e a de canela;
+// as travessas coração são sempre de 500 ml
+const velasDeAroma = catalogo.produtos.filter((p) => p.categoria === 'aromas');
+for (const p of velasDeAroma) {
+  if (p.preco !== 15.99) falha('content/produtos.json', `${p.id}: as velas de aroma são a 15,99 €`);
+  if (!catalogo.aromas.some((a) => a.id === p.aroma)) falha('content/produtos.json', `${p.id}: sem aroma (ou um aroma que não existe)`);
+}
+for (const id of ['frutos-vermelhos', 'energia-de-canela']) if (!velasDeAroma.some((p) => p.id === id)) falha('content/produtos.json', `falta a vela de aroma ${id}`);
+for (const p of catalogo.produtos) if (/^Travessa coração/.test(p.nome) && p.tamanho !== '500 ml') falha('content/produtos.json', `${p.id}: a travessa coração é sempre de 500 ml`);
+// a vela de Natal da educadora passou a «Miminho de Natal», a 4,99 € e com 80 ml (a Joyce, 4 dez 19:33 e 19:41)
+const miminho = catalogo.produtos.find((p) => p.id === 'miminho-de-natal');
+if (!miminho || miminho.nome !== 'Miminho de Natal' || miminho.preco !== 4.99 || miminho.tamanho !== '80 ml' || !/^O miminho ideal para ti/.test(miminho.frase)) falha('content/produtos.json', 'o Miminho de Natal não está como a Joyce pediu (nome, 4,99 €, 80 ml, a descrição dela)');
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.slice(0, 60).join('\n')); process.exit(1); }
 console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, partilhas, noindex, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos`);

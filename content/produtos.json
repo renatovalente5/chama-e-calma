@@ -74,35 +74,57 @@
  "aromas": [
   {
    "id": "alecrim",
-   "nome": "Alecrim"
+   "nome": "Alecrim",
+   "descricao": "Fresco e verde, a lembrar o jardim.",
+   "cor": "#93a57f"
   },
   {
    "id": "baunilha",
-   "nome": "Baunilha"
+   "nome": "Baunilha",
+   "descricao": "Suave e cremosa. Para a pessoa doce, que está sempre lá para os outros.",
+   "cor": "#ead6ad"
   },
   {
    "id": "canela",
-   "nome": "Canela"
+   "nome": "Canela",
+   "descricao": "Quente e especiada. Para a pessoa intensa, cheia de personalidade.",
+   "cor": "#b47544"
   },
   {
    "id": "baunilha-canela",
-   "nome": "Baunilha e canela"
+   "nome": "Baunilha e canela",
+   "descricao": "O quente da canela com o doce da baunilha.",
+   "cor": "#ead6ad #b47544"
   },
   {
    "id": "canela-maca",
-   "nome": "Canela e maçã"
+   "nome": "Canela e maçã",
+   "descricao": "A canela quente com a doçura da maçã.",
+   "cor": "#b47544 #c4463f"
   },
   {
    "id": "coco",
-   "nome": "Coco"
+   "nome": "Coco",
+   "descricao": "Doce e quente. Para a pessoa leve, que traz energia de verão.",
+   "cor": "#f1e9dc"
   },
   {
    "id": "eucalipto",
-   "nome": "Eucalipto"
+   "nome": "Eucalipto",
+   "descricao": "Fresco e limpo, para respirar fundo.",
+   "cor": "#86aba3"
+  },
+  {
+   "id": "frutos-vermelhos",
+   "nome": "Frutos vermelhos",
+   "descricao": "Doce e frutado. Para a pessoa vibrante, cheia de energia.",
+   "cor": "#b2343f"
   },
   {
    "id": "lavanda",
-   "nome": "Lavanda"
+   "nome": "Lavanda",
+   "descricao": "Floral e suave. Para a pessoa calma, que transmite paz.",
+   "cor": "#b9a6d3"
   }
  ],
  "cores": [
@@ -283,17 +305,18 @@
    ]
   },
   {
-   "id": "vela-de-natal-educadora",
-   "nome": "Vela de Natal para a educadora",
+   "id": "miminho-de-natal",
+   "nome": "Miminho de Natal",
    "categoria": "natal",
    "ocasioes": [
     "educadores"
    ],
-   "preco": 8.99,
-   "frase": "Vela branca com boneco de gengibre, coração e o nome em cera, com um cartão de Natal.",
+   "preco": 4.99,
+   "frase": "O miminho ideal para ti que queres deixar uma lembrancinha a todos (que são muitos) sem exceder o orçamento.",
+   "tamanho": "80 ml",
    "aromas": true,
    "texto": {
-    "rotulo": "Nome da educadora",
+    "rotulo": "Nome",
     "max": 12,
     "obrigatorio": true,
     "exemplo": "Ex.: Sofia"
@@ -503,6 +526,7 @@
    ],
    "preco": 34.99,
    "frase": "Travessa em forma de coração, com cera de cor, uma flor ou uma borboleta e «Melhor Mãe» em letras de cera.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "rosa",
@@ -534,6 +558,7 @@
    ],
    "preco": 34.99,
    "frase": "Travessa em forma de coração com flores de cera e o nome da equipa ou da pessoa.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "branco",
@@ -596,6 +621,7 @@
    ],
    "preco": 34.99,
    "frase": "Travessa em forma de coração com uma flor ou uma borboleta de cera e um nome ou uma frase.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "branco",
@@ -682,6 +708,7 @@
    ],
    "preco": 34.99,
    "frase": "Travessa em forma de coração com flores e corações de cera, a idade e o nome.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "rosa",
@@ -712,6 +739,7 @@
    ],
    "preco": 34.99,
    "frase": "Mãos dadas em cera, rosinhas e corações, com os nomes, a data ou os anos de casamento.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "branco",
@@ -741,6 +769,7 @@
    ],
    "preco": 34.99,
    "frase": "Travessa em forma de coração com uma flor ou rosinhas de cera e os nomes do casal ou da família.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "branco",
@@ -770,6 +799,7 @@
    ],
    "preco": 34.99,
    "frase": "Cera cor-de-rosa, um coração de rosas ou mãos dadas, os anos juntos e «Te amo» em letras de cera.",
+   "tamanho": "500 ml",
    "aromas": true,
    "cores": [
     "rosa",
@@ -1128,8 +1158,9 @@
    "id": "leveza-de-baunilha",
    "nome": "Leveza de Baunilha",
    "categoria": "aromas",
+   "aroma": "baunilha",
    "ocasioes": [],
-   "preco": 14.5,
+   "preco": 15.99,
    "frase": "Aroma a baunilha, suave e doce.",
    "tamanho": "180 ml",
    "aromas": false,
@@ -1142,8 +1173,9 @@
    "id": "doce-de-coco",
    "nome": "Doce de Coco",
    "categoria": "aromas",
+   "aroma": "coco",
    "ocasioes": [],
-   "preco": 14.5,
+   "preco": 15.99,
    "frase": "Aroma a coco, doce e quente.",
    "tamanho": "180 ml",
    "aromas": false,
@@ -1156,8 +1188,9 @@
    "id": "calma-de-lavanda",
    "nome": "Calma de Lavanda",
    "categoria": "aromas",
+   "aroma": "lavanda",
    "ocasioes": [],
-   "preco": 14.5,
+   "preco": 15.99,
    "frase": "Aroma a lavanda, para os fins de dia calmos.",
    "tamanho": "180 ml",
    "aromas": false,
@@ -1171,8 +1204,9 @@
    "id": "frescor-de-eucalipto",
    "nome": "Frescor de Eucalipto",
    "categoria": "aromas",
+   "aroma": "eucalipto",
    "ocasioes": [],
-   "preco": 14.5,
+   "preco": 15.99,
    "frase": "Aroma a eucalipto, fresco e limpo.",
    "tamanho": "180 ml",
    "aromas": false,
@@ -1185,14 +1219,46 @@
    "id": "memoria-de-alecrim",
    "nome": "Memória de Alecrim",
    "categoria": "aromas",
+   "aroma": "alecrim",
    "ocasioes": [],
-   "preco": 14.5,
+   "preco": 15.99,
    "frase": "Aroma a alecrim, fresco e verde.",
    "tamanho": "180 ml",
    "aromas": false,
    "observacoes": false,
    "fotos": [
     "memoria-de-alecrim-1"
+   ]
+  },
+  {
+   "id": "energia-de-canela",
+   "nome": "Energia de Canela",
+   "categoria": "aromas",
+   "aroma": "canela",
+   "ocasioes": [],
+   "preco": 15.99,
+   "frase": "Aroma a canela, quente e especiado.",
+   "tamanho": "180 ml",
+   "aromas": false,
+   "observacoes": false,
+   "fotos": [
+    "energia-de-canela-1",
+    "energia-de-canela-2"
+   ]
+  },
+  {
+   "id": "frutos-vermelhos",
+   "nome": "Frutos Vermelhos",
+   "categoria": "aromas",
+   "aroma": "frutos-vermelhos",
+   "ocasioes": [],
+   "preco": 15.99,
+   "frase": "Aroma a frutos vermelhos, doce e frutado.",
+   "tamanho": "180 ml",
+   "aromas": false,
+   "observacoes": false,
+   "fotos": [
+    "frutos-vermelhos-1"
    ]
   }
  ]

@@ -36,7 +36,11 @@
   function carregarLoja() {
     if (loja) return Promise.resolve(loja);
     return fetch(BASE + '/loja.json').then(function (r) { return r.json(); }).then(function (j) {
-      loja = j; loja.porId = {}; j.produtos.forEach(function (p) { loja.porId[p.id] = p; }); return loja;
+      loja = j; loja.porId = {}; j.produtos.forEach(function (p) { loja.porId[p.id] = p; });
+      // um produto que saiu da loja (ou mudou de endereço) sai também do cesto, para o contador não o contar
+      var l = ler(), limpa = l.filter(function (i) { return loja.porId[i.id]; });
+      if (limpa.length !== l.length) gravar(limpa);
+      return loja;
     });
   }
   /** O desconto de quantidade: contam as unidades da encomenda toda; vale o maior escalão atingido. */
@@ -447,4 +451,6 @@
   setasDasFilas();
 
   contar();
+  // com coisas no cesto, as outras páginas também confirmam que ainda existem (o cesto e a encomenda já o fazem)
+  if (!C && !E && ler().length) carregarLoja().catch(function () {});
 })();

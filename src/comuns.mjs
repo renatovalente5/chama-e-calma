@@ -1,14 +1,41 @@
 // As páginas comuns do site (o aspeto vem do CSS): a cabeça das páginas,
 // o cesto, a encomenda, a ajuda, os contactos, as legais, a 404 e a galeria da ficha.
-import { CFG, esc, url, icone, foto } from './util.mjs';
-import { QUEM, AJUDA, CONTACTOS, ERRO, NOTA_PREVIA, canalHtml } from './conteudo.mjs';
+import { CFG, esc, url, icone, foto, AROMAS, produtos, urlProduto, precoTexto } from './util.mjs';
+import { QUEM, AJUDA, CONTACTOS, ERRO, NOTA_PREVIA, PAGINA_AROMAS, canalHtml } from './conteudo.mjs';
 import { miolosDoCesto, miolosDaEncomenda, fotosDoProduto } from './partes.mjs';
 
-export function cabecaDePagina(titulo, frase, { classe = '' } = {}) {
+/** A cabeça de uma página: o título, a frase e, se houver, uma ligação com seta ({ href, t }). */
+export function cabecaDePagina(titulo, frase, { classe = '', ligacao = null } = {}) {
   return `<header class="pagina-cab contentor${classe ? ' ' + classe : ''}">
   <h1>${esc(titulo)}</h1>
   ${frase ? `<p>${esc(frase)}</p>` : ''}
+  ${ligacao ? `<a class="ligacao-seta" href="${ligacao.href}">${esc(ligacao.t)} ${icone('seta')}</a>` : ''}
 </header>`;
+}
+
+/** «Conheça os nossos aromas»: cada aroma com a sua cor, a frase curta e, quando há, a vela de aroma dele. As misturas
+ *  levam as duas cores («#cor1 #cor2» no catálogo). */
+export function aromas() {
+  const fundo = (cor) => {
+    const c = String(cor || '').split(/\s+/).filter(Boolean);
+    return c.length > 1 ? `linear-gradient(135deg, ${c[0]} 50%, ${c[1]} 50%)` : c[0] || 'var(--suave)';
+  };
+  return `${cabecaDePagina(PAGINA_AROMAS.titulo, PAGINA_AROMAS.frase)}
+<div class="aromas contentor">
+  <ul class="aromas__lista">
+    ${AROMAS.map((a) => {
+    const vela = produtos.find((p) => p.aroma === a.id);
+    return `<li class="aroma" id="${esc(a.id)}">
+      <span class="aroma__cor" style="--cor:${esc(fundo(a.cor))}" aria-hidden="true"></span>
+      <div class="aroma__texto">
+        <h2>${esc(a.nome)}</h2>
+        ${a.descricao ? `<p>${esc(a.descricao)}</p>` : ''}
+        ${vela ? `<a class="ligacao-seta" href="${urlProduto(vela)}">Ver a vela · ${precoTexto(vela)} ${icone('seta')}</a>` : ''}
+      </div>
+    </li>`;
+  }).join('\n    ')}
+  </ul>
+</div>`;
 }
 
 export const cesto = () => `${cabecaDePagina('Cesto', '')}

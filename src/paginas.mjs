@@ -1,6 +1,6 @@
 // A lista das páginas do site (o corpo de cada uma vem do src/a.mjs).
 import { MARCA, produtos, categorias, categoria, jpgDe, IMAGENS, absoluto } from './util.mjs';
-import { TERMOS, PRIVACIDADE, AJUDA, CONTACTOS, QUEM } from './conteudo.mjs';
+import { TERMOS, PRIVACIDADE, AJUDA, CONTACTOS, QUEM, PAGINA_AROMAS } from './conteudo.mjs';
 import { ldInicio } from './layout.mjs';
 import { lojaJson } from './partes.mjs';
 
@@ -39,6 +39,10 @@ export function listaDePaginas(v) {
       ld: [ld, migalhas([['Início', '/'], ['Loja', '/loja/'], [c.nome, `/loja/${c.id}/`], [p.nome, `/produto/${p.id}/`]])],
     });
   }
+  L.push({
+    id: 'aromas', caminho: '/aromas/', titulo: PAGINA_AROMAS.titulo, corpo: v.aromas(), descricao: PAGINA_AROMAS.descricao,
+    ld: [migalhas([['Início', '/'], [PAGINA_AROMAS.titulo, '/aromas/']])],
+  });
   L.push({ id: 'cesto', caminho: '/cesto/', titulo: 'Cesto', corpo: v.cesto(), indexar: false, descricao: 'As velas que escolheu, com as personalizações.' });
   L.push({ id: 'encomenda', caminho: '/encomenda/', titulo: 'Encomenda', corpo: v.encomenda(), indexar: false, descricao: 'Os seus dados, a entrega e o pagamento.' });
   L.push({ id: 'sobre', caminho: '/sobre/', titulo: 'Sobre', corpo: v.sobre(), descricao: `${QUEM.titulo} ${QUEM.texto[0]}` });

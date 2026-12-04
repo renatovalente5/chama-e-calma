@@ -164,6 +164,15 @@ ${MARCA.quantidade.map((d) => `  <li><strong>${esc(d.texto)}</strong> <b>${d.per
   ],
 };
 
+// ——— «Conheça os nossos aromas» (a Joyce pediu-a a 4 dez, com este nome: no rodapé, ao lado das velas de aroma) ———
+// As frases de cada aroma estão em content/produtos.json → aromas (várias são do Instagram dela, as «personalidades dos
+// aromas»); ela vai escrever as dela.
+export const PAGINA_AROMAS = {
+  titulo: 'Conheça os nossos aromas',
+  frase: 'Os aromas que pode escolher para a sua vela.',
+  descricao: 'Os aromas das velas de cera de soja da Chama & Calma: alecrim, baunilha, canela, coco, eucalipto, frutos vermelhos, lavanda e as misturas.',
+};
+
 // ——— Contactos ———
 export const CONTACTOS = {
   titulo: 'Contactos',

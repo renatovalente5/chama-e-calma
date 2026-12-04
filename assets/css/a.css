@@ -231,6 +231,19 @@ body { font-size: 15.5px; }
 .erro h1 { font-size: var(--t-h1); }
 .erro p { color: var(--tinta-2); }
 
+/* ——— «Conheça os nossos aromas» (a Joyce pediu-a a 4 dez): um cartão por aroma, com a cor dele (as misturas, duas) ——— */
+.pagina-cab .ligacao-seta { justify-self: start; margin-top: 6px; }
+.aromas { padding-bottom: var(--seccao); }
+.aromas__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .aromas__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1000px) { .aromas__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.aroma { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 22px 24px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); }
+.aroma__cor { width: 44px; height: 44px; border-radius: 50%; background: var(--cor); box-shadow: inset 0 0 0 1px rgba(42, 26, 22, .1); }
+.aroma__texto { display: grid; gap: 6px; justify-items: start; }
+.aroma h2 { font-size: 1.2rem; line-height: 1.25; padding-top: 9px; }
+.aroma p { color: var(--tinta-2); font-size: .95rem; }
+.aroma .ligacao-seta { margin-top: 6px; font-size: .9rem; }
+
 /* ——— rodapé vinho ——— */
 .rodape { background: var(--marca); color: #e3cdb9; margin-top: auto; font-size: .925rem; }
 .rodape a { color: #f3e6d6; text-decoration: none; }

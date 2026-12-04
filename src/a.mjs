@@ -7,12 +7,12 @@ import {
   MARCA, ANO, esc, url, foto, icone, logotipo, video, posterUrl, VIDEOS, categorias, produtosDe, destaques, preco, urlCategoria,
   OPINIOES, fora, instagramUrl,
 } from './util.mjs';
-import { FAIXA, INICIO, GARANTIAS, QUEM, livro, redesHtml } from './conteudo.mjs';
+import { FAIXA, INICIO, GARANTIAS, QUEM, PAGINA_AROMAS, livro, redesHtml } from './conteudo.mjs';
 import {
   cartaoProduto, cartaoCategoria, separadores, filtroOcasioes, grelhaProdutos, formularioProduto, etiqueta, navHtml,
   cestoLigacao, menuBotao, gaveta, migalhasProduto, rodapeColunas,
 } from './partes.mjs';
-import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria } from './comuns.mjs';
+import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria, aromas } from './comuns.mjs';
 
 // A ordem que a Joyce pediu (4 dez): o coco com 2 pavios (o escuro, por baixo do título; no telemóvel é o único), a cera
 // a verter e a vela das margaridas.
@@ -132,7 +132,9 @@ ${opinioes()}
 }
 
 function loja(c) {
-  return `${cabecaDePagina(c ? c.nome : 'Loja', c ? c.frase : 'Velas feitas à mão em cera de soja: para oferecer, para eventos e para casa.')}
+  // nas velas de aroma, a ligação para «Conheça os nossos aromas»
+  const ligacao = c?.id === 'aromas' ? { href: url('/aromas/'), t: PAGINA_AROMAS.titulo } : null;
+  return `${cabecaDePagina(c ? c.nome : 'Loja', c ? c.frase : 'Velas feitas à mão em cera de soja: para oferecer, para eventos e para casa.', { ligacao })}
 <div class="loja contentor">
   ${separadores(c)}
   <div class="loja__painel" data-painel-loja>
@@ -172,5 +174,5 @@ export const variante = {
   fontes: ['montserrat.woff2'],
   cabecalho, rodape,
   preloadInicio: () => (capaVideos()[0] ? [`<link rel="preload" as="image" href="${posterUrl(capaVideos()[0])}" fetchpriority="high">`] : []),
-  inicio, loja, produto, cesto, encomenda, sobre, ajuda, contactos, legal, erro,
+  inicio, loja, produto, cesto, encomenda, sobre, ajuda, contactos, legal, erro, aromas,
 };

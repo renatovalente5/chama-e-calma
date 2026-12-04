@@ -332,6 +332,24 @@
    1080
   ]
  },
+ "energia-de-canela-1": {
+  "w": 936,
+  "h": 1170,
+  "larguras": [
+   360,
+   720,
+   936
+  ]
+ },
+ "energia-de-canela-2": {
+  "w": 1000,
+  "h": 1250,
+  "larguras": [
+   360,
+   720,
+   1000
+  ]
+ },
  "feliz-natal-gengibre-1": {
   "w": 1080,
   "h": 1350,
@@ -419,6 +437,15 @@
   "larguras": [
    360,
    674
+  ]
+ },
+ "frutos-vermelhos-1": {
+  "w": 1073,
+  "h": 1341,
+  "larguras": [
+   360,
+   720,
+   1073
   ]
  },
  "joyce": {

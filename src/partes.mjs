@@ -7,7 +7,7 @@ import {
 } from './util.mjs';
 import {
   LINHAS_DA_FICHA, NOTA_OBSERVACOES, ENTREGAS, PAGAMENTOS, AVISO_PERSONALIZADO, BOTAO_ENCOMENDA, pagamentosTexto,
-  PRAZO_ATE, PRAZO_CURTO, PRAZO_MAIS, descontosQuantidadeTexto,
+  PRAZO_ATE, PRAZO_CURTO, PRAZO_MAIS, descontosQuantidadeTexto, PAGINA_AROMAS,
 } from './conteudo.mjs';
 
 /** As linhas por baixo do botão da ficha; nos brindes, também o desconto de quantidade. */
@@ -103,7 +103,7 @@ export function formularioProduto(p, { classe = 'compra' } = {}) {
     </fieldset>` : '';
   const obs = p.observacoes === false ? '' : `<label class="campo">
       <span class="campo__rotulo">Observações <span class="opcional">(opcional)</span></span>
-      <textarea name="obs" rows="2" maxlength="300" placeholder="${esc(p.categoria === 'brindes' ? 'Ex.: a data do evento, as cores da festa…' : 'Ex.: outra cor, uma data…')}"></textarea>
+      <textarea name="obs" rows="2" maxlength="300" placeholder="${esc(p.categoria === 'brindes' ? 'Ex.: a data do evento, as cores da festa…' : 'Ex.: outra cor, uma data, alguma mensagem especial…')}"></textarea>
       <span class="campo__ajuda">${esc(NOTA_OBSERVACOES)}</span>
     </label>`;
   const min = p.minimo || 1;
@@ -286,11 +286,12 @@ export const migalhasProduto = (p) => {
   return migalhasHtml([['Início', url('/')], ['Loja', url('/loja/')], [c.nome, urlCategoria(c)], [p.nome, '']]);
 };
 
-/** As colunas do rodapé: a loja, a ajuda e as encomendas (por onde, entregas, pagamento). */
+/** As colunas do rodapé: a loja (com «Conheça os nossos aromas», que a Joyce pediu a 4 dez), a ajuda e as encomendas
+ *  (por onde, entregas, pagamento). */
 export function rodapeColunas({ classe = 'rodape' } = {}) {
   return `<div class="${classe}__col">
       <h2 class="${classe}__titulo">Loja</h2>
-      <ul>${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul>
+      <ul>${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}<li><a href="${url('/aromas/')}">${esc(PAGINA_AROMAS.titulo)}</a></li></ul>
     </div>
     <div class="${classe}__col">
       <h2 class="${classe}__titulo">Ajuda</h2>
