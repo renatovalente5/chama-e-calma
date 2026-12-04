@@ -7,7 +7,13 @@ import {
 } from './util.mjs';
 import {
   LINHAS_DA_FICHA, NOTA_OBSERVACOES, ENTREGAS, PAGAMENTOS, AVISO_PERSONALIZADO, BOTAO_ENCOMENDA, pagamentosTexto,
+  PRAZO_ATE, PRAZO_CURTO, PRAZO_MAIS, descontosQuantidadeTexto,
 } from './conteudo.mjs';
+
+/** As linhas por baixo do botão da ficha; nos brindes, também o desconto de quantidade. */
+const linhasDaFicha = (p) => (p.categoria === 'brindes'
+  ? [...LINHAS_DA_FICHA, { icone: 'percentagem', html: `Desconto de quantidade: ${esc(descontosQuantidadeTexto())}` }]
+  : LINHAS_DA_FICHA);
 
 export const SIZES_CARTAO = '(min-width: 1100px) 24vw, (min-width: 700px) 31vw, 46vw';
 
@@ -116,7 +122,7 @@ export function formularioProduto(p, { classe = 'compra' } = {}) {
   </div>
   <p class="${classe}__feito" data-juntado hidden role="status">${icone('certo')} <span>Está no cesto.</span> <a href="${url('/cesto/')}">Ver o cesto</a></p>
   <ul class="${classe}__linhas">
-    ${LINHAS_DA_FICHA.map((l) => `<li>${icone(l.icone)}<span>${l.html}</span></li>`).join('\n    ')}
+    ${linhasDaFicha(p).map((l) => `<li>${icone(l.icone)}<span>${l.html}</span></li>`).join('\n    ')}
   </ul>
 </form>`;
 }
@@ -132,6 +138,7 @@ export function miolosDoCesto({ classe = 'cesto' } = {}) {
   <div class="${classe}__resumo" data-cesto-resumo hidden>
     <dl class="totais">
       <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+      <div data-linha-quantidade hidden><dt data-quantidade-rotulo>Desconto de quantidade</dt><dd data-desconto-quantidade></dd></div>
       <div class="totais__nota"><dt>Portes</dt><dd>No passo seguinte</dd></div>
     </dl>
     <a class="botao botao--principal botao--largo" href="${url('/encomenda/')}">${icone('cadeado')}<span>Finalizar encomenda</span></a>
@@ -194,10 +201,11 @@ export function miolosDaEncomenda({ classe = 'encomenda' } = {}) {
       </div>
       <dl class="totais">
         <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
-        <div data-linha-desconto hidden><dt>Desconto</dt><dd data-desconto></dd></div>
+        <div data-linha-desconto hidden><dt data-desconto-rotulo>Desconto</dt><dd data-desconto></dd></div>
         <div><dt>Portes</dt><dd data-portes></dd></div>
         <div class="totais__total"><dt>Total</dt><dd data-total></dd></div>
       </dl>
+      <p class="${classe}__aviso" data-prazo>${icone('relogio')} <span data-prazo-texto>${esc(PRAZO_CURTO)}.</span></p>
       <p class="${classe}__aviso" data-aviso-personalizado hidden>${icone('info')} <span>${esc(AVISO_PERSONALIZADO.replace(' (pode ver as condições).', ''))} (<a href="${url('/termos/#livre-resolucao')}">condições</a>).</span></p>
       <button class="botao botao--principal botao--largo" type="submit">${icone('cadeado')}<span>${esc(BOTAO_ENCOMENDA)}</span></button>
       <p class="${classe}__legal">Pode ver os <a href="${url('/termos/')}">termos e condições</a> e a <a href="${url('/privacidade/')}">política de privacidade</a>.</p>
@@ -224,6 +232,9 @@ export function lojaJson() {
     cores: Object.fromEntries(CORES.map((c) => [c.id, c.nome])),
     entregas: ENTREGAS,
     desconto: MARCA.desconto,
+    // contam as unidades da encomenda toda; não se somam ao código: fica o maior
+    quantidade: MARCA.quantidade,
+    prazo: { unidades: MARCA.prazos.unidades, curto: `${PRAZO_CURTO}.`, longo: `${PRAZO_MAIS}.` },
   };
 }
 
@@ -295,7 +306,7 @@ export function rodapeColunas({ classe = 'rodape' } = {}) {
     <div class="${classe}__col ${classe}__col--encomendas">
       <h2 class="${classe}__titulo">Encomendas</h2>
       <ul class="${classe}__info">
-        <li>${icone('relogio')}<span>Feitas em ${esc(MARCA.producao)}</span></li>
+        <li>${icone('relogio')}<span>${esc(PRAZO_ATE)}</span></li>
         <li>${icone('carrinha')}<span>CTT para Portugal continental ou em mão na Linha de Sintra</span></li>
         <li>${icone('cadeado')}<span>${esc(pagamentosTexto())}</span></li>
       </ul>

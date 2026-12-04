@@ -125,6 +125,7 @@ const t = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="
 const ICONES = {
   saco: `<path d="M5.5 8.5h13l-1 10.6a1.6 1.6 0 0 1-1.6 1.4H8.1a1.6 1.6 0 0 1-1.6-1.4z" ${t}/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" ${t}/>`,
   menu: `<path d="M4 8h16M4 16h16" ${t}/>`,
+  percentagem: `<path d="M18.5 5.5l-13 13" ${t}/><circle cx="7.5" cy="7.5" r="2.3" ${t}/><circle cx="16.5" cy="16.5" r="2.3" ${t}/>`,
   fechar: `<path d="M6 6l12 12M18 6L6 18" ${t}/>`,
   seta: `<path d="M5 12h14M13 6l6 6-6 6" ${t}/>`,
   setaEsq: `<path d="M19 12H5M11 6l-6 6 6 6" ${t}/>`,

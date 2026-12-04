@@ -39,6 +39,14 @@
       loja = j; loja.porId = {}; j.produtos.forEach(function (p) { loja.porId[p.id] = p; }); return loja;
     });
   }
+  /** O desconto de quantidade: contam as unidades da encomenda toda; vale o maior escalão atingido. */
+  function porQuantidade(l) {
+    var u = l.reduce(function (s, i) { return s + i.qtd; }, 0);
+    var d = (loja.quantidade || []).filter(function (x) { return u >= x.min; }).pop();
+    return { unidades: u, percentagem: d ? d.percentagem : 0 };
+  }
+  /** pct % de um valor em euros, arredondado ao cêntimo (as contas fazem-se em cêntimos). */
+  function parte(v, pct) { return Math.round(Math.round(v * 100) * pct / 100) / 100; }
   /** As escolhas de uma linha do cesto, em texto («Nome: Maria · Bege · Lavanda»). */
   function escolhas(i) {
     var partes = [];
@@ -161,6 +169,12 @@
       }).join('');
       var soma = l.reduce(function (s, i) { return s + loja.porId[i.id].preco * i.qtd; }, 0);
       $$('[data-subtotal]', C).forEach(function (d) { d.textContent = euros(soma); });
+      var q = porQuantidade(l), dq = parte(soma, q.percentagem), lq = $('[data-linha-quantidade]', C);
+      if (lq) {
+        lq.hidden = !dq;
+        $('[data-quantidade-rotulo]', C).textContent = 'Desconto de quantidade (' + q.percentagem + '%)';
+        $('[data-desconto-quantidade]', C).textContent = '−' + euros(dq);
+      }
     };
     C.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-k-mais],[data-k-menos],[data-k-tirar]');
@@ -195,10 +209,15 @@
       }).join('');
       var soma = l.reduce(function (s, i) { return s + loja.porId[i.id].preco * i.qtd; }, 0);
       var ent = loja.entregas.find(function (x) { return x.id === (E.elements.entrega.value || loja.entregas[0].id); }) || loja.entregas[0];
-      var desc = codigoOk ? Math.round(soma * loja.desconto.percentagem) / 100 : 0;
+      // os descontos não se somam: fica o maior (o de quantidade ou o do código)
+      var q = porQuantidade(l), pc = codigoOk ? loja.desconto.percentagem : 0, pct = Math.max(pc, q.percentagem);
+      var desc = parte(soma, pct);
       $('[data-subtotal]', E).textContent = euros(soma);
       $('[data-linha-desconto]', E).hidden = !desc;
+      $('[data-desconto-rotulo]', E).textContent = (pc > q.percentagem ? 'Código ' + loja.desconto.codigo : 'Desconto de quantidade') + ' (' + pct + '%)';
       $('[data-desconto]', E).textContent = '−' + euros(desc);
+      var pz = $('[data-prazo-texto]', E);
+      if (pz && loja.prazo) pz.textContent = q.unidades > loja.prazo.unidades ? loja.prazo.longo : loja.prazo.curto;
       $('[data-portes]', E).textContent = ent.preco ? euros(ent.preco) : 'Grátis';
       $('[data-total]', E).textContent = euros(soma - desc + ent.preco);
       $('[data-aviso-personalizado]', E).hidden = !l.some(function (i) { return loja.porId[i.id].personalizado; });
@@ -214,7 +233,10 @@
     $('[data-aplicar-codigo]', E).addEventListener('click', function () {
       var c = (E.elements.codigo.value || '').trim().toUpperCase();
       codigoOk = !!c && c === String(loja.desconto.codigo).toUpperCase();
-      estado.textContent = !c ? frase : codigoOk ? 'Código aplicado: ' + loja.desconto.percentagem + '% de desconto.' : 'Este código não existe.';
+      var qp = porQuantidade(ler().filter(function (i) { return loja.porId[i.id]; })).percentagem;
+      estado.textContent = !c ? frase : !codigoOk ? 'Este código não existe.'
+        : qp >= loja.desconto.percentagem ? 'Os descontos não se somam: fica o de quantidade, de ' + qp + '%.'
+        : 'Código aplicado: ' + loja.desconto.percentagem + '% de desconto.';
       estado.classList.toggle('erro', !!c && !codigoOk);
       calcular();
     });

@@ -23,6 +23,19 @@ export const identificacao = () => `<ul class="identificacao">
 export const livro = () => livroReclamacoes({ variante: 'discreto' });
 export { BOTAO_ENCOMENDA };
 
+// ——— Prazos e descontos de quantidade (da Joyce, 4 dez 2026) ———
+const PZ = MARCA.prazos;
+export const PRAZO_CURTO = `Envio ou entrega em até ${PZ.ate}`;
+export const PRAZO_ATE = `Até ${PZ.unidades} unidades: envio ou entrega em até ${PZ.ate}`;
+export const PRAZO_MAIS = `Mais de ${PZ.unidades} unidades: entrega prevista em ${PZ.mais}`;
+const minusc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+/** «5% acima de 30 unidades, 10% acima de 50 e 15% a partir de 100». */
+export const descontosQuantidadeTexto = () => {
+  const t = MARCA.quantidade.map((d, i) => `${d.percentagem}% ${minusc(i ? d.texto.replace(/ unidades$/, '') : d.texto)}`);
+  return t.length > 1 ? `${t.slice(0, -1).join(', ')} e ${t.at(-1)}` : t[0] || '';
+};
+export const NAO_SE_SOMAM = 'Os descontos não se somam: fica o maior.';
+
 // ——— O aviso do topo (enquanto houver Natal) ———
 export const AVISO = { texto: MARCA.natal.texto, href: url('/loja/natal/') };
 
@@ -59,13 +72,13 @@ export const QUEM = {
   factos: [
     { t: 'Desde 2023', d: 'A primeira vela saiu em novembro de 2023.' },
     { t: 'Cera de soja', d: 'Vegetal, com pavio de algodão.' },
-    { t: 'Feitas por encomenda', d: 'Em 2 a 5 dias úteis.' },
+    { t: 'Feitas por encomenda', d: `Até ${PZ.unidades} unidades, saem em ${PZ.ate} ou menos.` },
   ],
 };
 
-// ——— A ficha de um produto: as duas linhas por baixo do botão ———
+// ——— A ficha de um produto: as linhas por baixo do botão (nos brindes junta-se o desconto de quantidade) ———
 export const LINHAS_DA_FICHA = [
-  { icone: 'relogio', html: `Feita por encomenda em ${esc(MARCA.producao)}` },
+  { icone: 'relogio', html: `${esc(PRAZO_CURTO)} (mais de ${PZ.unidades} unidades: ${esc(PZ.mais)})` },
   { icone: 'carrinha', html: `Envio por CTT desde ${euros(Math.min(...MARCA.entregas.filter((x) => x.id === 'ctt').map((x) => x.preco)))} ou entrega em mão na Linha de Sintra` },
 ];
 export const NOTA_OBSERVACOES = 'Em branco, faço igual à fotografia. Se pedir algo diferente e for preciso, falo consigo antes de começar.';
@@ -92,8 +105,12 @@ export const AJUDA = {
     },
     {
       id: 'prazos', t: 'Prazos', html: `
-<p>Cada vela é feita depois da encomenda: ${esc(MARCA.producao)}.</p>
-<p>${esc(MARCA.antecedencia)}. Nessas, se encomendar com essa antecedência, pode pagar 70% na encomenda e 30% na entrega: fale comigo antes.</p>
+<p>Cada vela é feita depois da encomenda.</p>
+<ul>
+  <li>${esc(PRAZO_ATE)}.</li>
+  <li>${esc(PRAZO_MAIS)} (é o caso dos brindes).</li>
+</ul>
+<p>Com 2 semanas de antecedência, pode pagar 70% ao encomendar e 30% na entrega: fale comigo antes.</p>
 <p>${esc(MARCA.natal.texto)}.</p>`,
     },
     {
@@ -106,6 +123,13 @@ ${ENTREGAS.map((x) => `  <li><strong>${esc(x.nome)}</strong> <span>${esc(x.frase
     {
       id: 'pagamento', t: 'Pagamento', html: `
 <p>${esc(pagamentosTexto())}, no fim da encomenda. A encomenda fica confirmada com o pagamento e recebe a confirmação por email.</p>`,
+    },
+    {
+      id: 'descontos', t: 'Descontos', html: `
+<ul class="lista-entregas lista-descontos">
+${MARCA.quantidade.map((d) => `  <li><strong>${esc(d.texto)}</strong> <b>${d.percentagem}%</b></li>`).join('\n')}
+</ul>
+<p>Contam todas as unidades da encomenda e o desconto aparece logo no cesto. Na primeira encomenda, o código ${esc(MARCA.desconto.codigo)} dá ${MARCA.desconto.percentagem}%. ${esc(NAO_SE_SOMAM)}</p>`,
     },
     {
       id: 'trocas', t: 'Trocas e devoluções', html: `
@@ -162,8 +186,9 @@ ${identificacao()}
 ${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'site', pagamentos: PAGAMENTOS, urlTermos: url('/termos/'), classe: 'passos-legais' })}
 <h2>3. Preços e pagamento</h2>
 <p>Os preços são finais, com os impostos aplicáveis incluídos. Os portes de cada forma de entrega aparecem no cesto, antes de pagar. Formas de pagamento: ${esc(pagamentosTexto())}. A encomenda fica confirmada com o pagamento.</p>
+<p>Desconto de quantidade: ${esc(descontosQuantidadeTexto())}, contadas todas as unidades da encomenda. ${esc(NAO_SE_SOMAM)}</p>
 <h2>4. Prazos e entregas</h2>
-<p>As velas são feitas depois da encomenda, em ${esc(MARCA.producao)}. ${esc(MARCA.antecedencia)}.</p>
+<p>As velas são feitas depois da encomenda. Até ${PZ.unidades} unidades, o envio ou a entrega é feito em até ${esc(PZ.ate)} depois do pagamento; com mais de ${PZ.unidades} unidades, a entrega prevista é em ${esc(PZ.mais)}.</p>
 <ul>
 ${ENTREGAS.map((x) => `  <li><strong>${esc(x.nome)}</strong> (${esc(x.frase)}): ${x.preco ? euros(x.preco) : 'sem custo'}.</li>`).join('\n')}
 </ul>

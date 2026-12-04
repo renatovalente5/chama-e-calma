@@ -237,7 +237,7 @@ input, select, textarea { font-size: 16px !important; }
 .totais { margin: 0; display: grid; gap: 8px; }
 .totais > div { display: flex; justify-content: space-between; gap: 16px; }
 .totais dt { color: var(--tinta-2); }
-.totais dd { margin: 0; font-weight: 600; text-align: right; }
+.totais dd { margin: 0; font-weight: 600; text-align: right; white-space: nowrap; }
 .totais__nota dd { font-weight: 400; color: var(--tinta-2); font-size: .9rem; }
 .totais__total { padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--linha); font-size: 1.15rem; }
 .totais__total dt { color: var(--tinta); font-weight: 700; }

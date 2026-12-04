@@ -25,8 +25,12 @@
     { "id": "mao", "nome": "Entrega em mão", "preco": 3.5, "frase": "Linha de Sintra, Amadora e Benfica", "morada": true },
     { "id": "recolha", "nome": "Recolha em Agualva-Cacém", "preco": 0, "frase": "Na estação de comboios, a combinar", "morada": false }
   ],
-  "producao": "2 a 5 dias úteis",
-  "antecedencia": "Encomendas de 10 ou mais unidades: com 2 semanas de antecedência",
+  "prazos": { "unidades": 10, "ate": "72 horas", "mais": "10 dias" },
+  "quantidade": [
+    { "min": 31, "percentagem": 5, "texto": "Acima de 30 unidades" },
+    { "min": 51, "percentagem": 10, "texto": "Acima de 50 unidades" },
+    { "min": 100, "percentagem": 15, "texto": "A partir de 100 unidades" }
+  ],
   "natal": { "inicio": "2026-10-19", "fim": "2026-12-18", "texto": "Encomendas de Natal até 18 de dezembro" },
   "desconto": { "codigo": "PRIMEIRA5", "percentagem": 5, "frase": "5% na primeira encomenda" }
 }
