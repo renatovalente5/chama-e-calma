@@ -1,0 +1,889 @@
+{
+ "brinde-anjo-da-guarda-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "brinde-batizado-cruz-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-batizado-cruz-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-batizado-cruz-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-borboleta-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-borboleta-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-borboleta-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-copinho-margarida-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-copinho-margarida-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-copinho-margarida-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-copo-maos-dadas-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-copo-maos-dadas-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-copo-maos-dadas-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-lata-coroa-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-lata-coroa-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-lata-laco-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-cartao-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-cartao-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-cartao-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-laco-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-laco-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-laco-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-com-laco-4": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-duas-cores-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-margarida-duas-cores-2": {
+  "w": 1035,
+  "h": 1294,
+  "larguras": [
+   360,
+   720,
+   1035
+  ]
+ },
+ "brinde-rosa-dourada-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-rosa-dourada-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "brinde-ursinho-inicial-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "calma-de-lavanda-1": {
+  "w": 1012,
+  "h": 1265,
+  "larguras": [
+   360,
+   720,
+   1012
+  ]
+ },
+ "calma-de-lavanda-2": {
+  "w": 984,
+  "h": 1230,
+  "larguras": [
+   360,
+   720,
+   984
+  ]
+ },
+ "capa-aromas": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "capa-brindes": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "capa-natal": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "capa-personalizados": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "coracao-de-rosas-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "coracao-de-rosas-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "doce-de-coco-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "feliz-natal-gengibre-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "feliz-natal-gengibre-2": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "feliz-natal-gengibre-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "floco-de-neve-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "floco-de-neve-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "floco-de-neve-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "flor-feliz-natal-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "flor-feliz-natal-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "flor-feliz-natal-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "frescor-de-eucalipto-1": {
+  "w": 674,
+  "h": 843,
+  "larguras": [
+   360,
+   674
+  ]
+ },
+ "joyce": {
+  "w": 640,
+  "h": 800,
+  "larguras": [
+   360,
+   640
+  ]
+ },
+ "leveza-de-baunilha-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "memoria-de-alecrim-1": {
+  "w": 674,
+  "h": 843,
+  "larguras": [
+   360,
+   674
+  ]
+ },
+ "travessa-aniversario-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-aniversario-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-aniversario-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-com-nomes-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-com-nomes-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-com-nomes-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-empresas-1": {
+  "w": 581,
+  "h": 726,
+  "larguras": [
+   360,
+   581
+  ]
+ },
+ "travessa-empresas-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-familia-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-familia-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-familia-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-maos-dadas-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-maos-dadas-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-maos-dadas-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-maos-dadas-4": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-melhor-mae-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-melhor-mae-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-melhor-mae-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-nome-ou-frase-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-nome-ou-frase-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-te-amo-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-te-amo-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-aniversario-coroa-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-aniversario-coroa-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-bebe-casca-de-coco-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-bebe-casca-de-coco-2": {
+  "w": 960,
+  "h": 1200,
+  "larguras": [
+   360,
+   720,
+   960
+  ]
+ },
+ "vela-bebe-estrelas-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-bebe-estrelas-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-bebe-estrelas-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-borboleta-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "vela-crianca-com-nome-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "vela-crianca-com-nome-2": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "vela-crianca-com-nome-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-de-natal-com-nome-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-de-natal-com-nome-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-de-natal-com-nome-3": {
+  "w": 960,
+  "h": 1200,
+  "larguras": [
+   360,
+   720,
+   960
+  ]
+ },
+ "vela-de-natal-com-nome-4": {
+  "w": 960,
+  "h": 1200,
+  "larguras": [
+   360,
+   720,
+   960
+  ]
+ },
+ "vela-de-natal-educadora-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "vela-de-natal-educadora-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-educadora-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-margarida-com-nome-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-margarida-com-nome-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-margarida-com-nome-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-margarida-com-nome-4": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-melhor-avo-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-obrigada-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-obrigada-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-professora-1": {
+  "w": 827,
+  "h": 1034,
+  "larguras": [
+   360,
+   720,
+   827
+  ]
+ },
+ "vela-professora-2": {
+  "w": 799,
+  "h": 999,
+  "larguras": [
+   360,
+   720,
+   799
+  ]
+ }
+}

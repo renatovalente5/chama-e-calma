@@ -1,0 +1,209 @@
+// O conteúdo que as três propostas partilham (cada uma arruma-o à sua maneira): as frases do site, a ajuda e as
+// páginas legais. Os textos da lei vêm da legal-comum; o que a Joyce ainda não disse aparece «[por confirmar: …]»
+// (só na pré-visualização). Os textos são na 1.ª pessoa («eu»), como ela escreve desde 2026. A identificação NÃO vai
+// no rodapé: Contactos, Termos e Privacidade. O Livro de Reclamações só no rodapé, discreto.
+import {
+  COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, textoGarantia,
+  ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes, BOTAO_ENCOMENDA, VARIACOES_DO_FEITO_A_MAO,
+} from '../legal-comum/index.mjs';
+import { MARCA, esc, url, euros, porConfirmar, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
+
+const e = MARCA.empresa;
+const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) : porConfirmar(falta));
+export const emailHtml = `<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>`;
+const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
+
+export const identificacao = () => `<ul class="identificacao">
+  <li><span>Nome</span> ${valor(e.nome, 'nome de quem vende')}</li>
+  <li><span>NIF</span> ${valor(e.nif, 'NIF')}</li>
+  <li><span>Morada</span> ${valor(e.morada, 'morada completa')}</li>
+  <li><span>Email</span> ${emailHtml}</li>
+</ul>`;
+
+export const livro = () => livroReclamacoes({ variante: 'discreto' });
+export { BOTAO_ENCOMENDA };
+
+// ——— O aviso do topo (enquanto houver Natal) ———
+export const AVISO = { texto: MARCA.natal.texto, href: url('/loja/natal/') };
+
+// ——— A página inicial ———
+export const INICIO = {
+  sobretitulo: 'Velas feitas à mão · Agualva-Cacém',
+  titulo: 'Há presentes que se esquecem. E há os que ficam acesos.',
+  frase: 'Velas de cera de soja feitas por mim, com o nome, a cor e o aroma que escolher.',
+  botoes: [
+    { t: 'Ver a loja', href: url('/loja/') },
+    { t: 'Natal 2026', href: url('/loja/natal/') },
+  ],
+};
+
+/** O que se diz uma vez só, no fim da página inicial. */
+export const GARANTIAS = [
+  { icone: 'mao', t: 'Feitas à mão', d: 'Uma a uma, em cera de soja.' },
+  { icone: 'pincel', t: 'Personalizadas', d: 'Nome, frase, cor e aroma à escolha.' },
+  { icone: 'presente', t: 'Prontas a oferecer', d: 'Embaladas com cuidado e um cartão.' },
+  { icone: 'carrinha', t: 'Envio por CTT', d: 'Ou entrega em mão na Linha de Sintra.' },
+];
+
+/** Quem faz: a secção da página inicial e o «Sobre». */
+export const QUEM = {
+  foto: 'joyce',
+  alt: 'Joyce Rocha, que faz as velas da Chama & Calma',
+  titulo: 'Olá, sou a Joyce.',
+  curto: 'Faço cada vela à mão, em casa, a pensar em quem a vai receber. Nenhuma vela é por acaso.',
+  texto: [
+    'Faço as velas da Chama & Calma à mão, em casa, em Agualva-Cacém, desde novembro de 2023.',
+    'Antes de começar uma vela, quero saber para quem é: o nome, a data, o aroma de que gosta. É isso que a torna um presente e não só uma vela.',
+    'Uso cera de soja, pavios de algodão e frascos de vidro que pode voltar a usar.',
+  ],
+  factos: [
+    { t: 'Desde 2023', d: 'A primeira vela saiu em novembro de 2023.' },
+    { t: 'Cera de soja', d: 'Com pavio de algodão, em frasco de vidro.' },
+    { t: 'Feitas por encomenda', d: 'Em 2 a 5 dias úteis.' },
+  ],
+};
+
+// ——— A ficha de um produto: as duas linhas por baixo do botão ———
+export const LINHAS_DA_FICHA = [
+  { icone: 'relogio', html: `Feita por encomenda em ${esc(MARCA.producao)}` },
+  { icone: 'carrinha', html: `Envio por CTT desde ${euros(Math.min(...MARCA.entregas.filter((x) => x.id === 'ctt').map((x) => x.preco)))} ou entrega em mão na Linha de Sintra` },
+];
+export const NOTA_OBSERVACOES = 'Em branco, faço igual à fotografia. Se pedir algo diferente e for preciso, falo consigo antes de começar.';
+
+// ——— O cesto e a encomenda ———
+export const PAGAMENTOS = MARCA.pagamentos;
+export const pagamentosTexto = () => {
+  const p = PAGAMENTOS;
+  return p.length > 1 ? `${p.slice(0, -1).join(', ')} ou ${p.at(-1)}` : p[0] || '';
+};
+export const ENTREGAS = MARCA.entregas;
+export const AVISO_PERSONALIZADO = 'As velas com nome, frase ou feitas à sua medida são personalizadas: não têm livre resolução (pode ver as condições).';
+export const NOTA_PREVIA = 'Isto é a pré-visualização do site: o pagamento ainda não está ligado e nenhuma encomenda é enviada.';
+
+// ——— Ajuda (uma página, com uma secção por assunto) ———
+export const AJUDA = {
+  titulo: 'Ajuda',
+  frase: 'Como encomendar, os prazos, as entregas e os cuidados com a vela.',
+  seccoes: () => [
+    {
+      id: 'encomendar', t: 'Como encomendar', html: `
+<p>Escolha a vela, escreva o nome ou a frase, a cor e o aroma, e junte-a ao cesto. Depois, no cesto, escolha a entrega e pague por ${esc(pagamentosTexto())}.</p>
+<p>Se quiser alguma coisa diferente da fotografia, escreva nas observações. Em branco, faço igual à fotografia.</p>`,
+    },
+    {
+      id: 'prazos', t: 'Prazos', html: `
+<p>Cada vela é feita depois da encomenda: ${esc(MARCA.producao)}.</p>
+<p>${esc(MARCA.antecedencia)}. Nessas, se encomendar com essa antecedência, pode pagar 70% na encomenda e 30% na entrega: fale comigo antes.</p>
+<p>${esc(MARCA.natal.texto)}.</p>`,
+    },
+    {
+      id: 'entregas', t: 'Entregas e portes', html: `
+<ul class="lista-entregas">
+${ENTREGAS.map((x) => `  <li><strong>${esc(x.nome)}</strong> <span>${esc(x.frase)}</span> <b>${x.preco ? euros(x.preco) : 'Grátis'}</b></li>`).join('\n')}
+</ul>
+<p>Os portes aparecem no cesto antes de pagar.</p>`,
+    },
+    {
+      id: 'pagamento', t: 'Pagamento', html: `
+<p>${esc(pagamentosTexto())}, no fim da encomenda. A encomenda fica confirmada com o pagamento e recebe a confirmação por email.</p>`,
+    },
+    {
+      id: 'trocas', t: 'Trocas e devoluções', html: `
+<p><strong>Velas de aroma (sem personalização):</strong> tem 14 dias, a contar da entrega, para desistir da compra. <a href="${url('/termos/#livre-resolucao')}">Como fazer</a>.</p>
+<p><strong>Velas personalizadas</strong> (com nome, frase ou feitas à sua medida): são feitas para si e não têm livre resolução.</p>
+<p><strong>Se a vela chegar partida ou com defeito,</strong> diga-me com uma fotografia e envio outra sem custos. Tem também a garantia legal de 3 anos.</p>
+<p>Cada vela é feita à mão: a cor e o acabamento podem variar um pouco de vela para vela.</p>`,
+    },
+    {
+      id: 'cuidados', t: 'Cuidados com a vela', html: `
+<ol class="lista-cuidados">
+  <li>Na primeira vez, deixe a cera derreter até às bordas do frasco.</li>
+  <li>Antes de acender, corte o pavio a meio centímetro.</li>
+  <li>Acenda sempre numa superfície plana, longe de cortinas, crianças e animais.</li>
+  <li>Nunca deixe a vela acesa sem ninguém por perto.</li>
+  <li>Pare quando restar cerca de 1 cm de cera no fundo.</li>
+</ol>`,
+    },
+  ],
+};
+
+// ——— Contactos ———
+export const CONTACTOS = {
+  titulo: 'Contactos',
+  frase: 'Para dúvidas sobre uma vela, encomendas grandes ou uma ideia sua.',
+  canais: () => [
+    { icone: 'whatsapp', t: 'WhatsApp', d: 'Enviar mensagem', href: whatsappUrl('Olá Joyce!'), externo: true },
+    { icone: 'email', t: 'Email', d: MARCA.email, href: mailto('Olá, Chama & Calma!') },
+    { icone: 'instagram', t: 'Instagram', d: '@' + MARCA.instagram, href: instagramUrl(), externo: true },
+  ],
+  local: 'Agualva-Cacém, Sintra. Recolhas combinadas na estação de comboios.',
+};
+export const canalHtml = (c, classe) => {
+  const miolo = `<span class="${classe}__icone">${icone(c.icone)}</span>
+  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></span>
+  ${icone('seta', `icone ${classe}__seta`)}`;
+  return c.externo ? fora(c.href, miolo, `class="${classe}"`) : `<a class="${classe}" href="${esc(c.href)}">${miolo}</a>`;
+};
+export const REDES = () => [
+  { icone: 'instagram', t: 'Instagram', href: instagramUrl() },
+  { icone: 'whatsapp', t: 'WhatsApp', href: whatsappUrl() },
+  { icone: 'email', t: 'Email', href: `mailto:${MARCA.email}` },
+];
+export const redesHtml = (classe = 'redes') => `<ul class="${classe}">${REDES().map((r) => `<li>${r.href.startsWith('http') ? fora(r.href, icone(r.icone), `aria-label="${esc(r.t)}"`) : `<a href="${esc(r.href)}" aria-label="${esc(r.t)}">${icone(r.icone)}</a>`}</li>`).join('')}</ul>`;
+
+// ——— Páginas legais (iguais nas três; noindex e fora do mapa do site) ———
+export const TERMOS = {
+  titulo: 'Termos e condições',
+  frase: 'As condições das encomendas na Chama & Calma.',
+  html: () => `
+<h2>1. Quem vende</h2>
+${identificacao()}
+<h2>2. Como se faz a encomenda</h2>
+${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'site', pagamentos: PAGAMENTOS, urlTermos: url('/termos/'), classe: 'passos-legais' })}
+<h2>3. Preços e pagamento</h2>
+<p>Os preços são finais, com os impostos aplicáveis incluídos. Os portes de cada forma de entrega aparecem no cesto, antes de pagar. Formas de pagamento: ${esc(pagamentosTexto())}. A encomenda fica confirmada com o pagamento.</p>
+<h2>4. Prazos e entregas</h2>
+<p>As velas são feitas depois da encomenda, em ${esc(MARCA.producao)}. ${esc(MARCA.antecedencia)}.</p>
+<ul>
+${ENTREGAS.map((x) => `  <li><strong>${esc(x.nome)}</strong> (${esc(x.frase)}): ${x.preco ? euros(x.preco) : 'sem custo'}.</li>`).join('\n')}
+</ul>
+<h2>5. Personalização</h2>
+<p>O nome, a frase, a cor e o aroma são feitos como os escreve na encomenda; confirme-os antes de pagar. Se pedir alguma coisa nas observações e for preciso, falo consigo antes de começar.</p>
+<p>${esc(VARIACOES_DO_FEITO_A_MAO)} A cor da cera e o acabamento podem variar um pouco de vela para vela.</p>
+<h2 id="livre-resolucao">6. Direito de livre resolução</h2>
+<p>${esc(LIVRE_RESOLUCAO)}</p>
+<p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
+<p>Pode dizer-me por email para ${emailHtml} ou usar este formulário:</p>
+<pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre>
+<h2>7. Garantia</h2>
+${paragrafos(textoGarantia({ feitoAMao: true }))}
+<p>Se a vela chegar partida ou com defeito, diga-me por email ou WhatsApp, com uma fotografia se puder, e envio outra sem custos.</p>
+<h2>8. Litígios e reclamações</h2>
+${ralHtml({ ambito: 'nacional' })}
+<p>Pode também usar o ${fora(LIVRO_URL, 'Livro de Reclamações Eletrónico')}.</p>`,
+};
+
+export const PRIVACIDADE = {
+  titulo: 'Política de privacidade',
+  frase: 'Que dados trato, para quê, e os seus direitos.',
+  html: () => `
+<h2>Quem trata os dados</h2>
+${identificacao()}
+<h2>Que dados e para quê</h2>
+<ul>
+  <li><strong>Encomendas:</strong> nome, email, telemóvel, morada de entrega, NIF (se o der) e o texto das personalizações, para fazer, entregar e faturar a encomenda (execução do contrato e obrigações fiscais). As encomendas ficam guardadas 10 anos, como a lei fiscal obriga.</li>
+  <li><strong>Pagamentos:</strong> são feitos na plataforma de pagamentos ${porConfirmar('qual (ex.: ifthenpay ou Stripe)')}; eu não vejo os dados do cartão.</li>
+  <li><strong>Mensagens:</strong> o nome, o contacto e o que me escreve por email, WhatsApp ou Instagram, para responder (12 meses).</li>
+  <li><strong>Este site</strong> não usa cookies nem estatísticas. O cesto fica guardado só no seu browser (armazenamento local), para não se perder de página para página.</li>
+</ul>
+<h2>A quem os dou</h2>
+${destinatariosHtml({ alojamento: 'github-pages', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
+<p>Para as entregas por CTT, a morada e o nome seguem para os CTT — Correios de Portugal.</p>
+<h2>Os seus direitos</h2>
+${direitosHtml({ email: MARCA.email })}`,
+};
+
+export const ERRO = {
+  titulo: 'Esta página não existe.',
+  frase: 'Mas as velas continuam todas na loja.',
+};
