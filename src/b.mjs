@@ -12,7 +12,7 @@ import {
 } from './partes.mjs';
 import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria } from './comuns.mjs';
 
-const capaVideo = () => Object.keys(VIDEOS)[1] || Object.keys(VIDEOS)[0];
+const capaVideo = () => (VIDEOS['capa-vela'] ? 'capa-vela' : Object.keys(VIDEOS)[0]);
 const TITULO = 'Uma vela. Um aroma. Um momento.';
 const FRASE = 'Velas de cera de soja feitas à mão por mim, com o nome, a cor e o aroma que escolher.';
 

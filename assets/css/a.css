@@ -86,10 +86,17 @@ body { font-size: 15.5px; }
 }
 .capa__veu { position: absolute; inset: 0; background:
   linear-gradient(180deg, rgba(20, 8, 8, .62) 0%, rgba(20, 8, 8, 0) 26%),
-  linear-gradient(0deg, rgba(40, 10, 16, .82) 0%, rgba(40, 10, 16, .45) 38%, rgba(40, 10, 16, 0) 66%); }
+  linear-gradient(0deg, rgba(40, 10, 16, .86) 0%, rgba(40, 10, 16, .62) 45%, rgba(40, 10, 16, 0) 74%); }
+/* no computador há três vídeos lado a lado: um véu da esquerda para o título nunca ficar sobre um fundo claro */
+@media (min-width: 900px) {
+  .capa__veu { background:
+    linear-gradient(180deg, rgba(20, 8, 8, .62) 0%, rgba(20, 8, 8, 0) 26%),
+    linear-gradient(90deg, rgba(40, 10, 16, .72) 0%, rgba(40, 10, 16, .5) 42%, rgba(40, 10, 16, 0) 68%),
+    linear-gradient(0deg, rgba(40, 10, 16, .82) 0%, rgba(40, 10, 16, .45) 38%, rgba(40, 10, 16, 0) 66%); }
+}
 .capa__texto { position: relative; z-index: 1; padding-bottom: calc(clamp(40px, 8vh, 84px) + var(--folga-propostas, 0px)); display: grid; gap: 14px; max-width: min(100% - 2 * var(--margem), 1200px); }
 .capa__texto > * { max-width: 680px; }
-.capa__sobre { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ecd6b2; display: flex; align-items: center; gap: 12px; }
+.capa__sobre { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ecd6b2; display: flex; align-items: center; gap: 12px; text-shadow: 0 1px 12px rgba(20, 8, 8, .55); }
 .capa__sobre::before { content: ''; width: 28px; height: 2px; background: #d9b77e; border-radius: 2px; }
 .capa__sobre span { white-space: nowrap; }
 @media (max-width: 479px) { .capa__sobre-mais { display: none; } }

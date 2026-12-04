@@ -3,7 +3,7 @@
 // lado (no telemóvel, o vídeo em cima, a toda a largura); categorias com o nome por cima da fotografia; a loja em
 // filas por categoria; ficha com as fotografias em grelha e a compra fixa ao lado; rodapé claro com o selo.
 import {
-  MARCA, ANO, esc, url, foto, icone, logotipo, video, posterUrl, VIDEOS, categorias, produtosDe, destaques, preco, urlCategoria,
+  MARCA, ANO, esc, url, foto, icone, logotipo, video, preloadPoster, VIDEOS, categorias, produtosDe, destaques, preco, urlCategoria,
 } from './util.mjs';
 import { AVISO, GARANTIAS, QUEM, livro, redesHtml } from './conteudo.mjs';
 import {
@@ -12,7 +12,7 @@ import {
 } from './partes.mjs';
 import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria } from './comuns.mjs';
 
-const capaVideo = () => Object.keys(VIDEOS)[2] || Object.keys(VIDEOS)[0];
+const capaVideo = () => (VIDEOS['capa-verter'] ? 'capa-verter' : Object.keys(VIDEOS)[0]);
 const TITULO = 'Cheiros criam memórias.';
 const FRASE = 'Velas de cera de soja feitas à mão, uma a uma, com o nome, a cor e o aroma de quem as vai receber.';
 
@@ -52,7 +52,7 @@ function inicio() {
   const natal = produtosDe('natal');
   const lista = (natal.length ? natal : destaques()).slice(0, 8);
   return `<section class="capa" aria-label="Apresentação">
-  <div class="capa__video">${v ? video(v) : ''}</div>
+  <div class="capa__video">${v ? video(v, { paisagem: true }) : ''}</div>
   <div class="capa__veu" aria-hidden="true"></div>
   <div class="capa__texto contentor">
     <h1>${esc(TITULO)}</h1>
@@ -154,6 +154,6 @@ export const variante = {
   tema: '#fbf8f3',
   fontes: ['onest.woff2'],
   cabecalho, rodape,
-  preloadInicio: () => (capaVideo() ? [`<link rel="preload" as="image" href="${posterUrl(capaVideo())}" fetchpriority="high">`] : []),
+  preloadInicio: () => preloadPoster(capaVideo(), { paisagem: true }),
   inicio, loja, produto, cesto, encomenda, sobre: () => sobre(), ajuda, contactos, legal, erro,
 };

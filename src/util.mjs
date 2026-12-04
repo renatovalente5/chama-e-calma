@@ -74,12 +74,33 @@ export const fotoUrl = (nome, w) => {
 export const jpgDe = (nome) => absolutoAsset(`/assets/img/${nome}-${IMAGENS[nome].larguras.at(-1)}.jpg`);
 
 /** Um vídeo de capa: mudo, em ciclo, com o poster do próprio <video> (o site.js só o arranca depois do «load»). */
-export function video(nome, { classe = '', rotulo = '' } = {}) {
+// Ecrãs deitados (computador, tablet ao baixo): recebem a versão «paisagem» do vídeo, quando há.
+export const DEITADO = '(min-aspect-ratio: 1/1)';
+export function video(nome, { classe = '', rotulo = '', paisagem = false } = {}) {
   const v = VIDEOS[nome];
   if (!v) throw new Error(`Vídeo desconhecido: ${nome}`);
-  return `<video${classe ? ` class="${classe}"` : ''} muted loop playsinline preload="none" poster="${asset(`/assets/video/${nome}-poster.webp`)}" width="${v.w}" height="${v.h}" data-video${rotulo ? ` aria-label="${esc(rotulo)}"` : ' aria-hidden="true"'}><source src="${asset(`/assets/video/${nome}.mp4`)}" type="video/mp4"></video>`;
+  const p = paisagem && v.paisagem;
+  const aria = rotulo ? ` aria-label="${esc(rotulo)}"` : ' aria-hidden="true"';
+  const fonte = `<source src="${asset(`/assets/video/${nome}.mp4`)}" type="video/mp4">`;
+  if (!p) {
+    return `<video${classe ? ` class="${classe}"` : ''} muted loop playsinline preload="none" poster="${posterUrl(nome)}" width="${v.w}" height="${v.h}" data-video${aria}>${fonte}</video>`;
+  }
+  // Com duas versões, o poster vai num <picture> por trás (o atributo «poster» não muda com o ecrã); o vídeo, sem
+  // poster, fica transparente até ter o primeiro fotograma, que é igual ao poster.
+  return `<picture class="video-poster"><source media="${DEITADO}" srcset="${posterUrl(nome, true)}" width="${p.w}" height="${p.h}"><img src="${posterUrl(nome)}" width="${v.w}" height="${v.h}" alt="" fetchpriority="high"></picture>`
+    + `<video${classe ? ` class="${classe}"` : ''} muted loop playsinline preload="none" width="${v.w}" height="${v.h}" data-video${aria}>`
+    + `<source media="${DEITADO}" src="${asset(`/assets/video/${nome}-paisagem.mp4`)}" type="video/mp4">${fonte}</video>`;
 }
-export const posterUrl = (nome) => asset(`/assets/video/${nome}-poster.webp`);
+export const posterUrl = (nome, paisagem = false) => asset(`/assets/video/${nome}${paisagem ? '-paisagem' : ''}-poster.webp`);
+/** As ligações «preload» do poster da capa (com a versão deitada, uma para cada forma de ecrã). */
+export function preloadPoster(nome, { paisagem = false } = {}) {
+  if (!nome || !VIDEOS[nome]) return [];
+  if (!(paisagem && VIDEOS[nome].paisagem)) return [`<link rel="preload" as="image" href="${posterUrl(nome)}" fetchpriority="high">`];
+  return [
+    `<link rel="preload" as="image" href="${posterUrl(nome, true)}" media="${DEITADO}" fetchpriority="high">`,
+    `<link rel="preload" as="image" href="${posterUrl(nome)}" media="not all and ${DEITADO}" fetchpriority="high">`,
+  ];
+}
 
 // ——— o logótipo (o mesmo nas três propostas: _cliente/ferramentas/marca.py) ———
 const MEDIDAS_LOGO = (() => {

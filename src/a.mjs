@@ -12,7 +12,8 @@ import {
 } from './partes.mjs';
 import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria } from './comuns.mjs';
 
-const capaVideos = () => Object.keys(VIDEOS).slice(0, 3);
+// o vídeo escuro à esquerda, por baixo do título; o mais claro à direita, onde não há texto
+const capaVideos = () => { const v = ['capa-chama', 'capa-verter', 'capa-vela'].filter((n) => VIDEOS[n]); return v.length ? v : Object.keys(VIDEOS).slice(0, 3); };
 
 function cabecalho(pg) {
   const sobreVideo = pg.inicio;
