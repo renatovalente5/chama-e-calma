@@ -58,7 +58,7 @@ export const QUEM = {
   ],
   factos: [
     { t: 'Desde 2023', d: 'A primeira vela saiu em novembro de 2023.' },
-    { t: 'Cera de soja', d: 'Com pavio de algodão, em frasco de vidro.' },
+    { t: 'Cera de soja', d: 'Vegetal, com pavio de algodão.' },
     { t: 'Feitas por encomenda', d: 'Em 2 a 5 dias úteis.' },
   ],
 };

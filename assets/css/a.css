@@ -44,6 +44,7 @@ body { font-size: 15.5px; }
 .cab__cesto:hover, .cab__menu:hover { background: var(--suave); }
 .contador { position: absolute; top: 3px; right: 1px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--marca); color: #fff; font-size: 11px; font-weight: 700; line-height: 19px; text-align: center; font-variant-numeric: tabular-nums; }
 @media (min-width: 1000px) { .cab__nav { display: flex; } .cab__menu { display: none; } .cab__logo img { height: 44px; } }
+@media (max-width: 374px) { .cab__dentro { gap: 10px; } .cab__logo img { height: 34px; } }
 /* no início, por cima do vídeo: transparente e o logótipo de letras claras; ao descer fica creme */
 .cab--sobre-video { position: fixed; left: 0; right: 0; top: 36px; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
 .cab--sobre-video .cab__logo-cor { display: none; }
@@ -73,7 +74,7 @@ body { font-size: 15.5px; }
 
 /* ——— a capa: vídeo a ecrã inteiro ——— */
 .pg-inicio .faixa { position: fixed; left: 0; right: 0; top: 0; }
-.capa { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1000px; color: #fff; overflow: hidden; background: #2a1a16; display: flex; align-items: flex-end; }
+.capa { position: relative; height: 100vh; height: 100svh; min-height: 560px; color: #fff; overflow: hidden; background: #2a1a16; display: flex; align-items: flex-end; }
 .capa__videos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; }
 .capa__video { position: relative; overflow: hidden; }
 .capa__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -90,6 +91,8 @@ body { font-size: 15.5px; }
 .capa__texto > * { max-width: 680px; }
 .capa__sobre { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ecd6b2; display: flex; align-items: center; gap: 12px; }
 .capa__sobre::before { content: ''; width: 28px; height: 2px; background: #d9b77e; border-radius: 2px; }
+.capa__sobre span { white-space: nowrap; }
+@media (max-width: 479px) { .capa__sobre-mais { display: none; } }
 .capa h1 { font-size: var(--t-capa); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
 .capa__frase { font-size: clamp(1rem, .95rem + .3vw, 1.15rem); color: rgba(255, 255, 255, .88); max-width: 520px !important; }
 .capa__botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }

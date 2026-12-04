@@ -54,7 +54,7 @@ function inicio() {
   </div>
   <div class="capa__veu" aria-hidden="true"></div>
   <div class="capa__texto contentor">
-    <p class="capa__sobre">${esc(INICIO.sobretitulo)}</p>
+    <p class="capa__sobre"><span>${INICIO.sobretitulo.split(' · ').map((t, i) => (i ? `<span class="capa__sobre-mais"> · ${esc(t)}</span>` : esc(t))).join('')}</span></p>
     <h1>${esc(INICIO.titulo)}</h1>
     <p class="capa__frase">${esc(INICIO.frase)}</p>
     <div class="capa__botoes">

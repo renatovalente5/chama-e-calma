@@ -74,7 +74,7 @@ h1, h2, h3 { letter-spacing: -.005em; }
 .menu-aberto, .menu-aberto body { overflow: hidden; }
 
 /* ——— capa: o vídeo a ecrã inteiro, o texto ao centro, em baixo ——— */
-.capa { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1000px; overflow: hidden; display: flex; align-items: flex-end; color: #fff; background: #3a3d30; text-align: center; }
+.capa { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: flex-end; color: #fff; background: #3a3d30; text-align: center; }
 .capa__video { position: absolute; inset: 0; }
 .capa__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .capa__veu { position: absolute; inset: 0; background:
