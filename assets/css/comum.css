@@ -307,6 +307,24 @@ input, select, textarea { font-size: 16px !important; }
 }
 .aviso--visivel { opacity: 1; transform: translate(-50%, 0); }
 
+/* ——— o botão dos 5%: em baixo, à esquerda, em todo o site (menos na encomenda); abre um cartão com o código ———
+   Some enquanto se veem os botões da capa ou a última linha do rodapé (o site.js), para não tapar nada. */
+.cupao { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 55; display: grid; justify-items: start; gap: 10px; transition: opacity .25s, transform .25s, visibility .25s; }
+.cupao--escondido { opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; }
+.cupao__botao { position: relative; width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; background: var(--marca); color: #fff; font: 700 1.05rem/1 var(--letra); letter-spacing: -.01em; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(42, 26, 22, .3); }
+.cupao__botao::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(236, 214, 178, .8); }
+.cupao__botao:hover { background: var(--marca-hover); }
+.cupao__botao:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.cupao__painel { position: relative; width: min(300px, calc(100vw - 28px)); padding: 18px 18px 16px; border: 1px solid var(--linha); border-radius: 16px; background: var(--superficie); color: var(--tinta); box-shadow: 0 14px 40px rgba(42, 26, 22, .22); display: grid; gap: 4px; }
+.cupao__painel[hidden] { display: none; }
+.cupao__titulo { padding-right: 30px; font-size: 1rem; font-weight: 600; }
+.cupao__texto { font-size: .9rem; color: var(--tinta-2); }
+.cupao__fechar { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tinta-2); display: grid; place-items: center; cursor: pointer; }
+.cupao__fechar .icone { width: 18px; height: 18px; }
+.cupao__codigo { margin-top: 10px; width: 100%; min-height: 50px; padding: 0 7px 0 16px; border: 1.5px dashed var(--marca); border-radius: 12px; background: var(--suave); color: var(--marca); font: 700 1.05rem var(--letra); letter-spacing: .08em; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.cupao__copiar { padding: 8px 13px; border-radius: 999px; background: var(--marca); color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: 0; }
+@media (min-width: 900px) { .cupao { left: 24px; bottom: 24px; } }
+
 /* o Livro de Reclamações, discreto (ícone + texto), só no rodapé */
 .lr-discreto { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 24px; }
 .lr-discreto:hover span { text-decoration: underline; }

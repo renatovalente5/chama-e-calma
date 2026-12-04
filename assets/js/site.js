@@ -100,6 +100,54 @@
     if ('ResizeObserver' in window) new ResizeObserver(medirFaixa).observe(faixaTopo); else window.addEventListener('resize', medirFaixa);
   }
 
+  // ——— o botão dos 5%: abre o cartão com o código e «Copiar»; some enquanto se veem os botões da capa ou a última
+  // linha do rodapé (não tapa nada) ———
+  var cupao = $('[data-cupao]');
+  if (cupao) {
+    var cAbrir = $('[data-cupao-abrir]', cupao), cPainel = $('#cupao-painel'), cCodigo = $('[data-cupao-copiar]', cupao);
+    var cEstado = $('[data-cupao-estado]', cupao), cTexto = $('[data-cupao-texto]', cupao), cTextoOrig = cTexto.textContent, cT;
+    var mudarCupao = function (abrir, foco) {
+      cPainel.hidden = !abrir;
+      cAbrir.setAttribute('aria-expanded', String(abrir));
+      if (abrir) cCodigo.focus({ preventScroll: true });
+      else if (foco) cAbrir.focus({ preventScroll: true });
+    };
+    cAbrir.addEventListener('click', function () { mudarCupao(cPainel.hidden); });
+    $('[data-cupao-fechar]', cupao).addEventListener('click', function () { mudarCupao(false, true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cPainel.hidden) mudarCupao(false, true); });
+    document.addEventListener('click', function (e) { if (!cPainel.hidden && !cupao.contains(e.target)) mudarCupao(false); });
+    var copiarAntigo = function (c) {
+      var t = document.createElement('textarea');
+      t.value = c; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove();
+      return ok;
+    };
+    cCodigo.addEventListener('click', function () {
+      var c = cCodigo.getAttribute('data-cupao-copiar');
+      var dizer = function (ok) {
+        cEstado.textContent = ok ? 'Copiado' : 'Copiar';
+        cTexto.textContent = ok ? 'Copiado. Cole-o no fim da encomenda.' : 'Escreva ' + c + ' no fim da encomenda.';
+        clearTimeout(cT);
+        cT = setTimeout(function () { cEstado.textContent = 'Copiar'; cTexto.textContent = cTextoOrig; }, 4000);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(c).then(function () { dizer(true); }, function () { dizer(copiarAntigo(c)); });
+      else dizer(copiarAntigo(c));
+    });
+    var tapar = $$('.capa__botoes, .rodape__fim');
+    if (tapar.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (x) { x.target.__visto = x.isIntersecting; });
+        var esconder = tapar.some(function (el) { return el.__visto; });
+        cupao.classList.toggle('cupao--escondido', esconder);
+        if (esconder && !cPainel.hidden) mudarCupao(false);
+      });
+      tapar.forEach(function (el) { io.observe(el); });
+    } else cupao.classList.remove('cupao--escondido');
+  }
+
   // ——— a ficha: fotografias ———
   $$('[data-galeria]').forEach(function (g) {
     var faixa = $('[data-galeria-faixa]', g);

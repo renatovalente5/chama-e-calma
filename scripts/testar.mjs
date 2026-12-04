@@ -1,6 +1,7 @@
 // Confere o site construído (_site/): ligações, fragmentos (#…) e ficheiros que existem, um só <h1>, título,
 // descrição e partilha em cada página, noindex na pré-visualização, nada de «undefined», a faixa do topo com o código
-// da primeira encomenda, as opiniões na página inicial, os produtos do cesto (loja.json), o Livro de Reclamações no
+// da primeira encomenda, o botão dos 5%, as opiniões, a frase e os vídeos da capa (pela ordem da Joyce) na página
+// inicial, as 4 horas nos cuidados, nada de 70%/30%, os produtos do cesto (loja.json), o Livro de Reclamações no
 // rodapé, o botão «Encomendar e pagar», nenhum telefone à vista e nenhuma das frases que a lei proíbe (legal-comum).
 // Corre depois de construir:  node scripts/testar.mjs [_site] [/base]   (--final: falha também com «[por confirmar]»)
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -71,6 +72,17 @@ for (const f of paginas) {
   if (!/Livro de Reclamações/.test(h)) falha(f, 'sem a ligação ao Livro de Reclamações no rodapé');
   if (!/<div class="faixa">/.test(h) || !h.includes(MARCA.desconto.codigo)) falha(f, `falta a faixa do topo com o código ${MARCA.desconto.codigo}`);
   if (/data-pagina="inicio"/.test(h) && !/class="seccao contentor opinioes"/.test(h)) falha(f, 'a página inicial não tem as opiniões');
+  // o que a Joyce pediu a 4 dez: o botão dos 5% em todo o site (menos na encomenda, que tem o campo do código), a frase
+  // em grande, os vídeos da capa pela ordem dela, as 4 horas nos cuidados e nada de pagar em duas vezes (70%/30%)
+  const naEncomenda = /data-pagina="encomenda"/.test(h);
+  if (naEncomenda === /data-cupao>/.test(h)) falha(f, naEncomenda ? 'a encomenda não leva o botão dos 5%' : 'falta o botão dos 5%');
+  if (/data-pagina="inicio"/.test(h)) {
+    if (!/class="quem__frase">Nenhuma vela é por acaso\.</.test(h)) falha(f, 'falta a frase «Nenhuma vela é por acaso.» em destaque');
+    const ordem = ['capa-coco', 'capa-verter', 'capa-margaridas'].map((n) => h.indexOf(`/assets/video/${n}.mp4`));
+    if (ordem.some((i) => i < 0) || !(ordem[0] < ordem[1] && ordem[1] < ordem[2])) falha(f, 'os vídeos da capa não estão pela ordem da Joyce (coco, verter, margaridas)');
+  }
+  if (/data-pagina="ajuda"/.test(h) && !texto.includes('mais de 4 horas seguidas')) falha(f, 'os cuidados não dizem as 4 horas seguidas');
+  if (/\b70 ?%|\b30 ?% na entrega|momentos diferentes/.test(texto)) falha(f, 'pagar em duas vezes (70%/30%) saiu a pedido da Joyce');
   if (!/data-cesto-contador/.test(h)) falha(f, 'o cabeçalho não tem o contador do cesto');
   if (/data-pagina="encomenda"/.test(h) && !/Encomendar e pagar/.test(h)) falha(f, 'a encomenda não tem o botão «Encomendar e pagar»');
   if (/data-pagina="produto"/.test(h) && !/data-produto=/.test(h)) falha(f, 'a ficha não tem o formulário');

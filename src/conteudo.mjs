@@ -65,7 +65,7 @@ export const INICIO = {
 export const GARANTIAS = [
   { icone: 'mao', t: 'Feitas à mão', d: 'Uma a uma, em cera de soja.' },
   { icone: 'pincel', t: 'Personalizadas', d: 'Nome, frase, cor e aroma à escolha.' },
-  { icone: 'presente', t: 'Prontas a oferecer', d: 'Embaladas com cuidado e um cartão.' },
+  { icone: 'presente', t: 'Prontas a oferecer', d: 'Embaladas com cuidado e com um cartão que pode assinar.' },
   { icone: 'carrinha', t: 'Envio por CTT', d: 'Ou entrega em mão na Linha de Sintra.' },
 ];
 
@@ -74,7 +74,9 @@ export const QUEM = {
   foto: 'joyce',
   alt: 'Joyce Rocha, que faz as velas da Chama & Calma',
   titulo: 'Olá, sou a Joyce.',
-  curto: 'Faço cada vela à mão, em casa, a pensar em quem a vai receber. Nenhuma vela é por acaso.',
+  // a frase de que ela gosta, em grande na página inicial (pediu-a a 4 dez)
+  frase: 'Nenhuma vela é por acaso.',
+  curto: 'Faço cada vela à mão, em casa, a pensar em quem a vai receber.',
   texto: [
     'Faço as velas da Chama & Calma à mão, em casa, em Agualva-Cacém, desde novembro de 2023.',
     'Antes de começar uma vela, quero saber para quem é: o nome, a data, o aroma de que gosta. É isso que a torna um presente e não só uma vela.',
@@ -121,7 +123,6 @@ export const AJUDA = {
   <li>${esc(PRAZO_ATE)}.</li>
   <li>${esc(PRAZO_MAIS)} (é o caso dos brindes).</li>
 </ul>
-<p>Com 2 semanas de antecedência, pode pagar 70% ao encomendar e 30% na entrega: fale comigo antes.</p>
 <p>${esc(MARCA.natal.texto)}.</p>`,
     },
     {
@@ -153,6 +154,7 @@ ${MARCA.quantidade.map((d) => `  <li><strong>${esc(d.texto)}</strong> <b>${d.per
       id: 'cuidados', t: 'Cuidados com a vela', html: `
 <ol class="lista-cuidados">
   <li>Na primeira vez, deixe a cera derreter até às bordas do frasco.</li>
+  <li>Não a deixe acesa mais de 4 horas seguidas: apague-a e volte a acendê-la noutra altura.</li>
   <li>Antes de acender, corte o pavio a meio centímetro.</li>
   <li>Acenda sempre numa superfície plana, longe de cortinas, crianças e animais.</li>
   <li>Nunca deixe a vela acesa sem ninguém por perto.</li>

@@ -14,8 +14,9 @@ import {
 } from './partes.mjs';
 import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria } from './comuns.mjs';
 
-// o vídeo escuro à esquerda, por baixo do título; o mais claro à direita, onde não há texto
-const capaVideos = () => { const v = ['capa-chama', 'capa-verter', 'capa-vela'].filter((n) => VIDEOS[n]); return v.length ? v : Object.keys(VIDEOS).slice(0, 3); };
+// A ordem que a Joyce pediu (4 dez): o coco com 2 pavios (o escuro, por baixo do título; no telemóvel é o único), a cera
+// a verter e a vela das margaridas.
+const capaVideos = () => { const v = ['capa-coco', 'capa-verter', 'capa-margaridas'].filter((n) => VIDEOS[n]); return v.length ? v : Object.keys(VIDEOS).slice(0, 3); };
 
 // A faixa: um texto mais curto no telemóvel, onde as duas ficam uma por cima da outra (a do Natal sobe com a página).
 const faixa = () => `<div class="faixa">${FAIXA.map((f) => `<a href="${f.href}"${f.ate ? ` data-ate="${f.ate}"` : ''}>${f.curto
@@ -114,7 +115,8 @@ function inicio() {
 <section class="seccao contentor quem" aria-labelledby="t-quem">
   <div class="quem__foto">${foto(QUEM.foto, { alt: QUEM.alt, sizes: '(min-width: 900px) 380px, 60vw' })}</div>
   <div class="quem__texto">
-    <h2 id="t-quem">${esc(QUEM.titulo)}</h2>
+    <h2 id="t-quem" class="quem__ola">${esc(QUEM.titulo)}</h2>
+    <p class="quem__frase">${esc(QUEM.frase)}</p>
     <p>${esc(QUEM.curto)}</p>
     <a class="ligacao-seta" href="${url('/sobre/')}">A minha história ${icone('seta')}</a>
   </div>

@@ -1,5 +1,22 @@
 // O esqueleto de todas as páginas: <head>, cabeçalho e rodapé.
-import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, instagramUrl } from './util.mjs';
+import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, instagramUrl, icone } from './util.mjs';
+
+/** O botão dos 5% (a Joyce pediu-o a 4 dez: «durante toda a experiência do cliente pelo site enquanto vê os produtos»).
+ *  Fica em baixo, à esquerda; abre um cartão pequeno com o código e «Copiar». Não aparece na encomenda (lá há o campo
+ *  do código) e, no início, só depois dos botões da capa (o site.js esconde-o enquanto estão à vista). */
+function cupao(pg) {
+  const d = MARCA.desconto;
+  if (!d || !d.codigo || pg.id === 'encomenda') return '';
+  return `<div class="cupao${pg.inicio ? ' cupao--escondido' : ''}" data-cupao>
+  <div class="cupao__painel" id="cupao-painel" role="dialog" aria-labelledby="cupao-titulo" hidden>
+    <button class="cupao__fechar" type="button" aria-label="Fechar" data-cupao-fechar>${icone('fechar')}</button>
+    <p class="cupao__titulo" id="cupao-titulo">${esc(d.frase)}</p>
+    <p class="cupao__texto" role="status" data-cupao-texto>Use o código no fim da encomenda.</p>
+    <button class="cupao__codigo" type="button" data-cupao-copiar="${esc(d.codigo)}"><span>${esc(d.codigo)}</span><span class="cupao__copiar" data-cupao-estado>Copiar</span></button>
+  </div>
+  <button class="cupao__botao" type="button" aria-expanded="false" aria-controls="cupao-painel" aria-label="${esc(d.frase)}: ver o código" data-cupao-abrir><span aria-hidden="true">${d.percentagem}%</span></button>
+</div>`;
+}
 
 export function documento(v, pg) {
   const nome = MARCA.nome;
@@ -46,6 +63,7 @@ ${v.cabecalho(pg)}
 ${pg.corpo}
 </main>
 ${v.rodape(pg)}
+${cupao(pg)}
 <div class="aviso" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

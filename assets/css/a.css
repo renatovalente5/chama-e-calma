@@ -140,8 +140,13 @@ body { font-size: 15.5px; }
 .quem { display: grid; gap: 28px; align-items: center; }
 .quem__foto img { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); }
 .quem__texto { display: grid; gap: 14px; justify-items: start; max-width: 520px; }
-.quem__texto h2 { font-size: var(--t-h2); }
 .quem__texto p { font-size: 1.05rem; color: var(--tinta-2); }
+/* «Nenhuma vela é por acaso.» em grande (a Joyce pediu-a em destaque); o «Olá, sou a Joyce.» por cima, como o da capa */
+.quem__texto .quem__ola { font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); display: flex; align-items: center; gap: 12px; }
+.quem__ola::before { content: ''; width: 28px; height: 2px; background: var(--acento); border-radius: 2px; flex: none; }
+.quem__texto .quem__frase { font-size: clamp(2.2rem, 1.4rem + 3.2vw, 3.8rem); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; color: var(--marca); text-wrap: balance; margin: 2px 0 4px; }
+.quem__frase::before { content: '«'; color: var(--acento); }
+.quem__frase::after { content: '»'; color: var(--acento); }
 @media (min-width: 760px) { .quem { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); } }
 @media (max-width: 759px) { .quem__foto img { max-width: 64%; } }
 .garantias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; border-top: 1px solid var(--linha); padding-top: 34px; }
