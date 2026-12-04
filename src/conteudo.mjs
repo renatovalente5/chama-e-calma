@@ -1,4 +1,4 @@
-// O conteúdo que as três propostas partilham (cada uma arruma-o à sua maneira): as frases do site, a ajuda e as
+// O conteúdo do site: as frases do site, a ajuda e as
 // páginas legais. Os textos da lei vêm da legal-comum; o que a Joyce ainda não disse aparece «[por confirmar: …]»
 // (só na pré-visualização). Os textos são na 1.ª pessoa («eu»), como ela escreve desde 2026. A identificação NÃO vai
 // no rodapé: Contactos, Termos e Privacidade. O Livro de Reclamações só no rodapé, discreto.
@@ -36,8 +36,19 @@ export const descontosQuantidadeTexto = () => {
 };
 export const NAO_SE_SOMAM = 'Os descontos não se somam: fica o maior.';
 
-// ——— O aviso do topo (enquanto houver Natal) ———
-export const AVISO = { texto: MARCA.natal.texto, href: url('/loja/natal/') };
+// ——— A faixa do topo: os 5% da primeira encomenda (sempre; a Joyce, 4 dez 2026) e o Natal até ao fim do prazo ———
+// (o site.js tira o Natal no dia seguinte ao prazo, mesmo sem construir outra vez). No telemóvel, os textos curtos
+// cabem numa linha cada, até nos 320 px.
+const D = MARCA.desconto;
+const HOJE = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
+const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const [, mesNatal, diaNatal] = MARCA.natal.fim.split('-').map(Number);
+export const FAIXA = [
+  { longo: `${D.percentagem}% na primeira encomenda com o código ${D.codigo}`, curto: `${D.percentagem}% na 1.ª encomenda: ${D.codigo}`, href: url('/loja/') },
+  ...(HOJE <= MARCA.natal.fim ? [{
+    longo: MARCA.natal.texto, curto: `Encomendas de Natal até ${diaNatal} ${MESES[mesNatal - 1]}`, href: url('/loja/natal/'), ate: MARCA.natal.fim,
+  }] : []),
+];
 
 // ——— A página inicial ———
 export const INICIO = {

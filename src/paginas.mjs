@@ -1,4 +1,4 @@
-// A lista das páginas, igual nas três propostas (cada proposta faz o corpo de cada uma à sua maneira).
+// A lista das páginas do site (o corpo de cada uma vem do src/a.mjs).
 import { MARCA, produtos, categorias, categoria, jpgDe, IMAGENS, absoluto } from './util.mjs';
 import { TERMOS, PRIVACIDADE, AJUDA, CONTACTOS, QUEM } from './conteudo.mjs';
 import { ldInicio } from './layout.mjs';

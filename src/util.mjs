@@ -1,4 +1,4 @@
-// Peças pequenas que os três sites usam: caminhos, escapar texto, preços, imagens, ícones e o logótipo.
+// Peças pequenas do site: caminhos, escapar texto, preços, imagens, ícones e o logótipo.
 import { readFileSync } from 'node:fs';
 
 const raiz = new URL('..', import.meta.url);
@@ -8,16 +8,17 @@ export const MARCA = ler('content/marca.json');
 export const CATALOGO = ler('content/produtos.json');
 export const IMAGENS = ler('content/imagens.json');
 export const VIDEOS = ler('content/videos.json');
+export const OPINIOES = ler('content/opinioes.json');
 export const ANO = 2026;
 
 // A configuração da construção (src/build.mjs preenche-a a partir da linha de comandos).
-export const CFG = { variante: 'a', base: '', baseImg: '', site: 'http://127.0.0.1:8985', propostas: null, previa: true, versao: '1' };
+export const CFG = { variante: 'a', base: '', baseImg: '', site: 'http://127.0.0.1:8985', previa: true, versao: '1' };
 
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Ligação dentro desta proposta: url('/loja/') → '/chama-e-calma/propostas/b/loja/'. */
+/** Ligação dentro do site: url('/loja/') → '/chama-e-calma/loja/'. */
 export const url = (caminho = '/') => `${CFG.base}${caminho}`;
-/** Ficheiro partilhado pelas três propostas (fica na A): asset('/assets/css/a.css'). */
+/** Ficheiro de assets/: asset('/assets/css/a.css'). */
 export const asset = (caminho) => `${CFG.baseImg}${caminho}`;
 export const absoluto = (caminho) => `${CFG.site}${CFG.base}${caminho}`;
 export const absolutoAsset = (caminho) => `${CFG.site}${CFG.baseImg}${caminho}`;
@@ -102,7 +103,7 @@ export function preloadPoster(nome, { paisagem = false } = {}) {
   ];
 }
 
-// ——— o logótipo (o mesmo nas três propostas: _cliente/ferramentas/marca.py) ———
+// ——— o logótipo (feito por _cliente/ferramentas/marca.py) ———
 const MEDIDAS_LOGO = (() => {
   const m = {};
   for (const t of ['logo', 'logo-branco', 'logo-vertical', 'logo-vertical-branco', 'selo', 'selo-branco', 'simbolo', 'simbolo-branco', 'simbolo-icone']) {

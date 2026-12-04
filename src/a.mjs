@@ -1,11 +1,13 @@
-// Proposta A «Vinho»: o vinho, o creme e o dourado de que a Joyce gosta, na Montserrat (a letra do logótipo).
-// Cabeçalho com o aviso do Natal numa faixa vinho por cima; capa com o vídeo a ecrã inteiro (no computador, três
-// vídeos ao alto lado a lado, para ficarem nítidos); loja em grelha com pastilhas; ficha com a fotografia grande e
-// as miniaturas por baixo; rodapé vinho com o logótipo de letras claras.
+// O site da Chama & Calma: a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026 (a B e a C saíram nesse dia).
+// O vinho, o creme e o dourado de que ela gosta, na Montserrat (a letra do logótipo). Por cima, presos ao topo, a
+// faixa vinho (os 5% da primeira encomenda e o prazo do Natal) e o cabeçalho; capa com o vídeo a ecrã inteiro (no
+// computador, três vídeos ao alto lado a lado, para ficarem nítidos); loja em grelha com pastilhas; ficha com a
+// fotografia grande e as miniaturas por baixo; rodapé vinho com o logótipo de letras claras.
 import {
   MARCA, ANO, esc, url, foto, icone, logotipo, video, posterUrl, VIDEOS, categorias, produtosDe, destaques, preco, urlCategoria,
+  OPINIOES, fora, instagramUrl,
 } from './util.mjs';
-import { AVISO, INICIO, GARANTIAS, QUEM, livro, redesHtml } from './conteudo.mjs';
+import { FAIXA, INICIO, GARANTIAS, QUEM, livro, redesHtml } from './conteudo.mjs';
 import {
   cartaoProduto, cartaoCategoria, separadores, filtroOcasioes, grelhaProdutos, formularioProduto, etiqueta, navHtml,
   cestoLigacao, menuBotao, gaveta, migalhasProduto, rodapeColunas,
@@ -15,9 +17,16 @@ import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro,
 // o vídeo escuro à esquerda, por baixo do título; o mais claro à direita, onde não há texto
 const capaVideos = () => { const v = ['capa-chama', 'capa-verter', 'capa-vela'].filter((n) => VIDEOS[n]); return v.length ? v : Object.keys(VIDEOS).slice(0, 3); };
 
+// A faixa: um texto mais curto no telemóvel, onde as duas ficam uma por cima da outra (a do Natal sobe com a página).
+const faixa = () => `<div class="faixa">${FAIXA.map((f) => `<a href="${f.href}"${f.ate ? ` data-ate="${f.ate}"` : ''}>${f.curto
+  ? `<span class="faixa__longo">${esc(f.longo)}</span><span class="faixa__curto">${esc(f.curto)}</span>`
+  : `<span>${esc(f.longo)}</span>`} ${icone('seta')}</a>`).join('')}</div>`;
+
 function cabecalho(pg) {
   const sobreVideo = pg.inicio;
-  return `<div class="faixa"><a href="${AVISO.href}">${esc(AVISO.texto)} ${icone('seta')}</a></div>
+  const classes = ['topo', sobreVideo && 'topo--sobre-video', FAIXA.some((f) => f.ate) && 'topo--com-prazo'].filter(Boolean).join(' ');
+  return `<div class="${classes}">
+${faixa()}
 <header class="cab${sobreVideo ? ' cab--sobre-video' : ''}">
   <div class="cab__dentro contentor">
     <a class="cab__logo" href="${url('/')}" aria-label="${esc(MARCA.nome)}, página inicial">${logotipo('logo', { classe: 'cab__logo-cor', alt: '' })}${sobreVideo ? logotipo('logo-branco', { classe: 'cab__logo-branco', alt: '' }) : ''}</a>
@@ -25,7 +34,24 @@ function cabecalho(pg) {
     <div class="cab__acoes">${cestoLigacao()}${menuBotao('gaveta')}</div>
   </div>
 </header>
+</div>
 ${gaveta(pg, { logo: logotipo('logo', { classe: 'gaveta__logo', alt: MARCA.nome }) })}`;
+}
+
+// O que dizem os clientes: as mensagens mais recentes do destaque «Feedbacks» do Instagram dela, sem nomes.
+function opinioes() {
+  const o = OPINIOES;
+  if (!o.lista.length) return '';
+  return `<section class="seccao contentor opinioes" aria-labelledby="t-opinioes">
+  <div class="seccao__cab"><h2 id="t-opinioes">${esc(o.titulo)}</h2></div>
+  <div class="fila" data-fila>
+    <div class="fila__faixa opinioes__lista" data-fila-faixa>
+      ${o.lista.map((x) => `<figure class="opiniao"><blockquote><p>${esc(x.texto)}</p></blockquote><figcaption>${esc(x.sobre)}</figcaption></figure>`).join('\n      ')}
+    </div>
+    <div class="fila__setas" aria-hidden="true"><button type="button" data-fila-seta="esq" tabindex="-1">${icone('esquerda')}</button><button type="button" data-fila-seta="dir" tabindex="-1">${icone('direita')}</button></div>
+  </div>
+  <p class="opinioes__nota">${esc(o.nota)} ${fora(instagramUrl(), 'Ver no Instagram')}</p>
+</section>`;
 }
 
 function rodape() {
@@ -38,7 +64,7 @@ function rodape() {
     </div>
     ${rodapeColunas()}
   </div>
-  <div class="rodape__fim contentor" data-ultima-linha>
+  <div class="rodape__fim contentor">
     <p>© ${ANO} ${esc(MARCA.nome)}</p>
     <ul><li><a href="${url('/termos/')}">Termos</a></li><li><a href="${url('/privacidade/')}">Privacidade</a></li><li>${livro()}</li></ul>
   </div>
@@ -93,6 +119,8 @@ function inicio() {
     <a class="ligacao-seta" href="${url('/sobre/')}">A minha história ${icone('seta')}</a>
   </div>
 </section>
+
+${opinioes()}
 
 <section class="seccao seccao--ultima contentor" aria-label="Porque escolher a Chama &amp; Calma">
   <ul class="garantias">

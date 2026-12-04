@@ -1,6 +1,6 @@
-/* Chama & Calma — o que mexe nas três propostas: o menu, o cesto (guardado só neste browser), a ficha (fotografias,
-   escolhas, quantidade), o cesto e a encomenda (portes, código, total), os separadores e as ocasiões da loja (mudam
-   no sítio), os vídeos e a barrinha das propostas (sai de cena no fim da página). */
+/* Chama & Calma — o que mexe no site: o menu, a faixa do topo, o cesto (guardado só neste browser), a ficha
+   (fotografias, escolhas, quantidade), o cesto e a encomenda (portes, código, total), os separadores e as ocasiões da
+   loja (mudam no sítio), as filas que deslizam e os vídeos. */
 (function () {
   'use strict';
   var H = document.documentElement;
@@ -82,6 +82,23 @@
   }
   window.addEventListener('scroll', aoRolar, { passive: true });
   aoRolar();
+
+  // ——— a faixa do topo: o aviso do Natal sai no dia seguinte ao prazo; --faixa-h é a parte dela que fica presa por
+  // cima do cabeçalho (no telemóvel, a linha do Natal sobe com a página e não conta) ———
+  var topo = $('.topo'), faixaTopo = $('.faixa');
+  if (faixaTopo) {
+    $$('[data-ate]', faixaTopo).forEach(function (a) {
+      if (new Date() <= new Date(a.getAttribute('data-ate') + 'T23:59:59')) return;
+      a.remove();
+      if (topo) topo.classList.remove('topo--com-prazo');
+    });
+    var medirFaixa = function () {
+      var prazo = topo ? parseFloat(getComputedStyle(topo).getPropertyValue('--prazo-h')) || 0 : 0;
+      H.style.setProperty('--faixa-h', Math.max(0, faixaTopo.offsetHeight - prazo) + 'px');
+    };
+    medirFaixa();
+    if ('ResizeObserver' in window) new ResizeObserver(medirFaixa).observe(faixaTopo); else window.addEventListener('resize', medirFaixa);
+  }
 
   // ——— a ficha: fotografias ———
   $$('[data-galeria]').forEach(function (g) {
@@ -380,22 +397,6 @@
     });
   }
   setasDasFilas();
-
-  // ——— o que está fixo no fundo (a barrinha das propostas) sai de cena quando a última linha do rodapé lhe chega ———
-  var fixos = $$('[data-fixo]');
-  var ultima = $('[data-ultima-linha]');
-  if (fixos.length && ultima) {
-    var ver = function () {
-      var r = ultima.getBoundingClientRect();
-      fixos.forEach(function (f) {
-        var descanso = window.innerHeight - f.offsetHeight - 16;
-        f.classList.toggle('no-fim', r.bottom > descanso && r.top < window.innerHeight);
-      });
-    };
-    window.addEventListener('scroll', ver, { passive: true });
-    window.addEventListener('resize', ver);
-    ver();
-  }
 
   contar();
 })();

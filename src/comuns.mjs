@@ -1,4 +1,4 @@
-// As páginas que as três propostas fazem da mesma maneira (o aspeto vem do CSS de cada uma): a cabeça das páginas,
+// As páginas comuns do site (o aspeto vem do CSS): a cabeça das páginas,
 // o cesto, a encomenda, a ajuda, os contactos, as legais, a 404 e a galeria da ficha.
 import { CFG, esc, url, icone, foto } from './util.mjs';
 import { QUEM, AJUDA, CONTACTOS, ERRO, NOTA_PREVIA, canalHtml } from './conteudo.mjs';

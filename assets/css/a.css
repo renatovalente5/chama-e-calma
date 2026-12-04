@@ -21,15 +21,36 @@
   --raio-botao: 999px;
   --raio-campo: 10px;
   --cab-altura: 72px;
+  --faixa-h: 36px; /* o site.js mede a faixa e acerta-o */
 }
 body { font-size: 15.5px; }
 
-/* ——— a faixa do aviso e o cabeçalho ——— */
-.faixa { background: var(--marca); color: #f3e6d6; text-align: center; font-size: .8125rem; font-weight: 500; letter-spacing: .02em; position: relative; z-index: 31; }
-.faixa a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 6px var(--margem); text-decoration: none; }
-.faixa .icone { width: 16px; height: 16px; transition: transform .2s; }
+/* ——— a faixa e o cabeçalho: andam juntos, presos ao topo (no início, por cima do vídeo) ———
+   No telemóvel as duas mensagens ficam uma por cima da outra, numa linha cada (os textos curtos). A do Natal fica em
+   cima e é a única que sobe com a página (o top negativo; por cima do vídeo, o .rolado empurra o topo para cima):
+   presos ficam só os 5% e o cabeçalho. No computador ficam lado a lado e não sobe nada. */
+.topo { position: sticky; top: calc(-1 * var(--prazo-h, 0px)); z-index: 30; }
+.topo--com-prazo { --prazo-h: 30px; }
+.topo--sobre-video { position: fixed; left: 0; right: 0; top: 0; transition: transform .3s ease; }
+.rolado .topo--sobre-video { transform: translateY(calc(-1 * var(--prazo-h, 0px))); }
+.faixa { background: var(--marca); color: #f3e6d6; text-align: center; font-size: .78rem; font-weight: 500; letter-spacing: .02em; display: flex; flex-direction: column; }
+.faixa a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 30px; padding: 0 var(--margem); text-decoration: none; }
+.faixa a[data-ate] { order: -1; height: var(--prazo-h); white-space: nowrap; border-bottom: 1px solid rgba(243, 230, 214, .16); }
+.faixa a[data-ate] span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.faixa .icone { flex: none; width: 15px; height: 15px; transition: transform .2s; }
 .faixa a:hover .icone { transform: translateX(3px); }
-.cab { position: sticky; top: 0; z-index: 30; background: rgba(247, 241, 233, .94); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--linha); transition: background-color .3s, border-color .3s; }
+.faixa__longo { display: none; }
+@media (min-width: 900px) {
+  .topo--com-prazo { --prazo-h: 0px; }
+  .faixa { flex-direction: row; justify-content: center; font-size: .8125rem; }
+  .faixa a { min-height: 36px; padding: 6px 24px; }
+  .faixa a[data-ate] { order: 0; height: auto; border-bottom: 0; }
+  .faixa a + a { border-left: 1px solid rgba(243, 230, 214, .28); }
+  .faixa__longo { display: inline; }
+  .faixa__curto { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .topo--sobre-video { transition: none; } }
+.cab { position: relative; background: rgba(247, 241, 233, .94); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--linha); transition: background-color .3s, border-color .3s; }
 .cab__dentro { display: flex; align-items: center; gap: 24px; height: var(--cab-altura); }
 .cab__logo { display: block; flex: none; }
 .cab__logo img { height: 40px; width: auto; }
@@ -46,12 +67,12 @@ body { font-size: 15.5px; }
 @media (min-width: 1000px) { .cab__nav { display: flex; } .cab__menu { display: none; } .cab__logo img { height: 44px; } }
 @media (max-width: 374px) { .cab__dentro { gap: 10px; } .cab__logo img { height: 34px; } }
 /* no início, por cima do vídeo: transparente e o logótipo de letras claras; ao descer fica creme */
-.cab--sobre-video { position: fixed; left: 0; right: 0; top: 36px; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+.cab--sobre-video { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
 .cab--sobre-video .cab__logo-cor { display: none; }
 .cab--sobre-video .cab__logo-branco { display: block; }
 .cab--sobre-video .nav a:hover, .cab--sobre-video .cab__cesto:hover, .cab--sobre-video .cab__menu:hover { background: rgba(255, 255, 255, .14); }
 .cab--sobre-video .contador { background: #fff; color: var(--marca); }
-.rolado .cab--sobre-video { top: 0; background: rgba(247, 241, 233, .94); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-color: var(--linha); color: var(--tinta); }
+.rolado .cab--sobre-video { background: rgba(247, 241, 233, .94); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-color: var(--linha); color: var(--tinta); }
 .rolado .cab--sobre-video .cab__logo-cor { display: block; }
 .rolado .cab--sobre-video .cab__logo-branco { display: none; }
 .rolado .cab--sobre-video .contador { background: var(--marca); color: #fff; }
@@ -73,7 +94,6 @@ body { font-size: 15.5px; }
 .menu-aberto, .menu-aberto body { overflow: hidden; }
 
 /* ——— a capa: vídeo a ecrã inteiro ——— */
-.pg-inicio .faixa { position: fixed; left: 0; right: 0; top: 0; }
 .capa { position: relative; height: 100vh; height: 100svh; min-height: 560px; color: #fff; overflow: hidden; background: #2a1a16; display: flex; align-items: flex-end; }
 .capa__videos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; }
 .capa__video { position: relative; overflow: hidden; }
@@ -94,7 +114,7 @@ body { font-size: 15.5px; }
     linear-gradient(90deg, rgba(40, 10, 16, .72) 0%, rgba(40, 10, 16, .5) 42%, rgba(40, 10, 16, 0) 68%),
     linear-gradient(0deg, rgba(40, 10, 16, .82) 0%, rgba(40, 10, 16, .45) 38%, rgba(40, 10, 16, 0) 66%); }
 }
-.capa__texto { position: relative; z-index: 1; padding-bottom: calc(clamp(40px, 8vh, 84px) + var(--folga-propostas, 0px)); display: grid; gap: 14px; max-width: min(100% - 2 * var(--margem), 1200px); }
+.capa__texto { position: relative; z-index: 1; padding-bottom: clamp(40px, 8vh, 84px); display: grid; gap: 14px; max-width: min(100% - 2 * var(--margem), 1200px); }
 .capa__texto > * { max-width: 680px; }
 .capa__sobre { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ecd6b2; display: flex; align-items: center; gap: 12px; text-shadow: 0 1px 12px rgba(20, 8, 8, .55); }
 .capa__sobre::before { content: ''; width: 28px; height: 2px; background: #d9b77e; border-radius: 2px; }
@@ -131,6 +151,18 @@ body { font-size: 15.5px; }
 .garantias strong { font-weight: 600; }
 .garantias span:last-child { font-size: .9rem; color: var(--tinta-2); }
 @media (min-width: 900px) { .garantias { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* o que dizem os clientes: cartões claros com as aspas douradas; no telemóvel, um cartão largo e a ponta do seguinte */
+.opinioes .fila__setas { right: 0; }
+.opinioes__lista { grid-auto-columns: 84%; }
+@media (min-width: 700px) { .opinioes__lista { grid-auto-columns: calc((100% - 2 * 22px) / 3); } }
+@media (min-width: 1100px) { .opinioes__lista { grid-auto-columns: calc((100% - 3 * 22px) / 4); } }
+.opiniao { margin: 0; display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 20px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); }
+.opiniao::before { content: '\201C'; display: block; height: 26px; font-size: 3.4rem; line-height: 1; font-weight: 600; color: var(--acento); }
+.opiniao blockquote { margin: 0; flex: 1; }
+.opiniao p { font-size: 1rem; line-height: 1.55; }
+.opiniao figcaption { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--marca); }
+.opinioes__nota { margin-top: 20px; font-size: .875rem; color: var(--tinta-2); max-width: 680px; }
+.opinioes__nota a { color: var(--marca); font-weight: 600; white-space: nowrap; }
 
 /* ——— cabeça das páginas ——— */
 .pagina-cab { padding-top: clamp(28px, 5vw, 56px); padding-bottom: 22px; display: grid; gap: 8px; }
@@ -148,7 +180,7 @@ body { font-size: 15.5px; }
 .ficha { padding-top: 18px; }
 .ficha .migalhas { margin-bottom: 18px; }
 .ficha__colunas { display: grid; gap: 28px; }
-@media (min-width: 760px) { .ficha__colunas { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; } .ficha__info { position: sticky; top: calc(var(--cab-altura) + 24px); } }
+@media (min-width: 760px) { .ficha__colunas { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; } .ficha__info { position: sticky; top: calc(var(--cab-altura) + var(--faixa-h) + 24px); } }
 .galeria { display: grid; gap: 12px; min-width: 0; }
 .galeria__faixa { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--raio); }
 .galeria__faixa::-webkit-scrollbar { display: none; }
@@ -180,7 +212,7 @@ body { font-size: 15.5px; }
 .ajuda__indice a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--suave); text-decoration: none; font-size: .9rem; font-weight: 500; }
 .ajuda__seccao + .ajuda__seccao { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--linha); }
 .ajuda__seccao h2 { margin-top: 0 !important; }
-@media (min-width: 960px) { .ajuda { grid-template-columns: 240px minmax(0, 1fr); gap: 64px; } .ajuda__indice ul { position: sticky; top: calc(var(--cab-altura) + 24px); flex-direction: column; } .ajuda__indice a { background: none; padding: 0; min-height: 36px; } .ajuda__indice a:hover { color: var(--marca); } }
+@media (min-width: 960px) { .ajuda { grid-template-columns: 240px minmax(0, 1fr); gap: 64px; } .ajuda__indice ul { position: sticky; top: calc(var(--cab-altura) + var(--faixa-h) + 24px); flex-direction: column; } .ajuda__indice a { background: none; padding: 0; min-height: 36px; } .ajuda__indice a:hover { color: var(--marca); } }
 .contactos { display: grid; gap: 18px; padding-bottom: var(--seccao); max-width: 720px; margin-left: max(var(--margem), (100% - var(--contentor)) / 2); }
 .canais { display: grid; gap: 10px; }
 .canal { display: grid; grid-template-columns: 48px minmax(0, 1fr) 24px; align-items: center; gap: 16px; padding: 16px 18px; border-radius: var(--raio); background: var(--suave); text-decoration: none; transition: background-color .2s; }

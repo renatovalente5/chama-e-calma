@@ -1,5 +1,5 @@
-/* Chama & Calma — a base das três propostas: o que é igual em todas (campos, botões, cesto, encomenda, páginas
-   legais, avisos). Cada proposta (a.css, b.css, c.css) dá as cores, as letras, as formas e a arrumação.
+/* Chama & Calma — a base do site (campos, botões, cesto, encomenda, páginas
+   legais, avisos). O a.css dá as cores, as letras, as formas e a arrumação.
    Contrastes medidos por conta (texto ≥ 4,5:1, contornos ≥ 3:1): ver o início de cada proposta. */
 
 :root {
@@ -32,7 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--cab-altura) + 16px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--cab-altura) + var(--faixa-h, 0px) + 16px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
@@ -79,8 +79,6 @@ button { cursor: pointer; }
 .botao--claro:hover { background: rgba(255, 255, 255, .86); }
 .botao--contorno-claro { border-color: rgba(255, 255, 255, .7); color: #fff; }
 .botao--contorno-claro:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
-/* a barra das propostas (só na pré-visualização) não tapa os botões da capa */
-body:has(.propostas) { --folga-propostas: 64px; }
 
 .ligacao-seta { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--marca); min-height: 24px; }
 .ligacao-seta .icone { width: 20px; height: 20px; transition: transform .2s; }
@@ -246,7 +244,7 @@ input, select, textarea { font-size: 16px !important; }
 .cesto { display: grid; gap: 28px; }
 @media (min-width: 900px) { .cesto { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 56px; } .cesto__vazio { grid-column: 1 / -1; } }
 .cesto__resumo { display: grid; gap: 18px; padding: 22px; border-radius: var(--raio); background: var(--suave); }
-@media (min-width: 900px) { .cesto__resumo { position: sticky; top: calc(var(--cab-altura) + 20px); } }
+@media (min-width: 900px) { .cesto__resumo { position: sticky; top: calc(var(--cab-altura) + var(--faixa-h, 0px) + 20px); } }
 .cesto__pagamentos { font-size: .875rem; color: var(--tinta-2); text-align: center; }
 .cesto__vazio, .encomenda__vazio { display: grid; justify-items: start; gap: 18px; padding: 12px 0 40px; }
 
@@ -272,7 +270,7 @@ input, select, textarea { font-size: 16px !important; }
 .encomenda__recolha { display: flex; gap: 10px; align-items: flex-start; color: var(--tinta-2); font-size: .95rem; }
 .encomenda__recolha .icone, .encomenda__aviso .icone { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .encomenda__resumo { display: grid; gap: 20px; padding: 24px; border-radius: var(--raio); background: var(--suave); }
-@media (min-width: 960px) { .encomenda__resumo { position: sticky; top: calc(var(--cab-altura) + 20px); } }
+@media (min-width: 960px) { .encomenda__resumo { position: sticky; top: calc(var(--cab-altura) + var(--faixa-h, 0px) + 20px); } }
 .encomenda__resumo h2 { font-size: 1.2rem; }
 .encomenda__artigos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .encomenda__artigos li { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
@@ -301,25 +299,13 @@ input, select, textarea { font-size: 16px !important; }
 .lista-entregas li b { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .lista-cuidados { display: grid; gap: 8px; }
 
-/* ——— o aviso curto e a barrinha das propostas ——— */
+/* ——— o aviso curto ——— */
 .aviso {
   position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 16px);
   max-width: min(92vw, 440px); padding: 12px 18px; border-radius: 14px; background: var(--tinta); color: var(--fundo);
   font-size: .95rem; font-weight: 500; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); opacity: 0; transition: opacity .25s, transform .25s;
 }
 .aviso--visivel { opacity: 1; transform: translate(-50%, 0); }
-.propostas {
-  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(28, 22, 18, .9);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font: 500 13px/1 system-ui, sans-serif;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .25); transition: opacity .3s, transform .3s; white-space: nowrap;
-}
-.propostas > span { padding: 0 8px 0 10px; opacity: .7; }
-.propostas a { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: #fff; }
-.propostas a[aria-current] { background: #fff; color: #1c1612; }
-.propostas strong { font-weight: 700; }
-.propostas.no-fim { opacity: 0; transform: translate(-50%, 140%); pointer-events: none; }
-@media (max-width: 380px) { .propostas > span { display: none; } .propostas a { padding: 0 10px; } }
 
 /* o Livro de Reclamações, discreto (ícone + texto), só no rodapé */
 .lr-discreto { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 24px; }

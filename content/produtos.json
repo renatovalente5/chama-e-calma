@@ -699,7 +699,8 @@
    "fotos": [
     "travessa-aniversario-1",
     "travessa-aniversario-2",
-    "travessa-aniversario-3"
+    "travessa-aniversario-3",
+    "travessa-com-nomes-1"
    ]
   },
   {
@@ -736,7 +737,6 @@
    "nome": "Travessa coração com nomes",
    "categoria": "personalizados",
    "ocasioes": [
-    "casamento",
     "maes"
    ],
    "preco": 34.99,
@@ -757,7 +757,6 @@
    },
    "personalizado": true,
    "fotos": [
-    "travessa-com-nomes-1",
     "travessa-com-nomes-2",
     "travessa-com-nomes-3"
    ]

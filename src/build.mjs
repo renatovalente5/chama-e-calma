@@ -1,6 +1,5 @@
-// Constrói uma proposta do site da Chama & Calma em _site/ (ou noutra pasta).
-//   node src/build.mjs --variante=a --base= --base-img= --site=http://127.0.0.1:8985 --propostas='{"a":"",…}' --saida=_site
-// A proposta A leva também os ficheiros partilhados (assets/); a B e a C usam-nos da A (--base-img).
+// Constrói o site da Chama & Calma em _site/ (ou noutra pasta), com os ficheiros de assets/.
+//   node src/build.mjs --variante=a --base= --base-img= --site=http://127.0.0.1:8985 --saida=_site
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +14,6 @@ CFG.variante = args.variante || 'a';
 CFG.base = (args.base || '').replace(/\/$/, '');
 CFG.baseImg = (args['base-img'] ?? CFG.base).replace(/\/$/, '');
 CFG.site = (args.site || CFG.site).replace(/\/$/, '');
-CFG.propostas = args.propostas ? JSON.parse(args.propostas) : null;
 CFG.previa = args.final !== 'sim';
 CFG.versao = args.versao || String(Date.now()).slice(-6);
 const saida = join(raiz, args.saida || '_site');

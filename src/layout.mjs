@@ -1,16 +1,5 @@
-// O esqueleto de todas as páginas: <head>, cabeçalho e rodapé da proposta, e a barrinha para trocar de proposta.
+// O esqueleto de todas as páginas: <head>, cabeçalho e rodapé.
 import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, instagramUrl } from './util.mjs';
-
-export const PROPOSTAS = { a: 'Vinho', b: 'Calma', c: 'Memória' };
-
-function propostas(caminho) {
-  if (!CFG.previa || !CFG.propostas || Object.keys(CFG.propostas).length < 2) return '';
-  const links = Object.entries(CFG.propostas).map(([v, base]) => {
-    const atual = v === CFG.variante;
-    return `<a href="${base}${caminho === '/404.html' ? '/' : caminho}"${atual ? ' aria-current="true"' : ''}><strong>${v.toUpperCase()}</strong> ${esc(PROPOSTAS[v])}</a>`;
-  }).join('');
-  return `<aside class="propostas" aria-label="As três propostas do site" data-fixo><span>Proposta</span>${links}</aside>`;
-}
 
 export function documento(v, pg) {
   const nome = MARCA.nome;
@@ -57,7 +46,6 @@ ${v.cabecalho(pg)}
 ${pg.corpo}
 </main>
 ${v.rodape(pg)}
-${propostas(pg.caminho)}
 <div class="aviso" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

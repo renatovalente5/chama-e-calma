@@ -1,7 +1,7 @@
 # A PRÉ-VISUALIZAÇÃO do site da Chama & Calma no GitHub Pages: https://renatovalente5.github.io/chama-e-calma/
 #
-# Cada envio para a main constrói as três propostas de desenho (A «Vinho» na raiz, B «Calma» e C «Memória»
-# em /propostas/b/ e /propostas/c/), sempre com noindex; o que a Joyce ainda não disse aparece «[por confirmar: …]».
+# Cada envio para a main constrói o site (a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026; a B e a C
+# saíram nesse dia), sempre com noindex; o que a Joyce ainda não disse aparece «[por confirmar: …]».
 # As imagens e os logótipos já vão feitos no repositório (scripts/imagens.py e _cliente/ferramentas/ correm-se à mão).
 name: Pré-visualização
 
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Construir as três propostas
+      - name: Construir o site
         run: sh scripts/construir.sh /chama-e-calma https://renatovalente5.github.io
       - name: Testar
         run: node scripts/testar.mjs _site /chama-e-calma

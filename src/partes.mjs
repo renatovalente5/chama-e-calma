@@ -1,4 +1,4 @@
-// Pedaços de HTML que as três propostas usam com a mesma estrutura (o aspeto de cada uma vem do CSS dela): o cartão
+// Pedaços de HTML que o site usa (o aspeto vem do CSS): o cartão
 // de um produto, os separadores e as ocasiões da loja, o formulário da ficha (nome ou frase, cor, aroma, observações,
 // quantidade), o cesto e a encomenda. O site.js liga-se a estes data-*.
 import {

@@ -1,7 +1,7 @@
-// Confere o site construído (_site/, as três propostas): ligações, fragmentos (#…) e ficheiros que existem, um só
-// <h1>, título, descrição e partilha em cada página, noindex na pré-visualização, nada de «undefined», os produtos do
-// cesto (loja.json), o rodapé (Livro de Reclamações e a última linha marcada), o botão «Encomendar e pagar», nenhum
-// telefone à vista e nenhuma das frases que a lei proíbe (legal-comum).
+// Confere o site construído (_site/): ligações, fragmentos (#…) e ficheiros que existem, um só <h1>, título,
+// descrição e partilha em cada página, noindex na pré-visualização, nada de «undefined», a faixa do topo com o código
+// da primeira encomenda, as opiniões na página inicial, os produtos do cesto (loja.json), o Livro de Reclamações no
+// rodapé, o botão «Encomendar e pagar», nenhum telefone à vista e nenhuma das frases que a lei proíbe (legal-comum).
 // Corre depois de construir:  node scripts/testar.mjs [_site] [/base]   (--final: falha também com «[por confirmar]»)
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -18,7 +18,6 @@ const MARCA = JSON.parse(readFileSync(join(raiz, 'content/marca.json'), 'utf8'))
 const erros = [];
 const falha = (f, m) => erros.push(`${f.replace(site, '')}: ${m}`);
 
-const propostas = ['', ...['b', 'c'].filter((v) => existsSync(join(site, 'propostas', v, 'index.html'))).map((v) => `/propostas/${v}`)];
 const paginas = [];
 (function andar(d) {
   for (const n of readdirSync(d)) {
@@ -26,8 +25,8 @@ const paginas = [];
     if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) paginas.push(f);
   }
 })(site);
-const porProposta = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 8;
-if (paginas.length !== propostas.length * porProposta) falha(site, `esperava ${propostas.length * porProposta} páginas (${propostas.length} propostas × ${porProposta}), há ${paginas.length}`);
+const esperadas = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 8;
+if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas, há ${paginas.length}`);
 
 const existe = (href) => {
   let c = decodeURIComponent(href.split('#')[0].split('?')[0]);
@@ -70,7 +69,8 @@ for (const f of paginas) {
   for (const fr of ['mudar de ideias', 'sem dar justificação', 'sem indicar o motivo', 'basta dizer', 'Como desistir', 'sem complicações', 'para se arrepender']) if (texto.toLowerCase().includes(fr.toLowerCase())) falha(f, `frase que empurra a desistir: «${fr}»`);
   if (/\b9\d{2}\s?\d{3}\s?\d{3}\b|\b351\s?9\d{8}\b/.test(texto)) falha(f, 'número de telefone escrito à vista');
   if (!/Livro de Reclamações/.test(h)) falha(f, 'sem a ligação ao Livro de Reclamações no rodapé');
-  if (!/data-ultima-linha/.test(h)) falha(f, 'o rodapé não marca a última linha (a barrinha das propostas precisa dela)');
+  if (!/<div class="faixa">/.test(h) || !h.includes(MARCA.desconto.codigo)) falha(f, `falta a faixa do topo com o código ${MARCA.desconto.codigo}`);
+  if (/data-pagina="inicio"/.test(h) && !/class="seccao contentor opinioes"/.test(h)) falha(f, 'a página inicial não tem as opiniões');
   if (!/data-cesto-contador/.test(h)) falha(f, 'o cabeçalho não tem o contador do cesto');
   if (/data-pagina="encomenda"/.test(h) && !/Encomendar e pagar/.test(h)) falha(f, 'a encomenda não tem o botão «Encomendar e pagar»');
   if (/data-pagina="produto"/.test(h) && !/data-produto=/.test(h)) falha(f, 'a ficha não tem o formulário');
@@ -82,10 +82,10 @@ for (const [de, para, frag] of fragmentos) {
   const h = readFileSync(para, 'utf8');
   if (!h.includes(`id="${frag}"`) && !h.includes(`data-ocasiao="${frag}"`)) falha(de, `#${frag} não existe em ${para.replace(site, '')}`);
 }
-// os produtos do cesto: um por produto em cada proposta, com fotografia e ligação que existem, e preço
-for (const v of propostas) {
-  const j = join(site, v, 'loja.json');
-  if (!existsSync(j)) { falha(j, 'falta o loja.json do cesto'); continue; }
+// os produtos do cesto: um por produto, com fotografia e ligação que existem, e preço
+const j = join(site, 'loja.json');
+if (!existsSync(j)) falha(j, 'falta o loja.json do cesto');
+else {
   const loja = JSON.parse(readFileSync(j, 'utf8'));
   if (loja.produtos.length !== catalogo.produtos.length) falha(j, `${loja.produtos.length} produtos em vez de ${catalogo.produtos.length}`);
   for (const p of loja.produtos) {
@@ -102,4 +102,4 @@ const fotosUsadas = new Map();
 for (const p of catalogo.produtos) for (const f of p.fotos) { if (fotosUsadas.has(f)) falha('content/produtos.json', `${f} em ${fotosUsadas.get(f)} e em ${p.id}`); fotosUsadas.set(f, p.id); }
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.slice(0, 60).join('\n')); process.exit(1); }
-console.log(`ok: ${paginas.length} páginas (${propostas.length} proposta${propostas.length > 1 ? 's' : ''}), ligações, fragmentos, imagens, partilhas, noindex, um <h1> por página, o cesto e os textos legais conferidos`);
+console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, partilhas, noindex, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos`);

@@ -1,0 +1,12 @@
+{
+  "titulo": "O que dizem os clientes",
+  "nota": "Mensagens que recebi de clientes depois das encomendas e que partilhei no Instagram. Ficam aqui as mais recentes.",
+  "lista": [
+    { "texto": "Já recebi a encomenda, obrigada. Estão lindas.", "sobre": "Velas do Dia da Mulher" },
+    { "texto": "Parabéns, adoram as velas do dia da mulher, continua estás a fazer um trabalho muito lindo.", "sobre": "Velas do Dia da Mulher" },
+    { "texto": "Tudo perfeito como sempre! A minha amiga tambem adorou e ficou logo super interessada! Obrigada eu por continuares a entregar produtos com personalidade e muita excelência!", "sobre": "Calma de Lavanda" },
+    { "texto": "Olha muito giraaaa esta vela, cheira muito bem, adorei!! Nem dá vontade de acender.", "sobre": "Vela com nome" },
+    { "texto": "Passo pra dizer que todas as velas que ofereci no Natal, todas as pessoas gostaram muito, inclusive a minha Tia até chorou, de tão linda que estava. Para não falar do cheirinho maravilhoso de todas elas.", "sobre": "Velas de Natal" },
+    { "texto": "Sobre a velinha que ofereci, devias ter visto o brilho no olhar do jovem, ainda disse: «isto não é para acender pois não, está tão bonito que não a quero estragar».", "sobre": "Vela com nome" }
+  ]
+}
