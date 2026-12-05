@@ -1,7 +1,10 @@
-# A PRÉ-VISUALIZAÇÃO do site da Chama & Calma no GitHub Pages: https://renatovalente5.github.io/chama-e-calma/
+# O site da Chama & Calma no GitHub Pages, no domínio https://chamaecalma.pt (o DNS está na Cloudflare, com os registos
+# do GitHub Pages em «DNS only»). O endereço antigo, https://renatovalente5.github.io/chama-e-calma/…, reencaminha para
+# lá com o caminho.
 #
 # Cada envio para a main constrói o site (a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026; a B e a C
-# saíram nesse dia), sempre com noindex; o que a Joyce ainda não disse aparece «[por confirmar: …]».
+# saíram nesse dia). AINDA é pré-visualização: noindex, robots.txt «Disallow: /», e o que a Joyce ainda não disse
+# aparece «[por confirmar: …]». Para abrir ao Google: --final=sim.
 # As imagens e os logótipos já vão feitos no repositório (scripts/imagens.py e _cliente/ferramentas/ correm-se à mão).
 name: Pré-visualização
 
@@ -29,9 +32,9 @@ jobs:
         with:
           node-version: 22
       - name: Construir o site
-        run: sh scripts/construir.sh /chama-e-calma https://renatovalente5.github.io
+        run: sh scripts/construir.sh "" https://chamaecalma.pt
       - name: Testar
-        run: node scripts/testar.mjs _site /chama-e-calma
+        run: node scripts/testar.mjs _site
       - name: Conferir o que sai
         run: |
           set -euo pipefail
@@ -39,6 +42,8 @@ jobs:
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
+          grep -q '<meta property="og:url" content="https://chamaecalma.pt/">' _site/index.html || { echo "o endereço do site tem de ser https://chamaecalma.pt/"; exit 1; }
+          if grep -rl 'renatovalente5.github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi
           echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

@@ -16,7 +16,7 @@ export const CFG = { variante: 'a', base: '', baseImg: '', site: 'http://127.0.0
 
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Ligação dentro do site: url('/loja/') → '/chama-e-calma/loja/'. */
+/** Ligação dentro do site: url('/loja/') → '/loja/' (com --base=/x, '/x/loja/'). */
 export const url = (caminho = '/') => `${CFG.base}${caminho}`;
 /** Ficheiro de assets/: asset('/assets/css/a.css'). */
 export const asset = (caminho) => `${CFG.baseImg}${caminho}`;
