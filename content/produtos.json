@@ -31,12 +31,20 @@
  ],
  "ocasioes": [
   {
+   "id": "com-nome",
+   "nome": "Personalizadas com Nome"
+  },
+  {
    "id": "aniversario",
    "nome": "Aniversário"
   },
   {
    "id": "casamento",
    "nome": "Casamento"
+  },
+  {
+   "id": "namorados",
+   "nome": "Namorados"
   },
   {
    "id": "cha-de-bebe",
@@ -64,7 +72,7 @@
   },
   {
    "id": "agradecimento",
-   "nome": "Agradecimento"
+   "nome": "Agradecimentos e felicitações"
   },
   {
    "id": "empresas",
@@ -167,6 +175,31 @@
    "id": "amarelo",
    "nome": "Amarelo",
    "hex": "#f2dc7a"
+  },
+  {
+   "id": "rosa-clarinho",
+   "nome": "Rosa clarinho",
+   "hex": "#f7dde0"
+  },
+  {
+   "id": "dourado",
+   "nome": "Dourado",
+   "hex": "#c9a45c"
+  },
+  {
+   "id": "perola",
+   "nome": "Pérola",
+   "hex": "#eee6da"
+  },
+  {
+   "id": "verde-seco",
+   "nome": "Verde seco",
+   "hex": "#9a9c78"
+  },
+  {
+   "id": "vermelho-vinho",
+   "nome": "Vermelho vinho",
+   "hex": "#7a2332"
   }
  ],
  "produtos": [
@@ -328,263 +361,11 @@
    ]
   },
   {
-   "id": "vela-bebe-casca-de-coco",
-   "nome": "Vela de bebé em casca de coco",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "cha-de-bebe",
-    "nascimento"
-   ],
-   "preco": 16.99,
-   "frase": "Meia casca de coco com um bebé a dormir, estrelas e corações em cera e o nome do bebé.",
-   "aromas": true,
-   "cores": [
-    "azul",
-    "rosa",
-    "lilas",
-    "bege"
-   ],
-   "texto": {
-    "rotulo": "Nome do bebé",
-    "max": 12,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Duarte"
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-bebe-casca-de-coco-1",
-    "vela-bebe-casca-de-coco-2"
-   ]
-  },
-  {
-   "id": "vela-bebe-estrelas",
-   "nome": "Vela de bebé com estrelas",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "cha-de-bebe",
-    "nascimento"
-   ],
-   "preco": 15.99,
-   "frase": "Frasco de vidro com um bebé a dormir, estrelas e corações em cera e o nome à volta.",
-   "aromas": true,
-   "cores": [
-    "azul",
-    "rosa",
-    "lilas",
-    "branco"
-   ],
-   "texto": {
-    "rotulo": "Nome do bebé",
-    "max": 12,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Tomás"
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-bebe-estrelas-1",
-    "vela-bebe-estrelas-2",
-    "vela-bebe-estrelas-3"
-   ]
-  },
-  {
-   "id": "vela-crianca-com-nome",
-   "nome": "Vela de criança com nome",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "criancas",
-    "aniversario"
-   ],
-   "preco": 15.99,
-   "frase": "Copo de vidro com uma figura de cera e o nome da criança em letras de cera.",
-   "tamanho": "180 ml",
-   "aromas": true,
-   "cores": [
-    "branco",
-    "azul",
-    "rosa",
-    "bege"
-   ],
-   "texto": {
-    "rotulo": "Nome da criança",
-    "max": 12,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Pedro",
-    "ajuda": "A figura (ursinho, comboio, carrinho…) pode pedi-la nas observações."
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-crianca-com-nome-1",
-    "vela-crianca-com-nome-2",
-    "vela-crianca-com-nome-3"
-   ]
-  },
-  {
-   "id": "vela-borboleta",
-   "nome": "Vela com borboleta",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "criancas",
-    "aniversario"
-   ],
-   "preco": 12.99,
-   "frase": "Copo de vidro com uma borboleta de cera e corações prateados.",
-   "aromas": true,
-   "cores": [
-    "rosa",
-    "branco",
-    "lilas",
-    "bege"
-   ],
-   "fotos": [
-    "vela-borboleta-1"
-   ]
-  },
-  {
-   "id": "vela-educadora",
-   "nome": "Vela para a educadora",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "educadores",
-    "agradecimento"
-   ],
-   "preco": 15.99,
-   "frase": "Com coração, chocolate e donut em cera, o nome da educadora e um rótulo de agradecimento.",
-   "aromas": true,
-   "cores": [
-    "rosa",
-    "branco",
-    "bege"
-   ],
-   "texto": {
-    "rotulo": "Nome da educadora",
-    "max": 12,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Carolina",
-    "ajuda": "A mensagem do rótulo pode escrevê-la nas observações."
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-educadora-1"
-   ]
-  },
-  {
-   "id": "vela-professora",
-   "nome": "Vela para a professora",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "educadores",
-    "agradecimento"
-   ],
-   "preco": 15.99,
-   "frase": "Coberta de doces de cera (donut, tabletes, bolachas e letras ABC), com rótulo e cartão para a professora.",
-   "aromas": true,
-   "texto": {
-    "rotulo": "Nome da professora",
-    "max": 12,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Teresa"
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-professora-1",
-    "vela-professora-2"
-   ]
-  },
-  {
-   "id": "vela-melhor-avo",
-   "nome": "Vela «Melhor avó» com ursinho",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "maes"
-   ],
-   "preco": 15.99,
-   "frase": "Frasco de vidro com um ursinho de cera e «#Melhor avó» (ou a frase que escolher) em letras de cera.",
-   "aromas": true,
-   "cores": [
-    "azul",
-    "rosa",
-    "branco",
-    "bege"
-   ],
-   "texto": {
-    "rotulo": "Texto",
-    "max": 16,
-    "obrigatorio": true,
-    "exemplo": "Ex.: #Melhor avó"
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-melhor-avo-1"
-   ]
-  },
-  {
-   "id": "travessa-melhor-mae",
-   "nome": "Travessa coração «Melhor Mãe»",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "maes"
-   ],
-   "preco": 34.99,
-   "frase": "Travessa em forma de coração, com cera de cor, uma flor ou uma borboleta e «Melhor Mãe» em letras de cera.",
-   "tamanho": "500 ml",
-   "aromas": true,
-   "cores": [
-    "rosa",
-    "amarelo",
-    "branco",
-    "lilas",
-    "bege"
-   ],
-   "texto": {
-    "rotulo": "Texto",
-    "max": 20,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Melhor Mãe"
-   },
-   "personalizado": true,
-   "fotos": [
-    "travessa-melhor-mae-1",
-    "travessa-melhor-mae-2",
-    "travessa-melhor-mae-3"
-   ]
-  },
-  {
-   "id": "travessa-empresas",
-   "nome": "Travessa coração para equipas",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "empresas",
-    "agradecimento"
-   ],
-   "preco": 34.99,
-   "frase": "Travessa em forma de coração com flores de cera e o nome da equipa ou da pessoa.",
-   "tamanho": "500 ml",
-   "aromas": true,
-   "cores": [
-    "branco",
-    "bege",
-    "vermelho",
-    "rosa"
-   ],
-   "texto": {
-    "rotulo": "Nome da equipa ou da pessoa",
-    "max": 20,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Equipa Comercial"
-   },
-   "personalizado": true,
-   "fotos": [
-    "travessa-empresas-2",
-    "travessa-empresas-1"
-   ]
-  },
-  {
    "id": "vela-margarida-com-nome",
    "nome": "Vela com margarida e nome",
    "categoria": "personalizados",
    "ocasioes": [
-    "aniversario",
-    "agradecimento"
+    "com-nome"
    ],
    "preco": 15.99,
    "frase": "Copo de vidro com uma margarida de cera e o nome em letras de cera.",
@@ -608,7 +389,42 @@
     "vela-margarida-com-nome-1",
     "vela-margarida-com-nome-2",
     "vela-margarida-com-nome-3",
-    "vela-margarida-com-nome-4"
+    "vela-margarida-com-nome-4",
+    "vela-margarida-com-nome-5"
+   ]
+  },
+  {
+   "id": "travessa-com-nomes",
+   "nome": "Travessa coração com nomes",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "com-nome"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com uma flor ou rosinhas de cera e os nomes do casal ou da família.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "bege",
+    "rosa",
+    "vermelho",
+    "amarelo",
+    "verde"
+   ],
+   "texto": {
+    "rotulo": "Nomes",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Paulo, Maria e João"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-com-nomes-1",
+    "travessa-com-nomes-2",
+    "travessa-com-nomes-3",
+    "travessa-com-nomes-4",
+    "travessa-com-nomes-5"
    ]
   },
   {
@@ -616,8 +432,7 @@
    "nome": "Travessa coração com nome ou frase",
    "categoria": "personalizados",
    "ocasioes": [
-    "agradecimento",
-    "aniversario"
+    "com-nome"
    ],
    "preco": 34.99,
    "frase": "Travessa em forma de coração com uma flor ou uma borboleta de cera e um nome ou uma frase.",
@@ -634,40 +449,11 @@
     "rotulo": "Nome ou frase",
     "max": 24,
     "obrigatorio": true,
-    "exemplo": "Ex.: Conseguiste!"
+    "exemplo": "Ex.: Brilha muito!"
    },
    "personalizado": true,
    "fotos": [
-    "travessa-nome-ou-frase-1",
-    "travessa-nome-ou-frase-2"
-   ]
-  },
-  {
-   "id": "vela-obrigada",
-   "nome": "Vela «Obrigada» com flor",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "agradecimento",
-    "educadores"
-   ],
-   "preco": 15.99,
-   "frase": "Copo de vidro com uma flor de cera e «Obrigada» (ou outra palavra) em letras de cera.",
-   "aromas": true,
-   "cores": [
-    "branco",
-    "bege",
-    "rosa"
-   ],
-   "texto": {
-    "rotulo": "Texto",
-    "max": 12,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Obrigada"
-   },
-   "personalizado": true,
-   "fotos": [
-    "vela-obrigada-1",
-    "vela-obrigada-2"
+    "travessa-nome-ou-frase-1"
    ]
   },
   {
@@ -696,7 +482,9 @@
    "personalizado": true,
    "fotos": [
     "vela-aniversario-coroa-1",
-    "vela-aniversario-coroa-2"
+    "vela-aniversario-coroa-2",
+    "vela-aniversario-coroa-3",
+    "vela-aniversario-coroa-4"
    ]
   },
   {
@@ -726,8 +514,101 @@
    "fotos": [
     "travessa-aniversario-1",
     "travessa-aniversario-2",
-    "travessa-aniversario-3",
-    "travessa-com-nomes-1"
+    "travessa-aniversario-3"
+   ]
+  },
+  {
+   "id": "travessa-aniversario-frase",
+   "nome": "Travessa coração de aniversário com frase",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "aniversario"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com flores de cera e uma frase sua, como «70 anos de bênçãos».",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa",
+    "azul",
+    "lilas",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Frase",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: 70 anos de bênçãos"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-aniversario-frase-1",
+    "travessa-aniversario-frase-2"
+   ]
+  },
+  {
+   "id": "anos-de-casado",
+   "nome": "Anos de Casado",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "casamento"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com uma margarida, rosinhas de cera e os nomes do casal.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "bege",
+    "branco",
+    "dourado",
+    "perola",
+    "verde-seco",
+    "vermelho-vinho"
+   ],
+   "texto": {
+    "rotulo": "Nomes do casal",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Ana & Rui",
+    "ajuda": "Os anos de casamento pode escrevê-los nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "anos-de-casado-1"
+   ]
+  },
+  {
+   "id": "bodas-de-ouro",
+   "nome": "Bodas de Ouro",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "casamento"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com mãos dadas em cera, pó dourado e gipsofila, com os anos de casamento.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "bege",
+    "branco",
+    "dourado",
+    "perola",
+    "verde-seco",
+    "vermelho-vinho"
+   ],
+   "texto": {
+    "rotulo": "Quantos anos de casamento se está a comemorar?",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: 50",
+    "ajuda": "Os nomes do casal pode escrevê-los nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "bodas-de-ouro-1",
+    "bodas-de-ouro-2",
+    "bodas-de-ouro-3"
    ]
   },
   {
@@ -755,39 +636,7 @@
    "personalizado": true,
    "fotos": [
     "travessa-maos-dadas-1",
-    "travessa-maos-dadas-2",
-    "travessa-maos-dadas-3",
-    "travessa-maos-dadas-4"
-   ]
-  },
-  {
-   "id": "travessa-com-nomes",
-   "nome": "Travessa coração com nomes",
-   "categoria": "personalizados",
-   "ocasioes": [
-    "maes"
-   ],
-   "preco": 34.99,
-   "frase": "Travessa em forma de coração com uma flor ou rosinhas de cera e os nomes do casal ou da família.",
-   "tamanho": "500 ml",
-   "aromas": true,
-   "cores": [
-    "branco",
-    "bege",
-    "vermelho",
-    "rosa",
-    "amarelo"
-   ],
-   "texto": {
-    "rotulo": "Nomes",
-    "max": 30,
-    "obrigatorio": true,
-    "exemplo": "Ex.: Paulo, Maria e João"
-   },
-   "personalizado": true,
-   "fotos": [
-    "travessa-com-nomes-2",
-    "travessa-com-nomes-3"
+    "travessa-maos-dadas-2"
    ]
   },
   {
@@ -795,16 +644,15 @@
    "nome": "Travessa coração «Te amo»",
    "categoria": "personalizados",
    "ocasioes": [
-    "casamento"
+    "namorados"
    ],
    "preco": 34.99,
-   "frase": "Cera cor-de-rosa, um coração de rosas ou mãos dadas, os anos juntos e «Te amo» em letras de cera.",
+   "frase": "Travessa em forma de coração com um coração de rosas ou mãos dadas, os anos juntos e «Te amo» em letras de cera.",
    "tamanho": "500 ml",
    "aromas": true,
    "cores": [
-    "rosa",
-    "vermelho",
-    "branco"
+    "branco",
+    "rosa-clarinho"
    ],
    "texto": {
     "rotulo": "Frase e anos",
@@ -816,6 +664,698 @@
    "fotos": [
     "travessa-te-amo-1",
     "travessa-te-amo-2"
+   ]
+  },
+  {
+   "id": "vela-casal-abracado",
+   "nome": "Casal abraçado",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 12.99,
+   "frase": "Vela em forma de casal abraçado, com pó dourado.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "vela-casal-abracado-1"
+   ]
+  },
+  {
+   "id": "vela-ursinhos-com-coracao",
+   "nome": "Ursinhos abraçados com coração",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 12.99,
+   "frase": "Dois ursinhos abraçados, com uma coroa de rosas e um coração por cima.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "vela-ursinhos-com-coracao-1"
+   ]
+  },
+  {
+   "id": "vela-casal-enlacado",
+   "nome": "Casal enlaçado",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 12.99,
+   "frase": "Vela em forma de casal enlaçado, com pó dourado.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "vela-casal-enlacado-1"
+   ]
+  },
+  {
+   "id": "copo-love",
+   "nome": "Copo «Love»",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com cera esfarelada e «Love» em letras douradas.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "copo-love-1"
+   ]
+  },
+  {
+   "id": "barra-love-you",
+   "nome": "Barra «Love you»",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 9.99,
+   "frase": "Vela em forma de barra, com «Love you» em relevo e pó dourado.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "barra-love-you-1"
+   ]
+  },
+  {
+   "id": "copo-de-doces",
+   "nome": "Copo de doces",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com cera esfarelada, donut, tabletes e bolachas de cera.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "copo-de-doces-1"
+   ]
+  },
+  {
+   "id": "copo-com-coracao",
+   "nome": "Copo com coração",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com cera esfarelada e um coração de cera com um desenho dourado.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "copo-com-coracao-1",
+    "copo-com-coracao-2",
+    "copo-com-coracao-3"
+   ]
+  },
+  {
+   "id": "vela-casal-apaixonado",
+   "nome": "Casal apaixonado",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 9.99,
+   "frase": "Vela plana em forma de casal apaixonado, com os pormenores em relevo.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "vela-casal-apaixonado-1"
+   ]
+  },
+  {
+   "id": "vela-ursinho-coracao-de-rosas",
+   "nome": "Ursinho com coração de rosas",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "namorados"
+   ],
+   "preco": 12.99,
+   "frase": "Ursinho a segurar um grande coração de rosas, todo em cera.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "rosa-clarinho"
+   ],
+   "fotos": [
+    "vela-ursinho-coracao-de-rosas-1",
+    "vela-ursinho-coracao-de-rosas-2"
+   ]
+  },
+  {
+   "id": "vela-bebe-casca-de-coco",
+   "nome": "Vela de bebé em casca de coco",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "nascimento"
+   ],
+   "preco": 16.99,
+   "frase": "Meia casca de coco com um bebé a dormir, estrelas e corações em cera e o nome do bebé.",
+   "aromas": true,
+   "cores": [
+    "azul",
+    "rosa",
+    "lilas",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Duarte"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-bebe-casca-de-coco-1",
+    "vela-bebe-casca-de-coco-2",
+    "vela-bebe-casca-de-coco-3"
+   ]
+  },
+  {
+   "id": "vela-bebe-ursinho-margarida",
+   "nome": "Vela de bebé com ursinho e margarida",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "nascimento"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com um ursinho, uma margarida e corações de cera e o nome do bebé.",
+   "aromas": true,
+   "cores": [
+    "bege",
+    "rosa",
+    "lilas",
+    "branco"
+   ],
+   "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Leonor"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-bebe-ursinho-margarida-1",
+    "vela-bebe-ursinho-margarida-2"
+   ]
+  },
+  {
+   "id": "vela-bebe-estrelas",
+   "nome": "Vela de bebé com estrelas",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "nascimento"
+   ],
+   "preco": 15.99,
+   "frase": "Frasco de vidro com um bebé a dormir, estrelas e corações em cera e o nome à volta.",
+   "aromas": true,
+   "cores": [
+    "azul",
+    "rosa",
+    "lilas",
+    "branco"
+   ],
+   "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Tomás"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-bebe-estrelas-1",
+    "vela-bebe-estrelas-2",
+    "vela-bebe-estrelas-3"
+   ]
+  },
+  {
+   "id": "vela-crianca-ursinho",
+   "nome": "Vela de criança com ursinho",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "criancas"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com um ursinho sentado, uma estrela e o nome da criança em letras de cera.",
+   "tamanho": "180 ml",
+   "aromas": true,
+   "cores": [
+    "bege",
+    "branco",
+    "azul",
+    "rosa"
+   ],
+   "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Luís"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-crianca-ursinho-1"
+   ]
+  },
+  {
+   "id": "vela-crianca-comboio",
+   "nome": "Vela de criança com comboio",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "criancas"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com um comboio de cera e o nome da criança em letras de cera.",
+   "tamanho": "180 ml",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "azul",
+    "rosa",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Pedro"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-crianca-comboio-1"
+   ]
+  },
+  {
+   "id": "vela-crianca-carrinho",
+   "nome": "Vela de criança com carrinho",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "criancas"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com um carrinho prateado, um coração de cera e o nome da criança.",
+   "tamanho": "180 ml",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "azul",
+    "rosa",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Tiago"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-crianca-carrinho-1"
+   ]
+  },
+  {
+   "id": "vela-crianca-rotulo",
+   "nome": "Vela de criança com rótulo",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "criancas"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com ursinho, estrela e corações de cera, o nome da criança e um rótulo com uma mensagem.",
+   "tamanho": "180 ml",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "branco",
+    "azul",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Beatriz",
+    "ajuda": "A mensagem do rótulo pode escrevê-la nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-crianca-rotulo-1",
+    "vela-crianca-rotulo-2"
+   ]
+  },
+  {
+   "id": "vela-borboleta",
+   "nome": "Vela com borboleta",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "criancas"
+   ],
+   "preco": 12.99,
+   "frase": "Copo de vidro com uma borboleta de cera e corações prateados.",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "bege"
+   ],
+   "fotos": [
+    "vela-borboleta-1"
+   ]
+  },
+  {
+   "id": "vela-educadora",
+   "nome": "Vela para a educadora",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "educadores"
+   ],
+   "preco": 15.99,
+   "frase": "Com coração, chocolate e donut em cera, o nome e um rótulo de agradecimento. Vela para educadoras, auxiliares, pediatras, amas, enfermeiras, etc.",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "branco",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Nome",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Carolina",
+    "ajuda": "A mensagem do rótulo pode escrevê-la nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-educadora-1",
+    "vela-educadora-2",
+    "vela-educadora-3"
+   ]
+  },
+  {
+   "id": "vela-professora",
+   "nome": "Vela para professores",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "educadores"
+   ],
+   "preco": 15.99,
+   "frase": "Coberta de doces de cera (donut, tabletes, bolachas e letras ABC), com rótulo e cartão. Rosa para a professora, azul para o professor.",
+   "tamanho": "220 ml",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "azul"
+   ],
+   "texto": {
+    "rotulo": "Indique a disciplina do professor/a",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Matemática",
+    "ajuda": "O nome e a mensagem do cartão pode escrevê-los nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-professora-1",
+    "vela-professora-2",
+    "vela-professora-3"
+   ]
+  },
+  {
+   "id": "travessa-melhor-mae-borboleta",
+   "nome": "Travessa coração «Melhor Mãe» com borboleta",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "maes"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com uma borboleta, corações e «Melhor Mãe» em letras de cera.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "bege",
+    "amarelo"
+   ],
+   "texto": {
+    "rotulo": "Texto",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Melhor Mãe"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-melhor-mae-borboleta-1"
+   ]
+  },
+  {
+   "id": "vela-melhor-avo",
+   "nome": "Vela «Melhor avó» com ursinho",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "maes"
+   ],
+   "preco": 15.99,
+   "frase": "Frasco de vidro com um ursinho de cera, «#Melhor avó» (ou a frase que escolher) em letras de cera e um rótulo.",
+   "aromas": true,
+   "cores": [
+    "azul",
+    "rosa",
+    "branco",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Texto",
+    "max": 16,
+    "obrigatorio": true,
+    "exemplo": "Ex.: #Melhor avó",
+    "ajuda": "A frase do rótulo (ex.: «Amo-te avó!») pode escrevê-la nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-melhor-avo-1",
+    "vela-melhor-avo-2",
+    "vela-melhor-avo-3",
+    "vela-melhor-avo-4",
+    "vela-melhor-avo-5"
+   ]
+  },
+  {
+   "id": "travessa-melhor-mae",
+   "nome": "Travessa coração «Melhor Mãe» com flor",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "maes"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com cera de cor, uma flor, rosinhas e «Melhor Mãe» em letras de cera.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "amarelo",
+    "branco",
+    "lilas",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Texto",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Melhor Mãe"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-melhor-mae-1",
+    "travessa-melhor-mae-2"
+   ]
+  },
+  {
+   "id": "vela-obrigada",
+   "nome": "Vela «Obrigada» com margarida",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "agradecimento"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com uma margarida de cera e «Obrigada» (ou outra palavra) em letras de cera.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "bege",
+    "rosa"
+   ],
+   "texto": {
+    "rotulo": "Texto",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Obrigada"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-obrigada-1"
+   ]
+  },
+  {
+   "id": "vela-obrigada-gerbera",
+   "nome": "Vela «Obrigada» com gérbera",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "agradecimento"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com uma gérbera de cera e «Obrigada» (ou outra palavra) em letras de cera.",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "bege",
+    "rosa"
+   ],
+   "texto": {
+    "rotulo": "Texto",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Obrigada"
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-obrigada-gerbera-1"
+   ]
+  },
+  {
+   "id": "travessa-conseguiste",
+   "nome": "Travessa coração «Conseguiste!»",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "agradecimento"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com uma borboleta e corações de cera e «Conseguiste!» (ou outra frase) em letras de cera.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "bege"
+   ],
+   "texto": {
+    "rotulo": "Frase",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Conseguiste!"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-conseguiste-1"
+   ]
+  },
+  {
+   "id": "travessa-empresas",
+   "nome": "Travessa coração para equipas",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "empresas"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com flores e corações de cera e o nome da equipa.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "branco",
+    "bege",
+    "vermelho",
+    "rosa"
+   ],
+   "texto": {
+    "rotulo": "Nome da equipa",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Equipa Comercial"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-empresas-1"
+   ]
+  },
+  {
+   "id": "travessa-profissionais",
+   "nome": "Travessa coração para profissionais",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "empresas"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com uma borboleta, rosas e corações de cera, a profissão e o nome.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "bege",
+    "branco",
+    "amarelo",
+    "rosa"
+   ],
+   "texto": {
+    "rotulo": "Profissão e nome",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Enf. Catarina"
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-profissionais-1"
+   ]
+  },
+  {
+   "id": "vela-logotipo",
+   "nome": "Vela com o logótipo da empresa",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "empresas"
+   ],
+   "preco": 15.99,
+   "frase": "Copo de vidro com o logótipo da sua empresa em cera.",
+   "aromas": true,
+   "texto": {
+    "rotulo": "Nome da empresa",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Lima & Filhos",
+    "ajuda": "O logótipo pode enviá-lo depois da encomenda."
+   },
+   "personalizado": true,
+   "fotos": [
+    "vela-logotipo-1"
    ]
   },
   {

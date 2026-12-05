@@ -3,7 +3,8 @@
 // da primeira encomenda, o botão dos 5%, as opiniões, a frase e os vídeos da capa (pela ordem da Joyce) na página
 // inicial, as 4 horas nos cuidados, nada de 70%/30%, «Conheça os nossos aromas» (a página e o rodapé), as velas de aroma
 // a 15,99 € (com a de frutos vermelhos e a de canela), as travessas a 500 ml, o Miminho de Natal (4,99 €, 80 ml), a
-// «mensagem especial» nas observações, os
+// «mensagem especial» nas observações, as categorias e as velas dos personalizados como ela as pediu a 4 dez à noite
+// (Personalizadas com Nome, Namorados, Agradecimentos e felicitações, professores, casamento…), os
 // produtos do cesto (loja.json), o Livro de Reclamações no rodapé, o botão «Encomendar e pagar», nenhum telefone à vista
 // e nenhuma das frases que a lei proíbe (legal-comum).
 // Corre depois de construir:  node scripts/testar.mjs [_site] [/base]   (--final: falha também com «[por confirmar]»)
@@ -82,8 +83,9 @@ for (const f of paginas) {
   if (naEncomenda === /data-cupao>/.test(h)) falha(f, naEncomenda ? 'a encomenda não leva o botão dos 5%' : 'falta o botão dos 5%');
   if (/data-pagina="inicio"/.test(h)) {
     if (!/class="quem__frase">Nenhuma vela é por acaso\.</.test(h)) falha(f, 'falta a frase «Nenhuma vela é por acaso.» em destaque');
-    const ordem = ['capa-coco', 'capa-verter', 'capa-margaridas'].map((n) => h.indexOf(`/assets/video/${n}.mp4`));
-    if (ordem.some((i) => i < 0) || !(ordem[0] < ordem[1] && ordem[1] < ordem[2])) falha(f, 'os vídeos da capa não estão pela ordem da Joyce (coco, verter, margaridas)');
+    const ordem = ['capa-coco', 'capa-pavios', 'capa-margaridas'].map((n) => h.indexOf(`/assets/video/${n}.mp4`));
+    if (ordem.some((i) => i < 0) || !(ordem[0] < ordem[1] && ordem[1] < ordem[2])) falha(f, 'os vídeos da capa não estão pela ordem da Joyce (coco, pavios, margaridas)');
+    if (h.includes('/assets/video/capa-verter')) falha(f, 'o vídeo da cera a verter saiu da capa (a Joyce, 4 dez 20:01)');
   }
   if (/data-pagina="ajuda"/.test(h) && !texto.includes('mais de 4 horas seguidas')) falha(f, 'os cuidados não dizem as 4 horas seguidas');
   if (/\b70 ?%|\b30 ?% na entrega|momentos diferentes/.test(texto)) falha(f, 'pagar em duas vezes (70%/30%) saiu a pedido da Joyce');
@@ -137,6 +139,29 @@ for (const p of catalogo.produtos) if (/^Travessa coração/.test(p.nome) && p.t
 // a vela de Natal da educadora passou a «Miminho de Natal», a 4,99 € e com 80 ml (a Joyce, 4 dez 19:33 e 19:41)
 const miminho = catalogo.produtos.find((p) => p.id === 'miminho-de-natal');
 if (!miminho || miminho.nome !== 'Miminho de Natal' || miminho.preco !== 4.99 || miminho.tamanho !== '80 ml' || !/^O miminho ideal para ti/.test(miminho.frase)) falha('content/produtos.json', 'o Miminho de Natal não está como a Joyce pediu (nome, 4,99 €, 80 ml, a descrição dela)');
+// o que a Joyce pediu a 4 dez, 20:01–20:59, para os personalizados
+const C = 'content/produtos.json';
+const pers = catalogo.produtos.filter((p) => p.categoria === 'personalizados');
+const nomeOc = (id) => catalogo.ocasioes.find((o) => o.id === id)?.nome;
+const deOc = (id) => pers.filter((p) => p.ocasioes.includes(id)).map((p) => p.id);
+if (nomeOc('com-nome') !== 'Personalizadas com Nome' || !deOc('com-nome').length) falha(C, 'falta a categoria «Personalizadas com Nome»');
+if (nomeOc('namorados') !== 'Namorados' || deOc('namorados').length < 10) falha(C, 'falta a categoria «Namorados» com as velas dela');
+if (nomeOc('agradecimento') !== 'Agradecimentos e felicitações') falha(C, 'a categoria é «Agradecimentos e felicitações»');
+if (deOc('cha-de-bebe').length) falha(C, 'o «Chá de bebé» saiu dos personalizados (fica só «Nascimento»)');
+if (deOc('aniversario').join() !== 'vela-aniversario-coroa,travessa-aniversario,travessa-aniversario-frase') falha(C, 'em Aniversário só ficam as do álbum dela');
+if (deOc('educadores').includes('vela-obrigada')) falha(C, 'a vela «Obrigada» saiu de Educadores');
+if (deOc('maes').includes('travessa-com-nomes')) falha(C, 'a travessa com nomes saiu de Mães e avós');
+for (const p of pers.filter((x) => x.ocasioes.includes('namorados'))) if ((p.cores || []).join() !== 'branco,rosa-clarinho') falha(C, `${p.id}: nos Namorados as cores são branco e rosa clarinho`);
+const prof = pers.find((p) => p.id === 'vela-professora');
+if (!prof || prof.nome !== 'Vela para professores' || prof.tamanho !== '220 ml' || (prof.cores || []).join() !== 'rosa,azul' || !/disciplina do professor\/a/.test(prof.texto?.rotulo || '')) falha(C, 'a vela para professores não está como a Joyce pediu (nome, 220 ml, rosa e azul, a disciplina)');
+const educ = pers.find((p) => p.id === 'vela-educadora');
+if (!educ || !/educadoras, auxiliares, pediatras, amas, enfermeiras/.test(educ.frase) || educ.fotos.length < 3) falha(C, 'a vela da educadora não está como a Joyce pediu (a frase dela e mais fotografias)');
+for (const id of ['anos-de-casado', 'bodas-de-ouro']) {
+  const p = pers.find((x) => x.id === id);
+  if (!p || p.tamanho !== '500 ml' || (p.cores || []).join() !== 'bege,branco,dourado,perola,verde-seco,vermelho-vinho') falha(C, `${id}: 500 ml e as cores dela (bege, branco, dourado, pérola, verde seco, vermelho vinho)`);
+}
+if (pers.find((x) => x.id === 'bodas-de-ouro')?.texto?.rotulo !== 'Quantos anos de casamento se está a comemorar?') falha(C, 'nas Bodas de Ouro o campo é «Quantos anos de casamento se está a comemorar?»');
+for (const id of ['vela-crianca-ursinho', 'vela-crianca-comboio', 'vela-crianca-carrinho', 'vela-crianca-rotulo', 'vela-bebe-ursinho-margarida', 'travessa-melhor-mae-borboleta', 'travessa-profissionais', 'vela-logotipo', 'vela-obrigada-gerbera', 'travessa-conseguiste']) if (!pers.some((x) => x.id === id)) falha(C, `falta ${id} (pedida pela Joyce a 4 dez)`);
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.slice(0, 60).join('\n')); process.exit(1); }
 console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, partilhas, noindex, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos`);

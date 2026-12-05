@@ -1,4 +1,49 @@
 {
+ "anos-de-casado-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "barra-love-you-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "bodas-de-ouro-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "bodas-de-ouro-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "bodas-de-ouro-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "brinde-anjo-da-guarda-1": {
   "w": 900,
   "h": 1125,
@@ -305,6 +350,51 @@
    1080
   ]
  },
+ "copo-com-coracao-1": {
+  "w": 1037,
+  "h": 1296,
+  "larguras": [
+   360,
+   720,
+   1037
+  ]
+ },
+ "copo-com-coracao-2": {
+  "w": 958,
+  "h": 1198,
+  "larguras": [
+   360,
+   720,
+   958
+  ]
+ },
+ "copo-com-coracao-3": {
+  "w": 794,
+  "h": 992,
+  "larguras": [
+   360,
+   720,
+   794
+  ]
+ },
+ "copo-de-doces-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "copo-love-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "coracao-de-rosas-1": {
   "w": 1080,
   "h": 1350,
@@ -500,6 +590,24 @@
    1080
   ]
  },
+ "travessa-aniversario-frase-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-aniversario-frase-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "travessa-com-nomes-1": {
   "w": 1080,
   "h": 1350,
@@ -527,21 +635,40 @@
    1080
   ]
  },
- "travessa-empresas-1": {
-  "w": 581,
-  "h": 726,
-  "larguras": [
-   360,
-   581
-  ]
- },
- "travessa-empresas-2": {
+ "travessa-com-nomes-4": {
   "w": 1080,
   "h": 1350,
   "larguras": [
    360,
    720,
    1080
+  ]
+ },
+ "travessa-com-nomes-5": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-conseguiste-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-empresas-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
   ]
  },
  "travessa-familia-1": {
@@ -589,24 +716,6 @@
    1080
   ]
  },
- "travessa-maos-dadas-3": {
-  "w": 1080,
-  "h": 1350,
-  "larguras": [
-   360,
-   720,
-   1080
-  ]
- },
- "travessa-maos-dadas-4": {
-  "w": 1080,
-  "h": 1350,
-  "larguras": [
-   360,
-   720,
-   1080
-  ]
- },
  "travessa-melhor-mae-1": {
   "w": 1080,
   "h": 1350,
@@ -625,7 +734,7 @@
    1080
   ]
  },
- "travessa-melhor-mae-3": {
+ "travessa-melhor-mae-borboleta-1": {
   "w": 1080,
   "h": 1350,
   "larguras": [
@@ -643,7 +752,7 @@
    1080
   ]
  },
- "travessa-nome-ou-frase-2": {
+ "travessa-profissionais-1": {
   "w": 1080,
   "h": 1350,
   "larguras": [
@@ -688,6 +797,24 @@
    1080
   ]
  },
+ "vela-aniversario-coroa-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-aniversario-coroa-4": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "vela-bebe-casca-de-coco-1": {
   "w": 1080,
   "h": 1350,
@@ -704,6 +831,15 @@
    360,
    720,
    960
+  ]
+ },
+ "vela-bebe-casca-de-coco-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
   ]
  },
  "vela-bebe-estrelas-1": {
@@ -733,6 +869,24 @@
    1080
   ]
  },
+ "vela-bebe-ursinho-margarida-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-bebe-ursinho-margarida-2": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
  "vela-borboleta-1": {
   "w": 900,
   "h": 1125,
@@ -742,31 +896,76 @@
    900
   ]
  },
- "vela-crianca-com-nome-1": {
-  "w": 900,
-  "h": 1125,
-  "larguras": [
-   360,
-   720,
-   900
-  ]
- },
- "vela-crianca-com-nome-2": {
-  "w": 900,
-  "h": 1125,
-  "larguras": [
-   360,
-   720,
-   900
-  ]
- },
- "vela-crianca-com-nome-3": {
+ "vela-casal-abracado-1": {
   "w": 1080,
   "h": 1350,
   "larguras": [
    360,
    720,
    1080
+  ]
+ },
+ "vela-casal-apaixonado-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-casal-enlacado-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-crianca-carrinho-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-crianca-comboio-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
+  ]
+ },
+ "vela-crianca-rotulo-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-crianca-rotulo-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-crianca-ursinho-1": {
+  "w": 900,
+  "h": 1125,
+  "larguras": [
+   360,
+   720,
+   900
   ]
  },
  "vela-de-natal-com-nome-1": {
@@ -832,6 +1031,33 @@
    1080
   ]
  },
+ "vela-educadora-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-educadora-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-logotipo-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "vela-margarida-com-nome-1": {
   "w": 1080,
   "h": 1350,
@@ -868,7 +1094,52 @@
    1080
   ]
  },
+ "vela-margarida-com-nome-5": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "vela-melhor-avo-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-melhor-avo-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-melhor-avo-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-melhor-avo-4": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-melhor-avo-5": {
   "w": 1080,
   "h": 1350,
   "larguras": [
@@ -886,7 +1157,7 @@
    1080
   ]
  },
- "vela-obrigada-2": {
+ "vela-obrigada-gerbera-1": {
   "w": 1080,
   "h": 1350,
   "larguras": [
@@ -896,21 +1167,57 @@
   ]
  },
  "vela-professora-1": {
-  "w": 827,
-  "h": 1034,
+  "w": 1080,
+  "h": 1350,
   "larguras": [
    360,
    720,
-   827
+   1080
   ]
  },
  "vela-professora-2": {
-  "w": 799,
-  "h": 999,
+  "w": 1080,
+  "h": 1350,
   "larguras": [
    360,
    720,
-   799
+   1080
+  ]
+ },
+ "vela-professora-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-ursinho-coracao-de-rosas-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-ursinho-coracao-de-rosas-2": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-ursinhos-com-coracao-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
   ]
  }
 }

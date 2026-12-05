@@ -14,9 +14,10 @@ import {
 } from './partes.mjs';
 import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria, aromas } from './comuns.mjs';
 
-// A ordem que a Joyce pediu (4 dez): o coco com 2 pavios (o escuro, por baixo do título; no telemóvel é o único), a cera
-// a verter e a vela das margaridas.
-const capaVideos = () => { const v = ['capa-coco', 'capa-verter', 'capa-margaridas'].filter((n) => VIDEOS[n]); return v.length ? v : Object.keys(VIDEOS).slice(0, 3); };
+// A ordem que a Joyce pediu (4 dez): o coco com 2 pavios (o escuro, por baixo do título; no telemóvel é o único), os
+// copos com os pauzinhos dos pavios e as margaridas (em vez da cera a verter: ela pediu-o às 20:01 e disse que fica este)
+// e a vela das margaridas.
+const capaVideos = () => { const v = ['capa-coco', 'capa-pavios', 'capa-margaridas'].filter((n) => VIDEOS[n]); return v.length ? v : Object.keys(VIDEOS).slice(0, 3); };
 
 // A faixa: um texto mais curto no telemóvel, onde as duas ficam uma por cima da outra (a do Natal sobe com a página).
 const faixa = () => `<div class="faixa">${FAIXA.map((f) => `<a href="${f.href}"${f.ate ? ` data-ate="${f.ate}"` : ''}>${f.curto
