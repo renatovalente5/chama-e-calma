@@ -1,0 +1,25 @@
+{
+  "nome": "Copo com mãos dadas",
+  "categoria": "brindes",
+  "ocasioes": [
+    "casamento"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Copo de vidro com mãos dadas em cera e etiqueta personalizada.",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Texto da etiqueta",
+    "max": 60,
+    "obrigatorio": false,
+    "exemplo": "Ex.: Para lembrar que o amor perfuma, ilumina e aquece!"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-copo-maos-dadas-1",
+    "brinde-copo-maos-dadas-2",
+    "brinde-copo-maos-dadas-3"
+  ],
+  "ordem": 490,
+  "publicado": true
+}

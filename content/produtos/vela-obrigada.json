@@ -1,0 +1,27 @@
+{
+  "nome": "Vela «Obrigada» com margarida",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "agradecimento"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com uma margarida de cera e «Obrigada» (ou outra palavra) em letras de cera.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "bege",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Texto",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Obrigada"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-obrigada-1"
+  ],
+  "ordem": 410,
+  "publicado": true
+}

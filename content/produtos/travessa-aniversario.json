@@ -1,0 +1,31 @@
+{
+  "nome": "Travessa coração de aniversário",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "aniversario"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com flores e corações de cera, a idade e o nome.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "bege",
+    "vermelho"
+  ],
+  "texto": {
+    "rotulo": "Nome e idade",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Fátima 64"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-aniversario-1",
+    "travessa-aniversario-2",
+    "travessa-aniversario-3"
+  ],
+  "ordem": 120,
+  "publicado": true
+}

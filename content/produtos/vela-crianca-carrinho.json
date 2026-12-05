@@ -1,0 +1,29 @@
+{
+  "nome": "Vela de criança com carrinho",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "criancas"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com um carrinho prateado, um coração de cera e o nome da criança.",
+  "tamanho": "180 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "azul",
+    "rosa",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Tiago"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-crianca-carrinho-1"
+  ],
+  "ordem": 330,
+  "publicado": true
+}

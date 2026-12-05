@@ -1,0 +1,201 @@
+{
+  "categorias": [
+    {
+      "id": "natal",
+      "nome": "Natal 2026",
+      "curto": "Natal",
+      "frase": "Velas para oferecer neste Natal. Encomendas até 18 de dezembro.",
+      "foto": "capa-natal"
+    },
+    {
+      "id": "personalizados",
+      "nome": "Presentes personalizados",
+      "curto": "Personalizados",
+      "frase": "Com o nome, a frase, a cor e o aroma que escolher.",
+      "foto": "capa-personalizados"
+    },
+    {
+      "id": "brindes",
+      "nome": "Brindes",
+      "curto": "Brindes",
+      "frase": "Lembranças para casamentos, batizados, aniversários e nascimentos. Preço por unidade, com desconto acima de 30 unidades.",
+      "foto": "capa-brindes"
+    },
+    {
+      "id": "aromas",
+      "nome": "Velas de aroma",
+      "curto": "Aromas",
+      "frase": "Cera de soja, 180 ml, nos aromas da casa. Duram cerca de 48 horas.",
+      "foto": "capa-aromas"
+    }
+  ],
+  "ocasioes": [
+    {
+      "id": "com-nome",
+      "nome": "Personalizadas com Nome"
+    },
+    {
+      "id": "aniversario",
+      "nome": "Aniversário"
+    },
+    {
+      "id": "casamento",
+      "nome": "Casamento"
+    },
+    {
+      "id": "namorados",
+      "nome": "Namorados"
+    },
+    {
+      "id": "batizado",
+      "nome": "Batizado"
+    },
+    {
+      "id": "nascimento",
+      "nome": "Nascimento"
+    },
+    {
+      "id": "criancas",
+      "nome": "Crianças"
+    },
+    {
+      "id": "educadores",
+      "nome": "Educadores"
+    },
+    {
+      "id": "maes",
+      "nome": "Mães e avós"
+    },
+    {
+      "id": "agradecimento",
+      "nome": "Agradecimentos e felicitações"
+    },
+    {
+      "id": "empresas",
+      "nome": "Empresas"
+    }
+  ],
+  "aromas": [
+    {
+      "id": "alecrim",
+      "nome": "Alecrim",
+      "descricao": "Fresco e verde, a lembrar o jardim.",
+      "cor": "#93a57f"
+    },
+    {
+      "id": "baunilha",
+      "nome": "Baunilha",
+      "descricao": "Suave e cremosa. Para a pessoa doce, que está sempre lá para os outros.",
+      "cor": "#ead6ad"
+    },
+    {
+      "id": "canela",
+      "nome": "Canela",
+      "descricao": "Quente e especiada. Para a pessoa intensa, cheia de personalidade.",
+      "cor": "#b47544"
+    },
+    {
+      "id": "baunilha-canela",
+      "nome": "Baunilha e canela",
+      "descricao": "O quente da canela com o doce da baunilha.",
+      "cor": "#ead6ad #b47544"
+    },
+    {
+      "id": "canela-maca",
+      "nome": "Canela e maçã",
+      "descricao": "A canela quente com a doçura da maçã.",
+      "cor": "#b47544 #c4463f"
+    },
+    {
+      "id": "coco",
+      "nome": "Coco",
+      "descricao": "Doce e quente. Para a pessoa leve, que traz energia de verão.",
+      "cor": "#f1e9dc"
+    },
+    {
+      "id": "eucalipto",
+      "nome": "Eucalipto",
+      "descricao": "Fresco e limpo, para respirar fundo.",
+      "cor": "#86aba3"
+    },
+    {
+      "id": "frutos-vermelhos",
+      "nome": "Frutos vermelhos",
+      "descricao": "Doce e frutado. Para a pessoa vibrante, cheia de energia.",
+      "cor": "#b2343f"
+    },
+    {
+      "id": "lavanda",
+      "nome": "Lavanda",
+      "descricao": "Floral e suave. Para a pessoa calma, que transmite paz.",
+      "cor": "#b9a6d3"
+    }
+  ],
+  "cores": [
+    {
+      "id": "branco",
+      "nome": "Branco",
+      "hex": "#f7f3ec"
+    },
+    {
+      "id": "bege",
+      "nome": "Bege",
+      "hex": "#e8d6bc"
+    },
+    {
+      "id": "rosa",
+      "nome": "Rosa",
+      "hex": "#f2c4c4"
+    },
+    {
+      "id": "vermelho",
+      "nome": "Vermelho",
+      "hex": "#b3263a"
+    },
+    {
+      "id": "verde",
+      "nome": "Verde",
+      "hex": "#86ad94"
+    },
+    {
+      "id": "azul",
+      "nome": "Azul",
+      "hex": "#9cc2e5"
+    },
+    {
+      "id": "lilas",
+      "nome": "Lilás",
+      "hex": "#c9b3d9"
+    },
+    {
+      "id": "amarelo",
+      "nome": "Amarelo",
+      "hex": "#f2dc7a"
+    },
+    {
+      "id": "rosa-clarinho",
+      "nome": "Rosa clarinho",
+      "hex": "#f7dde0"
+    },
+    {
+      "id": "dourado",
+      "nome": "Dourado",
+      "hex": "#c9a45c"
+    },
+    {
+      "id": "perola",
+      "nome": "Pérola",
+      "hex": "#eee6da"
+    },
+    {
+      "id": "verde-seco",
+      "nome": "Verde seco",
+      "hex": "#9a9c78"
+    },
+    {
+      "id": "vermelho-vinho",
+      "nome": "Vermelho vinho",
+      "hex": "#7a2332"
+    }
+  ]
+}

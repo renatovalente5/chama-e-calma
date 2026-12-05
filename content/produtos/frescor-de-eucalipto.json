@@ -1,0 +1,16 @@
+{
+  "nome": "Frescor de Eucalipto",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a eucalipto, fresco e limpo. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "eucalipto",
+  "observacoes": false,
+  "fotos": [
+    "frescor-de-eucalipto-1"
+  ],
+  "ordem": 630,
+  "publicado": true
+}

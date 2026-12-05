@@ -1,0 +1,19 @@
+{
+  "nome": "Coração de rosas",
+  "categoria": "natal",
+  "ocasioes": [],
+  "preco": 8.99,
+  "frase": "Copo de vidro com um coração de rosas em cera, cor-de-rosa ou vermelho.",
+  "tamanho": "120 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "vermelho"
+  ],
+  "fotos": [
+    "coracao-de-rosas-1",
+    "coracao-de-rosas-2"
+  ],
+  "ordem": 20,
+  "publicado": true
+}

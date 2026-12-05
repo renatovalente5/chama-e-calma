@@ -1,0 +1,17 @@
+{
+  "nome": "Energia de Canela",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a canela, quente e especiado. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "canela",
+  "observacoes": false,
+  "fotos": [
+    "energia-de-canela-1",
+    "energia-de-canela-2"
+  ],
+  "ordem": 650,
+  "publicado": true
+}

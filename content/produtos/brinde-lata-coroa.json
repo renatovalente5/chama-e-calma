@@ -1,0 +1,31 @@
+{
+  "nome": "Lata com coroa e número",
+  "categoria": "brindes",
+  "ocasioes": [
+    "aniversario"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Vela em lata dourada, prateada ou branca, com coroa e número de cera em duas cores e etiqueta.",
+  "aromas": true,
+  "cores": [
+    "verde",
+    "rosa",
+    "azul",
+    "branco",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Número",
+    "max": 3,
+    "obrigatorio": true,
+    "exemplo": "Ex.: 50"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-lata-coroa-1",
+    "brinde-lata-coroa-2"
+  ],
+  "ordem": 580,
+  "publicado": true
+}

@@ -1,0 +1,82 @@
+{
+  "nome": "Chama & Calma",
+  "lema": "Velas e aromas",
+  "frase": "Há presentes que se esquecem. E há os que ficam acesos.",
+  "descricao": "Velas de cera de soja feitas à mão: presentes personalizados, brindes para casamentos e batizados, velas de aroma e o Natal 2026. Envio por CTT ou entrega na Linha de Sintra.",
+  "dona": "Joyce Rocha",
+  "desde": "novembro de 2023",
+  "email": "chamaecalma@gmail.com",
+  "whatsapp": "351961385718",
+  "telefone": "961 385 718",
+  "instagram": "chamaecalma",
+  "facebook": null,
+  "tiktok": null,
+  "local": "Agualva-Cacém, Sintra",
+  "concelho": "Sintra",
+  "empresa": {
+    "nome": "Joyce Mayara Fortes Rocha",
+    "nif": "268277419",
+    "morada": null,
+    "email": "chamaecalma@gmail.com"
+  },
+  "pagamentos": [
+    "MB WAY",
+    "Multibanco",
+    "cartão"
+  ],
+  "entregas": [
+    {
+      "id": "ctt",
+      "nome": "Envio por CTT",
+      "preco": 5.9,
+      "frase": "Para Portugal continental",
+      "morada": true
+    },
+    {
+      "id": "mao",
+      "nome": "Entrega em mão",
+      "preco": 3.5,
+      "frase": "Linha de Sintra, Amadora e Benfica",
+      "morada": true
+    },
+    {
+      "id": "recolha",
+      "nome": "Recolha em Agualva-Cacém",
+      "preco": 0,
+      "frase": "Na estação de comboios, a combinar",
+      "morada": false
+    }
+  ],
+  "prazos": {
+    "unidades": 10,
+    "ate": "72 horas",
+    "mais": "10 dias"
+  },
+  "quantidade": [
+    {
+      "min": 31,
+      "percentagem": 5,
+      "texto": "Acima de 30 unidades"
+    },
+    {
+      "min": 51,
+      "percentagem": 10,
+      "texto": "Acima de 50 unidades"
+    },
+    {
+      "min": 100,
+      "percentagem": 15,
+      "texto": "A partir de 100 unidades"
+    }
+  ],
+  "natal": {
+    "inicio": "2026-10-19",
+    "fim": "2026-12-18",
+    "texto": "Encomendas de Natal até 18 de dezembro"
+  },
+  "desconto": {
+    "codigo": "PRIMEIRA5",
+    "percentagem": 5,
+    "frase": "5% na primeira encomenda"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "nome": "Vela com borboleta",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "criancas"
+  ],
+  "preco": 12.99,
+  "frase": "Copo de vidro com uma borboleta de cera e corações prateados.",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "bege"
+  ],
+  "fotos": [
+    "vela-borboleta-1"
+  ],
+  "ordem": 350,
+  "publicado": true
+}

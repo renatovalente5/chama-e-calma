@@ -1,0 +1,16 @@
+{
+  "nome": "Memória de Alecrim",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a alecrim, fresco e verde. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "alecrim",
+  "observacoes": false,
+  "fotos": [
+    "memoria-de-alecrim-1"
+  ],
+  "ordem": 640,
+  "publicado": true
+}

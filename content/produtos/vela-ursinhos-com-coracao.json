@@ -1,0 +1,19 @@
+{
+  "nome": "Ursinhos abraçados com coração",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 12.99,
+  "frase": "Dois ursinhos abraçados, com uma coroa de rosas e um coração por cima.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "vela-ursinhos-com-coracao-1"
+  ],
+  "ordem": 190,
+  "publicado": true
+}

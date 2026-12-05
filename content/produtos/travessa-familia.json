@@ -1,0 +1,29 @@
+{
+  "nome": "Travessa coração «Família»",
+  "categoria": "natal",
+  "ocasioes": [],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com margarida, rosinhas e corações de cera e o nome da família ou os nomes de cada um.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "bege",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Nome da família ou nomes",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Família Silva"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-familia-1",
+    "travessa-familia-2",
+    "travessa-familia-3",
+    "travessa-familia-4"
+  ],
+  "ordem": 60,
+  "publicado": true
+}

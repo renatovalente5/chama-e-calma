@@ -1,0 +1,32 @@
+{
+  "nome": "Anos de Casado",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "casamento"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com uma margarida, rosinhas de cera e os nomes do casal.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "bege",
+    "branco",
+    "dourado",
+    "perola",
+    "verde-seco",
+    "vermelho-vinho"
+  ],
+  "texto": {
+    "rotulo": "Nomes do casal",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Ana & Rui",
+    "ajuda": "Os anos de casamento pode escrevê-los nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "anos-de-casado-1"
+  ],
+  "ordem": 140,
+  "publicado": true
+}

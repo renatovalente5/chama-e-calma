@@ -1,0 +1,31 @@
+{
+  "nome": "Travessa coração de aniversário com frase",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "aniversario"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com flores de cera e uma frase sua, como «70 anos de bênçãos».",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa",
+    "azul",
+    "lilas",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Frase",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: 70 anos de bênçãos"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-aniversario-frase-1",
+    "travessa-aniversario-frase-2"
+  ],
+  "ordem": 130,
+  "publicado": true
+}

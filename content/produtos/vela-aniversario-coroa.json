@@ -1,0 +1,32 @@
+{
+  "nome": "Vela de aniversário com coroa",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "aniversario"
+  ],
+  "preco": 9.99,
+  "frase": "Copo de vidro com uma coroa de pérolas, um coração, a idade e o nome em cera, com rótulo de parabéns.",
+  "tamanho": "120 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "bege",
+    "lilas"
+  ],
+  "texto": {
+    "rotulo": "Nome e idade",
+    "max": 16,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Luana 18"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-aniversario-coroa-1",
+    "vela-aniversario-coroa-2",
+    "vela-aniversario-coroa-3",
+    "vela-aniversario-coroa-4"
+  ],
+  "ordem": 110,
+  "publicado": true
+}

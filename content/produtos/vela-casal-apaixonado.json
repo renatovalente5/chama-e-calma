@@ -1,0 +1,19 @@
+{
+  "nome": "Casal apaixonado",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 9.99,
+  "frase": "Vela plana em forma de casal apaixonado, com os pormenores em relevo.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "vela-casal-apaixonado-1"
+  ],
+  "ordem": 250,
+  "publicado": true
+}

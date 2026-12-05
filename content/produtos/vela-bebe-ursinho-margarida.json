@@ -1,0 +1,29 @@
+{
+  "nome": "Vela de bebé com ursinho e margarida",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "nascimento"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com um ursinho, uma margarida e corações de cera e o nome do bebé.",
+  "aromas": true,
+  "cores": [
+    "bege",
+    "rosa",
+    "lilas",
+    "branco"
+  ],
+  "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Leonor"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-bebe-ursinho-margarida-1",
+    "vela-bebe-ursinho-margarida-2"
+  ],
+  "ordem": 280,
+  "publicado": true
+}

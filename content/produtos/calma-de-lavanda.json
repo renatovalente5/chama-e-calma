@@ -1,0 +1,17 @@
+{
+  "nome": "Calma de Lavanda",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a lavanda, para os fins de dia calmos. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "lavanda",
+  "observacoes": false,
+  "fotos": [
+    "calma-de-lavanda-1",
+    "calma-de-lavanda-2"
+  ],
+  "ordem": 620,
+  "publicado": true
+}

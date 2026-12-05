@@ -1,0 +1,29 @@
+{
+  "nome": "Travessa coração para equipas",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "empresas"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com flores e corações de cera e o nome da equipa.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "bege",
+    "vermelho",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Nome da equipa",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Equipa Comercial"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-empresas-1"
+  ],
+  "ordem": 440,
+  "publicado": true
+}

@@ -1,0 +1,29 @@
+{
+  "nome": "Vela de criança com ursinho",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "criancas"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com um ursinho sentado, uma estrela e o nome da criança em letras de cera.",
+  "tamanho": "180 ml",
+  "aromas": true,
+  "cores": [
+    "bege",
+    "branco",
+    "azul",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Luís"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-crianca-ursinho-1"
+  ],
+  "ordem": 310,
+  "publicado": true
+}

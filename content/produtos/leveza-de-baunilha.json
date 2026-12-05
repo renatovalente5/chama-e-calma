@@ -1,0 +1,16 @@
+{
+  "nome": "Leveza de Baunilha",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a baunilha, suave e doce. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "baunilha",
+  "observacoes": false,
+  "fotos": [
+    "leveza-de-baunilha-1"
+  ],
+  "ordem": 600,
+  "publicado": true
+}

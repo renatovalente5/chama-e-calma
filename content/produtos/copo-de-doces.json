@@ -1,0 +1,19 @@
+{
+  "nome": "Copo de doces",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com cera esfarelada, donut, tabletes e bolachas de cera.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "copo-de-doces-1"
+  ],
+  "ordem": 230,
+  "publicado": true
+}

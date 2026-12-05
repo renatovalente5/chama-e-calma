@@ -1,0 +1,434 @@
+{
+  "anos-de-casado-1": {
+    "alt": "Anos de Casado"
+  },
+  "barra-love-you-1": {
+    "alt": "Barra «Love you»"
+  },
+  "bodas-de-ouro-1": {
+    "alt": "Bodas de Ouro"
+  },
+  "bodas-de-ouro-2": {
+    "alt": "Bodas de Ouro (fotografia 2)"
+  },
+  "bodas-de-ouro-3": {
+    "alt": "Bodas de Ouro (fotografia 3)"
+  },
+  "brinde-anjo-da-guarda-1": {
+    "alt": "Vela com anjo da guarda"
+  },
+  "brinde-batizado-cruz-1": {
+    "alt": "Copo com cruz"
+  },
+  "brinde-batizado-cruz-2": {
+    "alt": "Copo com cruz (fotografia 2)"
+  },
+  "brinde-batizado-cruz-3": {
+    "alt": "Copo com cruz (fotografia 3)"
+  },
+  "brinde-borboleta-1": {
+    "alt": "Borboleta de cera"
+  },
+  "brinde-borboleta-2": {
+    "alt": "Borboleta de cera (fotografia 2)"
+  },
+  "brinde-borboleta-3": {
+    "alt": "Borboleta de cera (fotografia 3)"
+  },
+  "brinde-copinho-estrelas-1": {
+    "alt": "Copinho com estrelas"
+  },
+  "brinde-copinho-margarida-1": {
+    "alt": "Copinho com margarida"
+  },
+  "brinde-copinho-margarida-2": {
+    "alt": "Copinho com margarida (fotografia 2)"
+  },
+  "brinde-copinho-margarida-3": {
+    "alt": "Copinho com margarida (fotografia 3)"
+  },
+  "brinde-copo-maos-dadas-1": {
+    "alt": "Copo com mãos dadas"
+  },
+  "brinde-copo-maos-dadas-2": {
+    "alt": "Copo com mãos dadas (fotografia 2)"
+  },
+  "brinde-copo-maos-dadas-3": {
+    "alt": "Copo com mãos dadas (fotografia 3)"
+  },
+  "brinde-lata-coroa-1": {
+    "alt": "Lata com coroa e número"
+  },
+  "brinde-lata-coroa-2": {
+    "alt": "Lata com coroa e número (fotografia 2)"
+  },
+  "brinde-lata-laco-1": {
+    "alt": "Lata com laço e rosa"
+  },
+  "brinde-margarida-com-cartao-1": {
+    "alt": "Margarida com cartão"
+  },
+  "brinde-margarida-com-cartao-2": {
+    "alt": "Margarida com cartão (fotografia 2)"
+  },
+  "brinde-margarida-com-cartao-3": {
+    "alt": "Margarida com cartão (fotografia 3)"
+  },
+  "brinde-margarida-com-laco-1": {
+    "alt": "Margarida com laço"
+  },
+  "brinde-margarida-com-laco-2": {
+    "alt": "Margarida com laço (fotografia 2)"
+  },
+  "brinde-margarida-com-laco-3": {
+    "alt": "Margarida com laço (fotografia 3)"
+  },
+  "brinde-margarida-com-laco-4": {
+    "alt": "Margarida com laço (fotografia 4)"
+  },
+  "brinde-margarida-duas-cores-1": {
+    "alt": "Margarida de duas cores"
+  },
+  "brinde-margarida-duas-cores-2": {
+    "alt": "Margarida de duas cores (fotografia 2)"
+  },
+  "brinde-rosa-dourada-1": {
+    "alt": "Rosa com brilho dourado"
+  },
+  "brinde-rosa-dourada-2": {
+    "alt": "Rosa com brilho dourado (fotografia 2)"
+  },
+  "brinde-ursinho-inicial-1": {
+    "alt": "Ursinho com inicial"
+  },
+  "calma-de-lavanda-1": {
+    "alt": "Calma de Lavanda"
+  },
+  "calma-de-lavanda-2": {
+    "alt": "Calma de Lavanda (fotografia 2)"
+  },
+  "capa-aromas": {
+    "alt": "Velas de aroma"
+  },
+  "capa-brindes": {
+    "alt": "Brindes"
+  },
+  "capa-natal": {
+    "alt": "Natal 2026"
+  },
+  "capa-personalizados": {
+    "alt": "Presentes personalizados"
+  },
+  "copo-com-coracao-1": {
+    "alt": "Copo com coração"
+  },
+  "copo-com-coracao-2": {
+    "alt": "Copo com coração (fotografia 2)"
+  },
+  "copo-com-coracao-3": {
+    "alt": "Copo com coração (fotografia 3)"
+  },
+  "copo-de-doces-1": {
+    "alt": "Copo de doces"
+  },
+  "copo-love-1": {
+    "alt": "Copo «Love»"
+  },
+  "coracao-de-rosas-1": {
+    "alt": "Coração de rosas"
+  },
+  "coracao-de-rosas-2": {
+    "alt": "Coração de rosas (fotografia 2)"
+  },
+  "doce-de-coco-1": {
+    "alt": "Doce de Coco"
+  },
+  "energia-de-canela-1": {
+    "alt": "Energia de Canela"
+  },
+  "energia-de-canela-2": {
+    "alt": "Energia de Canela (fotografia 2)"
+  },
+  "feliz-natal-gengibre-1": {
+    "alt": "Feliz Natal com boneco de gengibre"
+  },
+  "feliz-natal-gengibre-2": {
+    "alt": "Feliz Natal com boneco de gengibre (fotografia 2)"
+  },
+  "feliz-natal-gengibre-3": {
+    "alt": "Feliz Natal com boneco de gengibre (fotografia 3)"
+  },
+  "floco-de-neve-1": {
+    "alt": "Floco de neve"
+  },
+  "floco-de-neve-2": {
+    "alt": "Floco de neve (fotografia 2)"
+  },
+  "floco-de-neve-3": {
+    "alt": "Floco de neve (fotografia 3)"
+  },
+  "flor-feliz-natal-1": {
+    "alt": "Flor «Feliz Natal»"
+  },
+  "flor-feliz-natal-2": {
+    "alt": "Flor «Feliz Natal» (fotografia 2)"
+  },
+  "flor-feliz-natal-3": {
+    "alt": "Flor «Feliz Natal» (fotografia 3)"
+  },
+  "frescor-de-eucalipto-1": {
+    "alt": "Frescor de Eucalipto"
+  },
+  "frutos-vermelhos-1": {
+    "alt": "Frutos Vermelhos"
+  },
+  "joyce": {
+    "alt": "Joyce Rocha, que faz as velas da Chama & Calma"
+  },
+  "leveza-de-baunilha-1": {
+    "alt": "Leveza de Baunilha"
+  },
+  "memoria-de-alecrim-1": {
+    "alt": "Memória de Alecrim"
+  },
+  "travessa-aniversario-1": {
+    "alt": "Travessa coração de aniversário"
+  },
+  "travessa-aniversario-2": {
+    "alt": "Travessa coração de aniversário (fotografia 2)"
+  },
+  "travessa-aniversario-3": {
+    "alt": "Travessa coração de aniversário (fotografia 3)"
+  },
+  "travessa-aniversario-frase-1": {
+    "alt": "Travessa coração de aniversário com frase"
+  },
+  "travessa-aniversario-frase-2": {
+    "alt": "Travessa coração de aniversário com frase (fotografia 2)"
+  },
+  "travessa-com-nomes-1": {
+    "alt": "Travessa coração com nomes"
+  },
+  "travessa-com-nomes-2": {
+    "alt": "Travessa coração com nomes (fotografia 2)"
+  },
+  "travessa-com-nomes-3": {
+    "alt": "Travessa coração com nomes (fotografia 3)"
+  },
+  "travessa-com-nomes-4": {
+    "alt": "Travessa coração com nomes (fotografia 4)"
+  },
+  "travessa-com-nomes-5": {
+    "alt": "Travessa coração com nomes (fotografia 5)"
+  },
+  "travessa-com-nomes-6": {
+    "alt": "Travessa coração com nomes (fotografia 6)"
+  },
+  "travessa-conseguiste-1": {
+    "alt": "Travessa coração «Conseguiste!»"
+  },
+  "travessa-empresas-1": {
+    "alt": "Travessa coração para equipas"
+  },
+  "travessa-familia-1": {
+    "alt": "Travessa coração «Família»"
+  },
+  "travessa-familia-2": {
+    "alt": "Travessa coração «Família» (fotografia 2)"
+  },
+  "travessa-familia-3": {
+    "alt": "Travessa coração «Família» (fotografia 3)"
+  },
+  "travessa-familia-4": {
+    "alt": "Travessa coração «Família» (fotografia 4)"
+  },
+  "travessa-maos-dadas-1": {
+    "alt": "Travessa coração com mãos dadas"
+  },
+  "travessa-maos-dadas-2": {
+    "alt": "Travessa coração com mãos dadas (fotografia 2)"
+  },
+  "travessa-melhor-mae-1": {
+    "alt": "Travessa coração «Melhor Mãe» com flor"
+  },
+  "travessa-melhor-mae-2": {
+    "alt": "Travessa coração «Melhor Mãe» com flor (fotografia 2)"
+  },
+  "travessa-melhor-mae-borboleta-1": {
+    "alt": "Travessa coração «Melhor Mãe» com borboleta"
+  },
+  "travessa-nascimento-1": {
+    "alt": "Travessa coração de nascimento"
+  },
+  "travessa-nome-ou-frase-1": {
+    "alt": "Travessa coração com nome ou frase"
+  },
+  "travessa-nome-ou-frase-2": {
+    "alt": "Travessa coração com nome ou frase (fotografia 2)"
+  },
+  "travessa-profissionais-1": {
+    "alt": "Travessa coração para profissionais"
+  },
+  "travessa-te-amo-1": {
+    "alt": "Travessa coração «Te amo»"
+  },
+  "travessa-te-amo-2": {
+    "alt": "Travessa coração «Te amo» (fotografia 2)"
+  },
+  "vela-aniversario-coroa-1": {
+    "alt": "Vela de aniversário com coroa"
+  },
+  "vela-aniversario-coroa-2": {
+    "alt": "Vela de aniversário com coroa (fotografia 2)"
+  },
+  "vela-aniversario-coroa-3": {
+    "alt": "Vela de aniversário com coroa (fotografia 3)"
+  },
+  "vela-aniversario-coroa-4": {
+    "alt": "Vela de aniversário com coroa (fotografia 4)"
+  },
+  "vela-bebe-casca-de-coco-1": {
+    "alt": "Vela de bebé em casca de coco"
+  },
+  "vela-bebe-casca-de-coco-2": {
+    "alt": "Vela de bebé em casca de coco (fotografia 2)"
+  },
+  "vela-bebe-casca-de-coco-3": {
+    "alt": "Vela de bebé em casca de coco (fotografia 3)"
+  },
+  "vela-bebe-estrelas-1": {
+    "alt": "Vela de bebé com estrelas"
+  },
+  "vela-bebe-estrelas-2": {
+    "alt": "Vela de bebé com estrelas (fotografia 2)"
+  },
+  "vela-bebe-estrelas-3": {
+    "alt": "Vela de bebé com estrelas (fotografia 3)"
+  },
+  "vela-bebe-ursinho-margarida-1": {
+    "alt": "Vela de bebé com ursinho e margarida"
+  },
+  "vela-bebe-ursinho-margarida-2": {
+    "alt": "Vela de bebé com ursinho e margarida (fotografia 2)"
+  },
+  "vela-borboleta-1": {
+    "alt": "Vela com borboleta"
+  },
+  "vela-casal-abracado-1": {
+    "alt": "Casal abraçado"
+  },
+  "vela-casal-apaixonado-1": {
+    "alt": "Casal apaixonado"
+  },
+  "vela-casal-enlacado-1": {
+    "alt": "Casal enlaçado"
+  },
+  "vela-crianca-carrinho-1": {
+    "alt": "Vela de criança com carrinho"
+  },
+  "vela-crianca-comboio-1": {
+    "alt": "Vela de criança com comboio"
+  },
+  "vela-crianca-rotulo-1": {
+    "alt": "Vela de criança com rótulo"
+  },
+  "vela-crianca-rotulo-2": {
+    "alt": "Vela de criança com rótulo (fotografia 2)"
+  },
+  "vela-crianca-ursinho-1": {
+    "alt": "Vela de criança com ursinho"
+  },
+  "vela-de-natal-com-nome-1": {
+    "alt": "Vela de Natal com nome"
+  },
+  "vela-de-natal-com-nome-2": {
+    "alt": "Vela de Natal com nome (fotografia 2)"
+  },
+  "vela-de-natal-com-nome-3": {
+    "alt": "Vela de Natal com nome (fotografia 3)"
+  },
+  "vela-de-natal-com-nome-4": {
+    "alt": "Vela de Natal com nome (fotografia 4)"
+  },
+  "vela-de-natal-educadora-1": {
+    "alt": "Miminho de Natal"
+  },
+  "vela-de-natal-educadora-2": {
+    "alt": "Miminho de Natal (fotografia 2)"
+  },
+  "vela-educadora-1": {
+    "alt": "Vela para a educadora"
+  },
+  "vela-educadora-2": {
+    "alt": "Vela para a educadora (fotografia 2)"
+  },
+  "vela-educadora-3": {
+    "alt": "Vela para a educadora (fotografia 3)"
+  },
+  "vela-logotipo-1": {
+    "alt": "Vela com o logótipo da empresa"
+  },
+  "vela-margarida-com-nome-1": {
+    "alt": "Vela com margarida e nome"
+  },
+  "vela-margarida-com-nome-2": {
+    "alt": "Vela com margarida e nome (fotografia 2)"
+  },
+  "vela-margarida-com-nome-3": {
+    "alt": "Vela com margarida e nome (fotografia 3)"
+  },
+  "vela-margarida-com-nome-4": {
+    "alt": "Vela com margarida e nome (fotografia 4)"
+  },
+  "vela-margarida-com-nome-5": {
+    "alt": "Vela com margarida e nome (fotografia 5)"
+  },
+  "vela-margarida-com-nome-6": {
+    "alt": "Vela com margarida e nome (fotografia 6)"
+  },
+  "vela-margarida-com-nome-7": {
+    "alt": "Vela com margarida e nome (fotografia 7)"
+  },
+  "vela-margarida-com-nome-8": {
+    "alt": "Vela com margarida e nome (fotografia 8)"
+  },
+  "vela-melhor-avo-1": {
+    "alt": "Vela «Melhor avó» com ursinho"
+  },
+  "vela-melhor-avo-2": {
+    "alt": "Vela «Melhor avó» com ursinho (fotografia 2)"
+  },
+  "vela-melhor-avo-3": {
+    "alt": "Vela «Melhor avó» com ursinho (fotografia 3)"
+  },
+  "vela-melhor-avo-4": {
+    "alt": "Vela «Melhor avó» com ursinho (fotografia 4)"
+  },
+  "vela-melhor-avo-5": {
+    "alt": "Vela «Melhor avó» com ursinho (fotografia 5)"
+  },
+  "vela-obrigada-1": {
+    "alt": "Vela «Obrigada» com margarida"
+  },
+  "vela-obrigada-gerbera-1": {
+    "alt": "Vela «Obrigada» com gérbera"
+  },
+  "vela-professora-1": {
+    "alt": "Vela para professores"
+  },
+  "vela-professora-2": {
+    "alt": "Vela para professores (fotografia 2)"
+  },
+  "vela-professora-3": {
+    "alt": "Vela para professores (fotografia 3)"
+  },
+  "vela-ursinho-coracao-de-rosas-1": {
+    "alt": "Ursinho com coração de rosas"
+  },
+  "vela-ursinho-coracao-de-rosas-2": {
+    "alt": "Ursinho com coração de rosas (fotografia 2)"
+  },
+  "vela-ursinhos-com-coracao-1": {
+    "alt": "Ursinhos abraçados com coração"
+  }
+}

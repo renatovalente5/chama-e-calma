@@ -1,0 +1,23 @@
+{
+  "nome": "Flor «Feliz Natal»",
+  "categoria": "natal",
+  "ocasioes": [],
+  "preco": 8.99,
+  "frase": "Copo de vidro com uma gérbera de cera e um rótulo «Feliz Natal!» com o nome de quem a recebe.",
+  "tamanho": "120 ml",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Nome para o rótulo",
+    "max": 14,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Avó Rosa"
+  },
+  "personalizado": true,
+  "fotos": [
+    "flor-feliz-natal-1",
+    "flor-feliz-natal-2",
+    "flor-feliz-natal-3"
+  ],
+  "ordem": 30,
+  "publicado": true
+}

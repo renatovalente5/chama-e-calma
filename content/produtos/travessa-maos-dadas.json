@@ -1,0 +1,29 @@
+{
+  "nome": "Travessa coração com mãos dadas",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "casamento"
+  ],
+  "preco": 34.99,
+  "frase": "Mãos dadas em cera, rosinhas e corações, com os nomes, a data ou os anos de casamento.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "bege",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Nomes, data ou anos",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Ana & Rui, 50 anos"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-maos-dadas-1",
+    "travessa-maos-dadas-2"
+  ],
+  "ordem": 160,
+  "publicado": true
+}

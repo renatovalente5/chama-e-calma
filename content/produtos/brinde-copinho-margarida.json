@@ -1,0 +1,32 @@
+{
+  "nome": "Copinho com margarida",
+  "categoria": "brindes",
+  "ocasioes": [
+    "batizado",
+    "nascimento",
+    "aniversario"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Copinho de vidro com uma margarida de cera.",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "azul"
+  ],
+  "texto": {
+    "rotulo": "Texto da etiqueta",
+    "max": 60,
+    "obrigatorio": false
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-copinho-margarida-1",
+    "brinde-copinho-margarida-2",
+    "brinde-copinho-margarida-3"
+  ],
+  "ordem": 520,
+  "publicado": true
+}

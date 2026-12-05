@@ -1,0 +1,16 @@
+{
+  "nome": "Frutos Vermelhos",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a frutos vermelhos, doce e frutado. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "frutos-vermelhos",
+  "observacoes": false,
+  "fotos": [
+    "frutos-vermelhos-1"
+  ],
+  "ordem": 660,
+  "publicado": true
+}

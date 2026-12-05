@@ -1,0 +1,30 @@
+{
+  "nome": "Copo com cruz",
+  "categoria": "brindes",
+  "ocasioes": [
+    "batizado"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Copo de vidro com uma cruz dourada e corações de cera, embrulhado em celofane com laço.",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "azul"
+  ],
+  "texto": {
+    "rotulo": "Texto da etiqueta",
+    "max": 60,
+    "obrigatorio": false,
+    "exemplo": "Ex.: Batizado do Tomás"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-batizado-cruz-1",
+    "brinde-batizado-cruz-2",
+    "brinde-batizado-cruz-3"
+  ],
+  "ordem": 550,
+  "publicado": true
+}

@@ -1,0 +1,19 @@
+{
+  "nome": "Barra «Love you»",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 9.99,
+  "frase": "Vela em forma de barra, com «Love you» em relevo e pó dourado.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "barra-love-you-1"
+  ],
+  "ordem": 220,
+  "publicado": true
+}

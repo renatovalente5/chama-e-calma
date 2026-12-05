@@ -1,0 +1,23 @@
+{
+  "nome": "Vela com anjo da guarda",
+  "categoria": "brindes",
+  "ocasioes": [
+    "batizado"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Copo de vidro com estrela, corações e o nome em cera, com um anjo e a oração do Anjo da Guarda.",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Nome",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Matilde"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-anjo-da-guarda-1"
+  ],
+  "ordem": 560,
+  "publicado": true
+}

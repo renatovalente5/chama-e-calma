@@ -1,0 +1,30 @@
+{
+  "nome": "Vela para a educadora",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "educadores"
+  ],
+  "preco": 15.99,
+  "frase": "Com coração, chocolate e donut em cera, o nome e um rótulo de agradecimento. Vela para educadoras, auxiliares, pediatras, amas, enfermeiras, etc.",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Nome",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Carolina",
+    "ajuda": "A mensagem do rótulo pode escrevê-la nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-educadora-1",
+    "vela-educadora-2",
+    "vela-educadora-3"
+  ],
+  "ordem": 360,
+  "publicado": true
+}

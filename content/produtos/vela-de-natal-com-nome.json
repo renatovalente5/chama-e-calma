@@ -1,0 +1,31 @@
+{
+  "nome": "Vela de Natal com nome",
+  "categoria": "natal",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "A vela com uma margarida e o nome em letras de cera, pronta para o Natal.",
+  "tamanho": "200 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa",
+    "amarelo",
+    "bege",
+    "vermelho"
+  ],
+  "texto": {
+    "rotulo": "Nome",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Rita"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-de-natal-com-nome-1",
+    "vela-de-natal-com-nome-2",
+    "vela-de-natal-com-nome-3",
+    "vela-de-natal-com-nome-4"
+  ],
+  "ordem": 40,
+  "publicado": true
+}

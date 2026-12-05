@@ -1,0 +1,16 @@
+{
+  "nome": "Floco de neve",
+  "categoria": "natal",
+  "ocasioes": [],
+  "preco": 5.99,
+  "frase": "Vela branca em forma de floco de neve, num saquinho com sisal e um guizo dourado.",
+  "tamanho": "80 ml",
+  "aromas": true,
+  "fotos": [
+    "floco-de-neve-1",
+    "floco-de-neve-2",
+    "floco-de-neve-3"
+  ],
+  "ordem": 10,
+  "publicado": true
+}

@@ -1,0 +1,16 @@
+{
+  "nome": "Doce de Coco",
+  "categoria": "aromas",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Aroma a coco, doce e quente. Dura cerca de 48 horas.",
+  "tamanho": "180 ml",
+  "aromas": false,
+  "aroma": "coco",
+  "observacoes": false,
+  "fotos": [
+    "doce-de-coco-1"
+  ],
+  "ordem": 610,
+  "publicado": true
+}

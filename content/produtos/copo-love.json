@@ -1,0 +1,19 @@
+{
+  "nome": "Copo «Love»",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com cera esfarelada e «Love» em letras douradas.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "copo-love-1"
+  ],
+  "ordem": 210,
+  "publicado": true
+}

@@ -1,0 +1,34 @@
+{
+  "nome": "Bodas de Ouro",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "casamento"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com mãos dadas em cera, pó dourado e gipsofila, com os anos de casamento.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "bege",
+    "branco",
+    "dourado",
+    "perola",
+    "verde-seco",
+    "vermelho-vinho"
+  ],
+  "texto": {
+    "rotulo": "Quantos anos de casamento se está a comemorar?",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: 50",
+    "ajuda": "Os nomes do casal pode escrevê-los nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "bodas-de-ouro-1",
+    "bodas-de-ouro-2",
+    "bodas-de-ouro-3"
+  ],
+  "ordem": 150,
+  "publicado": true
+}

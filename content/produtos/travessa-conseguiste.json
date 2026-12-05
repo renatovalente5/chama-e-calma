@@ -1,0 +1,29 @@
+{
+  "nome": "Travessa coração «Conseguiste!»",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "agradecimento"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com uma borboleta e corações de cera e «Conseguiste!» (ou outra frase) em letras de cera.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Frase",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Conseguiste!"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-conseguiste-1"
+  ],
+  "ordem": 430,
+  "publicado": true
+}

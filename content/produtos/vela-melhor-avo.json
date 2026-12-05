@@ -1,0 +1,33 @@
+{
+  "nome": "Vela «Melhor avó» com ursinho",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "maes"
+  ],
+  "preco": 15.99,
+  "frase": "Frasco de vidro com um ursinho de cera, «#Melhor avó» (ou a frase que escolher) em letras de cera e um rótulo.",
+  "aromas": true,
+  "cores": [
+    "azul",
+    "rosa",
+    "branco",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Texto",
+    "max": 16,
+    "obrigatorio": true,
+    "exemplo": "Ex.: #Melhor avó",
+    "ajuda": "A frase do rótulo (ex.: «Amo-te avó!») pode escrevê-la nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-melhor-avo-1",
+    "vela-melhor-avo-2",
+    "vela-melhor-avo-3",
+    "vela-melhor-avo-4",
+    "vela-melhor-avo-5"
+  ],
+  "ordem": 390,
+  "publicado": true
+}

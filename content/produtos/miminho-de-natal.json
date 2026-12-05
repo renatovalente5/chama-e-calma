@@ -1,0 +1,24 @@
+{
+  "nome": "Miminho de Natal",
+  "categoria": "natal",
+  "ocasioes": [
+    "educadores"
+  ],
+  "preco": 4.99,
+  "frase": "O miminho ideal para ti que queres deixar uma lembrancinha a todos (que são muitos) sem exceder o orçamento.",
+  "tamanho": "80 ml",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Nome",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Sofia"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-de-natal-educadora-1",
+    "vela-de-natal-educadora-2"
+  ],
+  "ordem": 70,
+  "publicado": true
+}

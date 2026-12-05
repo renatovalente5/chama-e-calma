@@ -1,0 +1,35 @@
+{
+  "nome": "Margarida com cartão",
+  "categoria": "brindes",
+  "ocasioes": [
+    "nascimento",
+    "criancas",
+    "aniversario",
+    "educadores"
+  ],
+  "preco": 3.85,
+  "unidade": "unid.",
+  "frase": "Margarida de cera com o centro na cor que escolher, num saquinho transparente com cartão personalizado.",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "amarelo",
+    "azul",
+    "lilas",
+    "branco"
+  ],
+  "texto": {
+    "rotulo": "Texto do cartão",
+    "max": 60,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Obrigada por virem à festa da Leonor!"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-margarida-com-cartao-1",
+    "brinde-margarida-com-cartao-2",
+    "brinde-margarida-com-cartao-3"
+  ],
+  "ordem": 500,
+  "publicado": true
+}

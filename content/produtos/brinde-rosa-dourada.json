@@ -1,0 +1,24 @@
+{
+  "nome": "Rosa com brilho dourado",
+  "categoria": "brindes",
+  "ocasioes": [
+    "casamento"
+  ],
+  "preco": 3.85,
+  "unidade": "unid.",
+  "frase": "Vela em forma de rosa, branca com brilho dourado, em embalagem branca ou kraft com etiqueta.",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Texto da etiqueta",
+    "max": 60,
+    "obrigatorio": false,
+    "exemplo": "Ex.: Obrigado por fazerem parte do nosso dia"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-rosa-dourada-1",
+    "brinde-rosa-dourada-2"
+  ],
+  "ordem": 480,
+  "publicado": true
+}

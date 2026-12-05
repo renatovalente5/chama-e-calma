@@ -1,0 +1,30 @@
+{
+  "nome": "Vela de bebé em casca de coco",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "nascimento"
+  ],
+  "preco": 16.99,
+  "frase": "Meia casca de coco com um bebé a dormir, estrelas e corações em cera e o nome do bebé.",
+  "aromas": true,
+  "cores": [
+    "azul",
+    "rosa",
+    "lilas",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Duarte"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-bebe-casca-de-coco-1",
+    "vela-bebe-casca-de-coco-2",
+    "vela-bebe-casca-de-coco-3"
+  ],
+  "ordem": 270,
+  "publicado": true
+}

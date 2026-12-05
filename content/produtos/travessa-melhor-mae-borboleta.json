@@ -1,0 +1,30 @@
+{
+  "nome": "Travessa coração «Melhor Mãe» com borboleta",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "maes"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com uma borboleta, corações e «Melhor Mãe» em letras de cera.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "lilas",
+    "bege",
+    "amarelo"
+  ],
+  "texto": {
+    "rotulo": "Texto",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Melhor Mãe"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-melhor-mae-borboleta-1"
+  ],
+  "ordem": 380,
+  "publicado": true
+}

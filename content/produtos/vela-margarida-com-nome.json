@@ -1,0 +1,37 @@
+{
+  "nome": "Vela com margarida e nome",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "com-nome"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com uma margarida de cera e o nome em letras de cera.",
+  "tamanho": "200 ml",
+  "aromas": true,
+  "cores": [
+    "vermelho",
+    "rosa",
+    "branco",
+    "bege",
+    "amarelo"
+  ],
+  "texto": {
+    "rotulo": "Nome",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Inês"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-margarida-com-nome-1",
+    "vela-margarida-com-nome-2",
+    "vela-margarida-com-nome-3",
+    "vela-margarida-com-nome-4",
+    "vela-margarida-com-nome-5",
+    "vela-margarida-com-nome-6",
+    "vela-margarida-com-nome-7",
+    "vela-margarida-com-nome-8"
+  ],
+  "ordem": 80,
+  "publicado": true
+}

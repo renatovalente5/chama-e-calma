@@ -1,0 +1,29 @@
+{
+  "nome": "Vela de criança com comboio",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "criancas"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com um comboio de cera e o nome da criança em letras de cera.",
+  "tamanho": "180 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "azul",
+    "rosa",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Pedro"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-crianca-comboio-1"
+  ],
+  "ordem": 320,
+  "publicado": true
+}

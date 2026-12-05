@@ -1,0 +1,19 @@
+{
+  "nome": "Casal enlaçado",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 12.99,
+  "frase": "Vela em forma de casal enlaçado, com pó dourado.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "vela-casal-enlacado-1"
+  ],
+  "ordem": 200,
+  "publicado": true
+}

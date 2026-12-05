@@ -1,0 +1,31 @@
+{
+  "nome": "Copinho com estrelas",
+  "categoria": "brindes",
+  "ocasioes": [
+    "nascimento",
+    "batizado",
+    "aniversario"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Copinho de vidro com estrelas de cera, num saquinho de organza com laço e cartão personalizado.",
+  "aromas": true,
+  "cores": [
+    "azul",
+    "rosa",
+    "branco",
+    "lilas"
+  ],
+  "texto": {
+    "rotulo": "Texto do cartão",
+    "max": 60,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Batizado do Rodrigo"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-copinho-estrelas-1"
+  ],
+  "ordem": 540,
+  "publicado": true
+}

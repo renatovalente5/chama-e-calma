@@ -1,0 +1,29 @@
+{
+  "nome": "Travessa coração para profissionais",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "empresas"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com uma borboleta, rosas e corações de cera, a profissão e o nome.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "bege",
+    "branco",
+    "amarelo",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Profissão e nome",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Enf. Catarina"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-profissionais-1"
+  ],
+  "ordem": 450,
+  "publicado": true
+}

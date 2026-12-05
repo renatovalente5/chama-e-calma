@@ -1,0 +1,20 @@
+{
+  "nome": "Ursinho com coração de rosas",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 12.99,
+  "frase": "Ursinho a segurar um grande coração de rosas, todo em cera.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "vela-ursinho-coracao-de-rosas-1",
+    "vela-ursinho-coracao-de-rosas-2"
+  ],
+  "ordem": 260,
+  "publicado": true
+}

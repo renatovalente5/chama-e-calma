@@ -1,0 +1,30 @@
+{
+  "nome": "Vela para professores",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "educadores"
+  ],
+  "preco": 15.99,
+  "frase": "Coberta de doces de cera (donut, tabletes, bolachas e letras ABC), com rótulo e cartão. Rosa para a professora, azul para o professor.",
+  "tamanho": "220 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "azul"
+  ],
+  "texto": {
+    "rotulo": "Indique a disciplina do professor/a",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Matemática",
+    "ajuda": "O nome e a mensagem do cartão pode escrevê-los nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-professora-1",
+    "vela-professora-2",
+    "vela-professora-3"
+  ],
+  "ordem": 370,
+  "publicado": true
+}

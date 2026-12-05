@@ -1,0 +1,31 @@
+{
+  "nome": "Ursinho com inicial",
+  "categoria": "brindes",
+  "ocasioes": [
+    "nascimento",
+    "criancas",
+    "aniversario"
+  ],
+  "preco": 3.5,
+  "unidade": "unid.",
+  "frase": "Vela redonda com ursinho, estrela, coração e uma inicial em cera, em embalagem transparente com etiqueta.",
+  "aromas": true,
+  "cores": [
+    "azul",
+    "rosa",
+    "branco",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Inicial",
+    "max": 1,
+    "obrigatorio": true,
+    "exemplo": "Ex.: D"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-ursinho-inicial-1"
+  ],
+  "ordem": 530,
+  "publicado": true
+}

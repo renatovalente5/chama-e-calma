@@ -1,0 +1,28 @@
+{
+  "nome": "Travessa coração «Te amo»",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com um coração de rosas ou mãos dadas, os anos juntos e «Te amo» em letras de cera.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "texto": {
+    "rotulo": "Frase e anos",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Te amo 4"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-te-amo-1",
+    "travessa-te-amo-2"
+  ],
+  "ordem": 170,
+  "publicado": true
+}

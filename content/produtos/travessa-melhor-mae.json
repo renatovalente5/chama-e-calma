@@ -1,0 +1,31 @@
+{
+  "nome": "Travessa coração «Melhor Mãe» com flor",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "maes"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com cera de cor, uma flor, rosinhas e «Melhor Mãe» em letras de cera.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "amarelo",
+    "branco",
+    "lilas",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Texto",
+    "max": 20,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Melhor Mãe"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-melhor-mae-1",
+    "travessa-melhor-mae-2"
+  ],
+  "ordem": 400,
+  "publicado": true
+}

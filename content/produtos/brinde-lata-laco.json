@@ -1,0 +1,23 @@
+{
+  "nome": "Lata com laço e rosa",
+  "categoria": "brindes",
+  "ocasioes": [
+    "aniversario",
+    "casamento"
+  ],
+  "preco": 4.15,
+  "unidade": "unid.",
+  "frase": "Vela em lata dourada ou prateada, com fita de cetim e uma rosa branca.",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Texto da etiqueta",
+    "max": 60,
+    "obrigatorio": false
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-lata-laco-1"
+  ],
+  "ordem": 590,
+  "publicado": true
+}

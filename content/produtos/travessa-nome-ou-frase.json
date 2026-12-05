@@ -1,0 +1,31 @@
+{
+  "nome": "Travessa coração com nome ou frase",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "com-nome"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com uma flor ou uma borboleta de cera e um nome ou uma frase.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "lilas",
+    "verde",
+    "rosa",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Nome ou frase",
+    "max": 24,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Brilha muito!"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-nome-ou-frase-1",
+    "travessa-nome-ou-frase-2"
+  ],
+  "ordem": 100,
+  "publicado": true
+}

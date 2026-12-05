@@ -1,0 +1,23 @@
+{
+  "nome": "Vela com o logótipo da empresa",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "empresas"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com o logótipo da sua empresa em cera.",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Nome da empresa",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Lima & Filhos",
+    "ajuda": "O logótipo pode enviá-lo depois da encomenda."
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-logotipo-1"
+  ],
+  "ordem": 460,
+  "publicado": true
+}

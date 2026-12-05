@@ -1,0 +1,23 @@
+{
+  "nome": "Feliz Natal com boneco de gengibre",
+  "categoria": "natal",
+  "ocasioes": [],
+  "preco": 15.99,
+  "frase": "Vela com um boneco de gengibre em cera e o rótulo «Feliz Natal!».",
+  "tamanho": "220 ml",
+  "aromas": true,
+  "texto": {
+    "rotulo": "Frase do rótulo",
+    "max": 30,
+    "obrigatorio": false,
+    "exemplo": "Ex.: Feliz Natal!"
+  },
+  "personalizado": true,
+  "fotos": [
+    "feliz-natal-gengibre-1",
+    "feliz-natal-gengibre-2",
+    "feliz-natal-gengibre-3"
+  ],
+  "ordem": 50,
+  "publicado": true
+}

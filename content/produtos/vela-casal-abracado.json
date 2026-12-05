@@ -1,0 +1,19 @@
+{
+  "nome": "Casal abraçado",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 12.99,
+  "frase": "Vela em forma de casal abraçado, com pó dourado.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "vela-casal-abracado-1"
+  ],
+  "ordem": 180,
+  "publicado": true
+}

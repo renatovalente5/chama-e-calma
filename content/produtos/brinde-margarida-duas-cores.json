@@ -1,0 +1,30 @@
+{
+  "nome": "Margarida de duas cores",
+  "categoria": "brindes",
+  "ocasioes": [
+    "aniversario"
+  ],
+  "preco": 3.85,
+  "unidade": "unid.",
+  "frase": "Margarida de cera em duas cores, num saquinho transparente com cartão personalizado.",
+  "aromas": true,
+  "cores": [
+    "amarelo",
+    "branco",
+    "rosa",
+    "lilas"
+  ],
+  "texto": {
+    "rotulo": "Texto do cartão",
+    "max": 60,
+    "obrigatorio": true,
+    "exemplo": "Ex.: 40 anos da Sandra"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-margarida-duas-cores-1",
+    "brinde-margarida-duas-cores-2"
+  ],
+  "ordem": 570,
+  "publicado": true
+}

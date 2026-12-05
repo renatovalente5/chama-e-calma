@@ -1,0 +1,27 @@
+{
+  "nome": "Vela «Obrigada» com gérbera",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "agradecimento"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com uma gérbera de cera e «Obrigada» (ou outra palavra) em letras de cera.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "bege",
+    "rosa"
+  ],
+  "texto": {
+    "rotulo": "Texto",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Obrigada"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-obrigada-gerbera-1"
+  ],
+  "ordem": 420,
+  "publicado": true
+}

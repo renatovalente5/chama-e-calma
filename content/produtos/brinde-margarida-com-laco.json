@@ -1,0 +1,32 @@
+{
+  "nome": "Margarida com laço",
+  "categoria": "brindes",
+  "ocasioes": [
+    "casamento"
+  ],
+  "preco": 3.85,
+  "unidade": "unid.",
+  "frase": "Margarida de cera num saquinho transparente, com laço de cetim, gipsofila e cartão personalizado.",
+  "aromas": true,
+  "cores": [
+    "amarelo",
+    "rosa",
+    "branco",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Texto do cartão",
+    "max": 60,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Ana & Rui · 12.06.2027"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-margarida-com-laco-1",
+    "brinde-margarida-com-laco-2",
+    "brinde-margarida-com-laco-3",
+    "brinde-margarida-com-laco-4"
+  ],
+  "ordem": 470,
+  "publicado": true
+}

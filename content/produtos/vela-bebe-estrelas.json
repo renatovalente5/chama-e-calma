@@ -1,0 +1,30 @@
+{
+  "nome": "Vela de bebé com estrelas",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "nascimento"
+  ],
+  "preco": 15.99,
+  "frase": "Frasco de vidro com um bebé a dormir, estrelas e corações em cera e o nome à volta.",
+  "aromas": true,
+  "cores": [
+    "azul",
+    "rosa",
+    "lilas",
+    "branco"
+  ],
+  "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Tomás"
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-bebe-estrelas-1",
+    "vela-bebe-estrelas-2",
+    "vela-bebe-estrelas-3"
+  ],
+  "ordem": 290,
+  "publicado": true
+}

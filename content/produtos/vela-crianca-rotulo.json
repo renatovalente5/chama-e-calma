@@ -1,0 +1,31 @@
+{
+  "nome": "Vela de criança com rótulo",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "criancas"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com ursinho, estrela e corações de cera, o nome da criança e um rótulo com uma mensagem.",
+  "tamanho": "180 ml",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "azul",
+    "bege"
+  ],
+  "texto": {
+    "rotulo": "Nome da criança",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Beatriz",
+    "ajuda": "A mensagem do rótulo pode escrevê-la nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "vela-crianca-rotulo-1",
+    "vela-crianca-rotulo-2"
+  ],
+  "ordem": 340,
+  "publicado": true
+}

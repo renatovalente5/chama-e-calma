@@ -1,0 +1,36 @@
+{
+  "nome": "Travessa coração com nomes",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "com-nome"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com uma flor ou rosinhas de cera e os nomes do casal ou da família.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "bege",
+    "rosa",
+    "vermelho",
+    "amarelo",
+    "verde"
+  ],
+  "texto": {
+    "rotulo": "Nomes",
+    "max": 30,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Paulo, Maria e João"
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-com-nomes-1",
+    "travessa-com-nomes-2",
+    "travessa-com-nomes-3",
+    "travessa-com-nomes-4",
+    "travessa-com-nomes-5",
+    "travessa-com-nomes-6"
+  ],
+  "ordem": 90,
+  "publicado": true
+}

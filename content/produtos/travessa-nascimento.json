@@ -1,0 +1,30 @@
+{
+  "nome": "Travessa coração de nascimento",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "nascimento"
+  ],
+  "preco": 34.99,
+  "frase": "Travessa em forma de coração com um bebé a dormir, estrelas e corações de cera, o nome do bebé, a data, o peso e a altura.",
+  "tamanho": "500 ml",
+  "aromas": true,
+  "cores": [
+    "bege",
+    "branco",
+    "rosa",
+    "azul"
+  ],
+  "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Tomás",
+    "ajuda": "A data, o peso e a altura pode escrevê-los nas observações."
+  },
+  "personalizado": true,
+  "fotos": [
+    "travessa-nascimento-1"
+  ],
+  "ordem": 300,
+  "publicado": true
+}

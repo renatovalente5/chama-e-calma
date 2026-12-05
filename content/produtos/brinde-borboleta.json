@@ -1,0 +1,32 @@
+{
+  "nome": "Borboleta de cera",
+  "categoria": "brindes",
+  "ocasioes": [
+    "aniversario",
+    "criancas",
+    "nascimento"
+  ],
+  "preco": 3.85,
+  "unidade": "unid.",
+  "frase": "Vela em forma de borboleta, num saquinho transparente com cartão personalizado.",
+  "aromas": true,
+  "cores": [
+    "rosa",
+    "branco",
+    "lilas"
+  ],
+  "texto": {
+    "rotulo": "Texto do cartão",
+    "max": 60,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Obrigada por virem!"
+  },
+  "personalizado": true,
+  "fotos": [
+    "brinde-borboleta-1",
+    "brinde-borboleta-2",
+    "brinde-borboleta-3"
+  ],
+  "ordem": 510,
+  "publicado": true
+}

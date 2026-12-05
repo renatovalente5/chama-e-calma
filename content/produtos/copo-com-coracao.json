@@ -1,0 +1,21 @@
+{
+  "nome": "Copo com coração",
+  "categoria": "personalizados",
+  "ocasioes": [
+    "namorados"
+  ],
+  "preco": 15.99,
+  "frase": "Copo de vidro com cera esfarelada e um coração de cera com um desenho dourado.",
+  "aromas": true,
+  "cores": [
+    "branco",
+    "rosa-clarinho"
+  ],
+  "fotos": [
+    "copo-com-coracao-1",
+    "copo-com-coracao-2",
+    "copo-com-coracao-3"
+  ],
+  "ordem": 240,
+  "publicado": true
+}
