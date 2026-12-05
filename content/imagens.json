@@ -107,6 +107,14 @@
    1080
   ]
  },
+ "brinde-copinho-estrelas-1": {
+  "w": 576,
+  "h": 720,
+  "larguras": [
+   360,
+   576
+  ]
+ },
  "brinde-copinho-margarida-1": {
   "w": 1080,
   "h": 1350,
@@ -653,6 +661,15 @@
    1080
   ]
  },
+ "travessa-com-nomes-6": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "travessa-conseguiste-1": {
   "w": 1080,
   "h": 1350,
@@ -690,6 +707,15 @@
   ]
  },
  "travessa-familia-3": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-familia-4": {
   "w": 1080,
   "h": 1350,
   "larguras": [
@@ -743,7 +769,25 @@
    1080
   ]
  },
+ "travessa-nascimento-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
  "travessa-nome-ou-frase-1": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "travessa-nome-ou-frase-2": {
   "w": 1080,
   "h": 1350,
   "larguras": [
@@ -1101,6 +1145,33 @@
    360,
    720,
    1080
+  ]
+ },
+ "vela-margarida-com-nome-6": {
+  "w": 1080,
+  "h": 1350,
+  "larguras": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vela-margarida-com-nome-7": {
+  "w": 960,
+  "h": 1200,
+  "larguras": [
+   360,
+   720,
+   960
+  ]
+ },
+ "vela-margarida-com-nome-8": {
+  "w": 960,
+  "h": 1200,
+  "larguras": [
+   360,
+   720,
+   960
   ]
  },
  "vela-melhor-avo-1": {

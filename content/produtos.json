@@ -18,7 +18,7 @@
    "id": "brindes",
    "nome": "Brindes",
    "curto": "Brindes",
-   "frase": "Lembranças para casamentos, batizados, aniversários e chás de bebé. Preço por unidade, com desconto acima de 30 unidades.",
+   "frase": "Lembranças para casamentos, batizados, aniversários e nascimentos. Preço por unidade, com desconto acima de 30 unidades.",
    "foto": "capa-brindes"
   },
   {
@@ -45,10 +45,6 @@
   {
    "id": "namorados",
    "nome": "Namorados"
-  },
-  {
-   "id": "cha-de-bebe",
-   "nome": "Chá de bebé"
   },
   {
    "id": "batizado",
@@ -316,7 +312,7 @@
    "categoria": "natal",
    "ocasioes": [],
    "preco": 34.99,
-   "frase": "Travessa em forma de coração com margarida, rosinhas e corações de cera e o nome da família.",
+   "frase": "Travessa em forma de coração com margarida, rosinhas e corações de cera e o nome da família ou os nomes de cada um.",
    "tamanho": "500 ml",
    "aromas": true,
    "cores": [
@@ -325,8 +321,8 @@
     "rosa"
    ],
    "texto": {
-    "rotulo": "Nome da família",
-    "max": 16,
+    "rotulo": "Nome da família ou nomes",
+    "max": 30,
     "obrigatorio": true,
     "exemplo": "Ex.: Família Silva"
    },
@@ -334,7 +330,8 @@
    "fotos": [
     "travessa-familia-1",
     "travessa-familia-2",
-    "travessa-familia-3"
+    "travessa-familia-3",
+    "travessa-familia-4"
    ]
   },
   {
@@ -390,7 +387,10 @@
     "vela-margarida-com-nome-2",
     "vela-margarida-com-nome-3",
     "vela-margarida-com-nome-4",
-    "vela-margarida-com-nome-5"
+    "vela-margarida-com-nome-5",
+    "vela-margarida-com-nome-6",
+    "vela-margarida-com-nome-7",
+    "vela-margarida-com-nome-8"
    ]
   },
   {
@@ -424,7 +424,8 @@
     "travessa-com-nomes-2",
     "travessa-com-nomes-3",
     "travessa-com-nomes-4",
-    "travessa-com-nomes-5"
+    "travessa-com-nomes-5",
+    "travessa-com-nomes-6"
    ]
   },
   {
@@ -453,7 +454,8 @@
    },
    "personalizado": true,
    "fotos": [
-    "travessa-nome-ou-frase-1"
+    "travessa-nome-ou-frase-1",
+    "travessa-nome-ou-frase-2"
    ]
   },
   {
@@ -915,6 +917,35 @@
     "vela-bebe-estrelas-1",
     "vela-bebe-estrelas-2",
     "vela-bebe-estrelas-3"
+   ]
+  },
+  {
+   "id": "travessa-nascimento",
+   "nome": "Travessa coração de nascimento",
+   "categoria": "personalizados",
+   "ocasioes": [
+    "nascimento"
+   ],
+   "preco": 34.99,
+   "frase": "Travessa em forma de coração com um bebé a dormir, estrelas e corações de cera, o nome do bebé, a data, o peso e a altura.",
+   "tamanho": "500 ml",
+   "aromas": true,
+   "cores": [
+    "bege",
+    "branco",
+    "rosa",
+    "azul"
+   ],
+   "texto": {
+    "rotulo": "Nome do bebé",
+    "max": 12,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Tomás",
+    "ajuda": "A data, o peso e a altura pode escrevê-los nas observações."
+   },
+   "personalizado": true,
+   "fotos": [
+    "travessa-nascimento-1"
    ]
   },
   {
@@ -1441,7 +1472,7 @@
    "nome": "Margarida com cartão",
    "categoria": "brindes",
    "ocasioes": [
-    "cha-de-bebe",
+    "nascimento",
     "criancas",
     "aniversario",
     "educadores"
@@ -1477,7 +1508,7 @@
    "ocasioes": [
     "aniversario",
     "criancas",
-    "cha-de-bebe"
+    "nascimento"
    ],
    "preco": 3.85,
    "frase": "Vela em forma de borboleta, num saquinho transparente com cartão personalizado.",
@@ -1507,7 +1538,7 @@
    "categoria": "brindes",
    "ocasioes": [
     "batizado",
-    "cha-de-bebe",
+    "nascimento",
     "aniversario"
    ],
    "preco": 4.15,
@@ -1537,7 +1568,7 @@
    "nome": "Ursinho com inicial",
    "categoria": "brindes",
    "ocasioes": [
-    "cha-de-bebe",
+    "nascimento",
     "criancas",
     "aniversario"
    ],
@@ -1560,6 +1591,36 @@
    "personalizado": true,
    "fotos": [
     "brinde-ursinho-inicial-1"
+   ]
+  },
+  {
+   "id": "brinde-copinho-estrelas",
+   "nome": "Copinho com estrelas",
+   "categoria": "brindes",
+   "ocasioes": [
+    "nascimento",
+    "batizado",
+    "aniversario"
+   ],
+   "preco": 4.15,
+   "frase": "Copinho de vidro com estrelas de cera, num saquinho de organza com laço e cartão personalizado.",
+   "cores": [
+    "azul",
+    "rosa",
+    "branco",
+    "lilas"
+   ],
+   "texto": {
+    "rotulo": "Texto do cartão",
+    "max": 60,
+    "obrigatorio": true,
+    "exemplo": "Ex.: Batizado do Rodrigo"
+   },
+   "unidade": "unid.",
+   "aromas": true,
+   "personalizado": true,
+   "fotos": [
+    "brinde-copinho-estrelas-1"
    ]
   },
   {

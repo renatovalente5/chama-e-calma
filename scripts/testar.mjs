@@ -147,7 +147,7 @@ const deOc = (id) => pers.filter((p) => p.ocasioes.includes(id)).map((p) => p.id
 if (nomeOc('com-nome') !== 'Personalizadas com Nome' || !deOc('com-nome').length) falha(C, 'falta a categoria «Personalizadas com Nome»');
 if (nomeOc('namorados') !== 'Namorados' || deOc('namorados').length < 10) falha(C, 'falta a categoria «Namorados» com as velas dela');
 if (nomeOc('agradecimento') !== 'Agradecimentos e felicitações') falha(C, 'a categoria é «Agradecimentos e felicitações»');
-if (deOc('cha-de-bebe').length) falha(C, 'o «Chá de bebé» saiu dos personalizados (fica só «Nascimento»)');
+if (catalogo.ocasioes.some((o) => o.id === 'cha-de-bebe') || catalogo.produtos.some((p) => (p.ocasioes || []).includes('cha-de-bebe')) || /ch[áa]s? de beb[ée]/i.test(JSON.stringify(catalogo))) falha(C,'o «Chá de bebé» saiu de todo o site, também dos brindes (fica só «Nascimento»)');
 if (deOc('aniversario').join() !== 'vela-aniversario-coroa,travessa-aniversario,travessa-aniversario-frase') falha(C, 'em Aniversário só ficam as do álbum dela');
 if (deOc('educadores').includes('vela-obrigada')) falha(C, 'a vela «Obrigada» saiu de Educadores');
 if (deOc('maes').includes('travessa-com-nomes')) falha(C, 'a travessa com nomes saiu de Mães e avós');
@@ -162,6 +162,10 @@ for (const id of ['anos-de-casado', 'bodas-de-ouro']) {
 }
 if (pers.find((x) => x.id === 'bodas-de-ouro')?.texto?.rotulo !== 'Quantos anos de casamento se está a comemorar?') falha(C, 'nas Bodas de Ouro o campo é «Quantos anos de casamento se está a comemorar?»');
 for (const id of ['vela-crianca-ursinho', 'vela-crianca-comboio', 'vela-crianca-carrinho', 'vela-crianca-rotulo', 'vela-bebe-ursinho-margarida', 'travessa-melhor-mae-borboleta', 'travessa-profissionais', 'vela-logotipo', 'vela-obrigada-gerbera', 'travessa-conseguiste']) if (!pers.some((x) => x.id === id)) falha(C, `falta ${id} (pedida pela Joyce a 4 dez)`);
+// o que estava nos álbuns dela de 3 dez e faltava (revisto a 5 dez): a travessa do álbum «Nascimento bebé unissexo» e
+// os copinhos com estrelas do álbum dos brindes de menino
+if (!deOc('nascimento').includes('travessa-nascimento')) falha(C, 'falta a travessa de nascimento (o álbum «Nascimento bebé unissexo» dela)');
+if (!catalogo.produtos.some((p) => p.id === 'brinde-copinho-estrelas' && p.categoria === 'brindes')) falha(C, 'faltam os copinhos com estrelas (brindes de menino)');
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.slice(0, 60).join('\n')); process.exit(1); }
 console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, partilhas, noindex, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos`);
