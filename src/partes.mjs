@@ -3,7 +3,7 @@
 // quantidade), o cesto e a encomenda. O site.js liga-se a estes data-*.
 import {
   MARCA, esc, url, foto, fotoUrl, preco, icone, categorias, categoria, ocasioes, ocasioesDe, produtosDe, urlProduto,
-  urlCategoria, AROMAS, CORES, euros, produtos,
+  urlCategoria, AROMAS, CORES, TODOS_AROMAS, TODAS_CORES, FOTOS, euros, produtos,
 } from './util.mjs';
 import {
   LINHAS_DA_FICHA, NOTA_OBSERVACOES, ENTREGAS, PAGAMENTOS, AVISO_PERSONALIZADO, BOTAO_ENCOMENDA, pagamentosTexto,
@@ -71,7 +71,7 @@ export function grelhaProdutos(cat, { classe = 'grelha', cartao = 'cartao', comE
 export function fotosDoProduto(p, { sizes = '(min-width: 900px) 50vw, 100vw' } = {}) {
   return p.fotos.map((f, i) => ({
     nome: f,
-    img: foto(f, { alt: i === 0 ? p.nome : `${p.nome} (fotografia ${i + 1})`, sizes, prioridade: i === 0 }),
+    img: foto(f, { alt: FOTOS[f]?.alt || (i === 0 ? p.nome : `${p.nome} (fotografia ${i + 1})`), sizes, prioridade: i === 0 }),
     mini: `<img src="${fotoUrl(f, 360)}" width="90" height="120" alt="" loading="lazy" decoding="async">`,
   }));
 }
@@ -228,8 +228,8 @@ export function lojaJson() {
       personalizado: !!p.personalizado,
       minimo: p.minimo || 1,
     })),
-    aromas: Object.fromEntries(AROMAS.map((a) => [a.id, a.nome])),
-    cores: Object.fromEntries(CORES.map((c) => [c.id, c.nome])),
+    aromas: Object.fromEntries(TODOS_AROMAS.map((a) => [a.id, a.nome])),
+    cores: Object.fromEntries(TODAS_CORES.map((c) => [c.id, c.nome])),
     entregas: ENTREGAS,
     desconto: MARCA.desconto,
     // contam as unidades da encomenda toda; não se somam ao código: fica o maior

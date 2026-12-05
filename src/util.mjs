@@ -1,12 +1,39 @@
-// Peças pequenas do site: caminhos, escapar texto, preços, imagens, ícones e o logótipo.
-import { readFileSync } from 'node:fs';
+// Peças pequenas do site: o conteúdo, caminhos, escapar texto, preços, imagens, ícones e o logótipo.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import * as R from './lib/regras.mjs';
 
 const raiz = new URL('..', import.meta.url);
 const ler = (f) => JSON.parse(readFileSync(new URL(f, raiz), 'utf8'));
 
-export const MARCA = ler('content/marca.json');
-export const CATALOGO = ler('content/produtos.json');
-export const IMAGENS = ler('content/imagens.json');
+// ——— o conteúdo (o formato está no cabeçalho de src/lib/regras.mjs; o painel edita-o) ———
+export const MARCA = ler(R.FICHEIROS.loja);
+const CAT = ler(R.FICHEIROS.catalogo);
+/** A descrição de cada fotografia de media/fotos ({ alt }). */
+export const FOTOS = ler(R.FICHEIROS.fotos);
+const TODOS = Object.fromEntries(readdirSync(new URL(`${R.PASTAS.produtos}/`, raiz)).filter((f) => f.endsWith('.json')).sort()
+  .map((f) => [f.slice(0, -5), ler(`${R.PASTAS.produtos}/${f}`)]));
+const NA_PASTA = readdirSync(new URL(`${R.PASTAS.fotos}/`, raiz)).filter((f) => /\.jpg$/i.test(f)).map((f) => f.replace(/\.jpg$/i, ''));
+/** Os problemas do conteúdo, pelas regras: o src/build.mjs pára nos que «bloqueiam»; um produto com um que
+ *  «neutraliza» não aparece no site (o painel não o deixa gravar assim). */
+export const PROBLEMAS = R.problemas({ loja: MARCA, catalogo: CAT, produtos: TODOS, fotos: FOTOS, ficheiros: { fotos: NA_PASTA } });
+const ESCONDIDOS = new Set(PROBLEMAS.filter((p) => p.classe === 'neutraliza').map((p) => p.chave.split(':')[1]));
+/** O catálogo como o site o mostra: os produtos no site («publicado») pela «ordem», e os aromas e as cores à venda (um
+ *  com «disponivel: false» sai das escolhas e da página dos aromas sem se apagar). */
+export const CATALOGO = {
+  categorias: CAT.categorias,
+  ocasioes: CAT.ocasioes,
+  aromas: CAT.aromas.filter(R.disponivel),
+  cores: CAT.cores.filter(R.disponivel),
+  produtos: Object.entries(TODOS).filter(([id, p]) => R.noSite(p) && !ESCONDIDOS.has(id))
+    .map(([id, p]) => ({ id, ...p })).sort((a, b) => R.ordemDe(a) - R.ordemDe(b)),
+};
+/** Todos os aromas e todas as cores, também os que saíram de venda (os nomes do que já está nos cestos). */
+export const TODOS_AROMAS = CAT.aromas;
+export const TODAS_CORES = CAT.cores;
+// As versões web das fotografias (python3 scripts/imagens.py: .cache/imagens/manifesto.json):
+// { nome: { w, h, resumo, larguras, formatos, jpg, painel } }; cada versão chama-se <nome>-<resumo>-<largura>.webp.
+const MANIFESTO = new URL('.cache/imagens/manifesto.json', raiz);
+export const IMAGENS = existsSync(MANIFESTO) ? JSON.parse(readFileSync(MANIFESTO, 'utf8')).fotos : {};
 export const VIDEOS = ler('content/videos.json');
 export const OPINIOES = ler('content/opinioes.json');
 export const ANO = 2026;
@@ -58,21 +85,23 @@ export const mailto = (assunto) => `mailto:${MARCA.email}?subject=${encodeURICom
 export const fora = (href, conteudo, atributos = '') => `<a href="${esc(href)}" target="_blank" rel="noopener"${atributos ? ' ' + atributos : ''}>${conteudo}</a>`;
 
 // ——— imagens ———
-/** <img> responsivo de uma fotografia de media/fotos (webp nas larguras de content/imagens.json). */
+/** A versão web de uma fotografia: /assets/img/<nome>-<resumo>-<largura>.<formato> (o resumo muda com o original). */
+const versao = (nome, m, w, formato = 'webp') => asset(`/assets/img/${nome}-${m.resumo}-${w}.${formato}`);
+/** <img> responsivo de uma fotografia de media/fotos (webp nas larguras do manifesto das imagens). */
 export function foto(nome, { alt = '', sizes = '100vw', classe = '', prioridade = false, atributos = '' } = {}) {
   const m = IMAGENS[nome];
   if (!m) throw new Error(`Imagem desconhecida: ${nome} (correr scripts/imagens.py)`);
-  const srcset = m.larguras.map((w) => `${asset(`/assets/img/${nome}-${w}.webp`)} ${w}w`).join(', ');
+  const srcset = m.larguras.map((w) => `${versao(nome, m, w)} ${w}w`).join(', ');
   const media = m.larguras.find((w) => w >= 700) || m.larguras.at(-1);
   const preguica = prioridade ? ' fetchpriority="high"' : ' loading="lazy"';
-  return `<img${classe ? ` class="${classe}"` : ''} src="${asset(`/assets/img/${nome}-${media}.webp`)}" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${preguica} decoding="async"${atributos ? ' ' + atributos : ''}>`;
+  return `<img${classe ? ` class="${classe}"` : ''} src="${versao(nome, m, media)}" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${preguica} decoding="async"${atributos ? ' ' + atributos : ''}>`;
 }
 export const fotoUrl = (nome, w) => {
   const m = IMAGENS[nome];
   const larg = m.larguras.find((x) => x >= w) || m.larguras.at(-1);
-  return asset(`/assets/img/${nome}-${larg}.webp`);
+  return versao(nome, m, larg);
 };
-export const jpgDe = (nome) => absolutoAsset(`/assets/img/${nome}-${IMAGENS[nome].larguras.at(-1)}.jpg`);
+export const jpgDe = (nome) => `${CFG.site}${versao(nome, IMAGENS[nome], IMAGENS[nome].jpg, 'jpg')}`;
 
 /** Um vídeo de capa: mudo, em ciclo, com o poster do próprio <video> (o site.js só o arranca depois do «load»). */
 // Ecrãs deitados (computador, tablet ao baixo): recebem a versão «paisagem» do vídeo, quando há.

@@ -1,12 +1,19 @@
-# O site da Chama & Calma no GitHub Pages, no domínio https://chamaecalma.pt (o DNS está na Cloudflare, com os registos
-# do GitHub Pages em «DNS only»). O endereço antigo, https://renatovalente5.github.io/chama-e-calma/…, reencaminha para
-# lá com o caminho.
+# A PUBLICAÇÃO do site da Chama & Calma no GitHub Pages, a cada envio para a main (e à mão: «Run workflow»).
 #
-# Cada envio para a main constrói o site (a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026; a B e a C
-# saíram nesse dia). AINDA é pré-visualização: noindex, robots.txt «Disallow: /», e o que a Joyce ainda não disse
-# aparece «[por confirmar: …]». Para abrir ao Google: --final=sim.
-# As imagens e os logótipos já vão feitos no repositório (scripts/imagens.py e _cliente/ferramentas/ correm-se à mão).
-name: Pré-visualização
+# O ENDEREÇO: o que o GitHub Pages dá ao repositório (https://renatovalente5.github.io/chama-e-calma/), ou o domínio
+# da loja (https://chamaecalma.pt, com o DNS na Cloudflare e os registos do GitHub Pages em «DNS only»). Escolhe-se
+# nas variáveis do repositório (Settings → Secrets and variables → Actions → Variables): SITE_URL
+# (https://chamaecalma.pt) e, se for preciso, SITE_BASE («/» para a raiz). O scripts/endereco.mjs explica as regras.
+#
+# O site é a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026. AINDA é pré-visualização: noindex, robots.txt
+# «Disallow: /», e o que a Joyce ainda não disse aparece «[por confirmar: …]». Para abrir ao Google: --final=sim no
+# src/build.mjs e --final no scripts/conferir-site.mjs.
+#
+# O PAINEL (o projeto chama-e-calma-painel) grava no main e acompanha as corridas deste workflow: o job «publicar»
+# acabado bem quer dizer «publicado»; as razões de uma publicação parada são as anotações ::error do imagens.py, do
+# testar.mjs, do gerador e do conferir-site.mjs. O nome deste ficheiro está no wrangler.toml do painel
+# (SITE_WORKFLOW), e os nomes dos jobs e dos passos nas baterias dele: não se mudam sem mudar o painel.
+name: Publicar
 
 on:
   push:
@@ -16,7 +23,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: pre-visualizacao
+  group: publicar
   cancel-in-progress: true
 
 jobs:
@@ -31,19 +38,52 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Construir o site
-        run: sh scripts/construir.sh "" https://chamaecalma.pt
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Instalar o Pillow
+        run: python -m pip install --disable-pip-version-check 'pillow==11.3.0'
+      - name: Guardar as imagens entre publicações
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .cache/imagens
+          key: imagens-${{ hashFiles('media/fotos/**', 'scripts/imagens.py', 'content/fotos.json') }}
+          restore-keys: imagens-
+      - name: Conferir as fotografias
+        run: python scripts/imagens.py --verificar
+      - name: Preparar as imagens
+        run: python scripts/imagens.py
       - name: Testar
-        run: node scripts/testar.mjs _site
-      - name: Conferir o que sai
+        run: node scripts/testar.mjs
+      - name: Construir a pré-visualização
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
         run: |
           set -euo pipefail
-          for f in _site/index.html _site/404.html _site/loja.json; do
-            test -f "$f" || { echo "FALTA $f"; exit 1; }
-          done
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
+          echo "o site: ${SITE}${BASE}/"
+          node src/build.mjs --base="$BASE" --site="$SITE" --sem-imagens
+      - name: Conferir o que sai
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: |
+          set -euo pipefail
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
+          test -f _site/index.html || { echo "FALTA _site/index.html"; exit 1; }
+          test -f _site/404.html   || { echo "FALTA _site/404.html"; exit 1; }
+          test -f _site/loja.json  || { echo "FALTA _site/loja.json"; exit 1; }
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
-          grep -q '<meta property="og:url" content="https://chamaecalma.pt/">' _site/index.html || { echo "o endereço do site tem de ser https://chamaecalma.pt/"; exit 1; }
-          if grep -rl 'renatovalente5.github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi
+          grep -q "data-base=\"${BASE}\"" _site/index.html || { echo "falta a base «${BASE}»"; exit 1; }
+          grep -qF "<meta property=\"og:url\" content=\"${SITE}${BASE}/\">" _site/index.html || { echo "o endereço do site tem de ser ${SITE}${BASE}/"; exit 1; }
+          case "$SITE" in
+            *.github.io) ;;
+            *) if grep -rlIF 'github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi ;;
+          esac
+          node scripts/conferir-site.mjs _site "$BASE"
           echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

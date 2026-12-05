@@ -1,22 +1,54 @@
 // Constrói o site da Chama & Calma em _site/ (ou noutra pasta), com os ficheiros de assets/.
-//   node src/build.mjs --variante=a --base= --base-img= --site=http://127.0.0.1:8985 --saida=_site
+//   node src/build.mjs [--base=/chama-e-calma] [--site=https://…] [--final=sim] [--sem-imagens] [--saida=_site]
+// As fotografias: python3 scripts/imagens.py (as versões web, com cache em .cache/imagens). Sem o manifesto, o gerador
+// corre-o; com --sem-imagens (o workflow, que as prepara num passo à parte), não.
+// O conteúdo está em content/ (o painel edita-o) e as regras em src/lib/regras.mjs: um problema que «bloqueia» pára a
+// construção; um que «neutraliza» esconde só aquele produto; um que «avisa» só se escreve. No GitHub Actions, cada
+// problema vai também como anotação (::error / ::warning): é o que o painel lê para dizer porque é que a publicação
+// parou (o site publicado fica como estava).
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CFG } from './util.mjs';
+import { execFileSync } from 'node:child_process';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
   const m = a.match(/^--([^=]+)=?(.*)$/);
   return m ? [m[1], m[2]] : [a, ''];
 }));
+const cache = join(raiz, '.cache/imagens');
+if (!('sem-imagens' in args) && !existsSync(join(cache, 'manifesto.json'))) execFileSync('python3', [join(raiz, 'scripts/imagens.py')], { stdio: 'inherit' });
+
+const { CFG, PROBLEMAS, IMAGENS, FOTOS, CATALOGO } = await import('./util.mjs');
 CFG.variante = args.variante || 'a';
 CFG.base = (args.base || '').replace(/\/$/, '');
 CFG.baseImg = (args['base-img'] ?? CFG.base).replace(/\/$/, '');
 CFG.site = (args.site || CFG.site).replace(/\/$/, '');
 CFG.previa = args.final !== 'sim';
 CFG.versao = args.versao || String(Date.now()).slice(-6);
-const saida = join(raiz, args.saida || '_site');
+const saida = resolve(raiz, args.saida || '_site');
+
+// ——— as regras do conteúdo ———
+const NO_CI = process.env.GITHUB_ACTIONS === 'true';
+const escaparDados = (t) => String(t).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+const escaparPropriedade = (t) => escaparDados(t).replace(/:/g, '%3A').replace(/,/g, '%2C');
+function anotar(nivel, t) {
+  if (!NO_CI) return;
+  const m = /^([^:]{3,80}?): (.+)$/s.exec(String(t));
+  console.log(m ? `::${nivel} title=${escaparPropriedade(m[1])}::${escaparDados(m[2])}` : `::${nivel}::${escaparDados(t)}`);
+}
+function parar(titulo, erros, { tecnico = false } = {}) {
+  console.error(`${titulo}\n` + erros.map((e) => ' - ' + e).join('\n'));
+  for (const e of [...new Set(erros)].slice(0, 10)) anotar('error', tecnico ? `${e} (Não se corrige no painel.)` : e);
+  process.exit(1);
+}
+for (const p of PROBLEMAS) console.log(`  ${p.classe === 'avisa' ? '!' : '×'} ${p.mensagem}`);
+const bloqueiam = PROBLEMAS.filter((p) => p.classe === 'bloqueia');
+if (bloqueiam.length) parar(`A publicação parou: ${bloqueiam.length === 1 ? 'um problema' : `${bloqueiam.length} problemas`} no conteúdo.`, bloqueiam.map((p) => p.mensagem));
+for (const p of PROBLEMAS) anotar('warning', p.mensagem);
+// cada fotografia que o conteúdo usa tem as versões web (o imagens.py fá-las a todas as de media/fotos)
+const semVersoes = Object.keys(FOTOS).filter((n) => !IMAGENS[n] && existsSync(join(raiz, 'media/fotos', `${n}.jpg`)));
+if (semVersoes.length) parar('Faltam as versões web de fotografias (correr python3 scripts/imagens.py):', semVersoes, { tecnico: true });
 
 const { variante } = await import(`./${CFG.variante}.mjs`);
 const { documento } = await import('./layout.mjs');
@@ -26,6 +58,20 @@ if (CFG.variante === 'a') {
   if (existsSync(saida)) rmSync(saida, { recursive: true, force: true });
   mkdirSync(saida, { recursive: true });
   cpSync(join(raiz, 'assets'), join(saida, 'assets'), { recursive: true, filter: (f) => !f.endsWith('.DS_Store') });
+  // as fotografias (.cache/imagens, do scripts/imagens.py): as versões web em assets/img/, e as duas do painel (o
+  // projeto chama-e-calma-painel), com nomes que não mudam (nenhuma página as usa):
+  //   assets/painel/fotos/<nome>.webp      a miniatura (320 px no lado maior)
+  //   assets/painel/grandes/<nome>.webp    a grande (1024 px: a janela de cada fotografia)
+  for (const pasta of ['img', 'painel/fotos', 'painel/grandes']) mkdirSync(join(saida, 'assets', pasta), { recursive: true });
+  for (const [nome, m] of Object.entries(IMAGENS)) {
+    if (!FOTOS[nome]) continue;
+    const versoes = [...m.larguras.flatMap((w) => m.formatos.map((fmt) => `${nome}-${m.resumo}-${w}.${fmt}`)), `${nome}-${m.resumo}-${m.jpg}.jpg`];
+    for (const f of versoes) cpSync(join(cache, f), join(saida, 'assets/img', f));
+    for (const x of m.painel || []) {
+      const destino = x.startsWith('miniatura-') ? `fotos/${x.slice('miniatura-'.length)}` : x.startsWith('grande-') ? `grandes/${x.slice('grande-'.length)}` : null;
+      if (destino) cpSync(join(cache, x), join(saida, 'assets/painel', destino));
+    }
+  }
   writeFileSync(join(saida, '.nojekyll'), '');
   writeFileSync(join(saida, 'robots.txt'), CFG.previa ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
 }
@@ -40,4 +86,4 @@ for (const pg of listaDePaginas(variante)) {
 }
 mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'loja.json'), JSON.stringify(pecasJson()));
-console.log(`proposta ${CFG.variante.toUpperCase()} «${variante.nome}»: ${n} páginas em ${saida.replace(raiz + '/', '')}`);
+console.log(`site: ${n} páginas (${CATALOGO.produtos.length} produtos) em ${relative(raiz, saida)}/${CFG.base ? ` com base ${CFG.base}` : ''}${CFG.previa ? ', pré-visualização (noindex)' : ''}`);

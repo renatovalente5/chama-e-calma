@@ -170,8 +170,8 @@ ${MARCA.quantidade.map((d) => `  <li><strong>${esc(d.texto)}</strong> <b>${d.per
 };
 
 // ——— «Conheça os nossos aromas» (a Joyce pediu-a a 4 dez, com este nome: no rodapé, ao lado das velas de aroma) ———
-// As frases de cada aroma estão em content/produtos.json → aromas (várias são do Instagram dela, as «personalidades dos
-// aromas»); ela vai escrever as dela.
+// As frases de cada aroma estão em content/catalogo.json → aromas (várias são do Instagram dela, as «personalidades dos
+// aromas»); ela escreve as dela no painel. A página mostra só os aromas à venda.
 export const PAGINA_AROMAS = {
   titulo: 'Conheça os nossos aromas',
   frase: 'Os aromas que pode escolher para a sua vela.',

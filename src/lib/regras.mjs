@@ -25,9 +25,10 @@
  * A loja (content/loja.json): nome, lema, frase, descricao, dona, desde, email, whatsapp (só algarismos, com o
  * indicativo), telefone, instagram, facebook, tiktok, local, concelho, empresa { nome, nif, morada, email },
  * pagamentos [textos], entregas [{ id, nome, preco (euros), frase, morada (true: pede a morada) }],
- * prazos { unidades, ate, mais }, quantidade [{ min, percentagem, texto }] (o desconto de quantidade: conta a
- * encomenda toda e vale o maior escalão atingido), natal { inicio, fim (AAAA-MM-DD), texto },
- * desconto { codigo, percentagem, frase } (o código da primeira encomenda; não se soma ao de quantidade).
+ * prazos { unidades, ate, mais }, quantidade [{ min, percentagem, texto }] (o desconto de quantidade, pelo menos um
+ * escalão: conta a encomenda toda e vale o maior escalão atingido), natal { inicio, fim (AAAA-MM-DD), texto } (a
+ * faixa do topo mostra-o até ao fim), desconto { codigo, percentagem, frase } (o código da primeira encomenda, que a
+ * faixa do topo mostra sempre; não se soma ao de quantidade). O site precisa dos três: nenhum é opcional.
  *
  * As fotografias: media/fotos/<nome>.jpg (a biblioteca, plana), cada uma com a descrição em content/fotos.json
  * ({ alt }: o texto alternativo da fotografia na ficha do produto). O scripts/imagens.py faz as versões web.
@@ -113,6 +114,8 @@ export function problemas({ loja, catalogo, produtos, fotos, ficheiros = null })
   // A loja
   if (!eObjecto(loja) || !texto(loja.nome)) add('bloqueia', 'loja', 'Falta o nome da loja.');
   if (eObjecto(loja)) {
+    if (!texto(loja.frase)) add('bloqueia', 'loja:frase', 'Dados da loja: falta a frase da loja.');
+    if (!texto(loja.descricao)) add('bloqueia', 'loja:descricao', 'Dados da loja: falta a descrição da loja.');
     if (!/^[1-9][0-9]{8,14}$/.test(String(loja.whatsapp ?? ''))) add('bloqueia', 'loja:whatsapp', 'Dados da loja: o WhatsApp tem de ser um número de telemóvel.');
     if (!/^[A-Za-z0-9._]{1,30}$/.test(String(loja.instagram ?? ''))) add('bloqueia', 'loja:instagram', 'Dados da loja: o Instagram tem de ser o nome da conta, sem espaços.');
     if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(loja.email ?? ''))) add('bloqueia', 'loja:email', 'Dados da loja: o email não parece um email.');
@@ -127,14 +130,16 @@ export function problemas({ loja, catalogo, produtos, fotos, ficheiros = null })
     const pz = eObjecto(loja.prazos) ? loja.prazos : {};
     if (!(Number.isInteger(pz.unidades) && pz.unidades > 0) || !texto(pz.ate) || !texto(pz.mais)) add('bloqueia', 'loja:prazos', 'Dados da loja: faltam os prazos (as unidades, o prazo curto e o prazo das encomendas maiores).');
     let antes = 0;
-    for (const q of Array.isArray(loja.quantidade) ? loja.quantidade : []) {
+    const escaloes = Array.isArray(loja.quantidade) ? loja.quantidade : [];
+    if (!escaloes.length) add('bloqueia', 'loja:quantidade', 'Dados da loja: falta pelo menos um desconto de quantidade.');
+    for (const q of escaloes) {
       if (!(Number.isInteger(q?.min) && q.min > antes) || !percentagem(q?.percentagem) || !texto(q?.texto)) { add('bloqueia', 'loja:quantidade', 'Dados da loja: os descontos de quantidade têm de ir por ordem, cada um com as unidades, a percentagem e o texto.'); break; }
       antes = q.min;
     }
     const d = loja.desconto;
-    if (d != null && (!eObjecto(d) || !CODIGO.test(String(d.codigo ?? '')) || !percentagem(d.percentagem) || !texto(d.frase))) add('bloqueia', 'loja:desconto', 'Dados da loja: o código de desconto tem de ter o código (letras maiúsculas e algarismos), a percentagem e a frase.');
+    if (!eObjecto(d) || !CODIGO.test(String(d.codigo ?? '')) || !percentagem(d.percentagem) || !texto(d.frase)) add('bloqueia', 'loja:desconto', 'Dados da loja: o código de desconto tem de ter o código (letras maiúsculas e algarismos), a percentagem e a frase.');
     const n = loja.natal;
-    if (n != null && (!eObjecto(n) || !DATA.test(String(n.inicio ?? '')) || !DATA.test(String(n.fim ?? '')) || n.fim < n.inicio || !texto(n.texto))) add('bloqueia', 'loja:natal', 'Dados da loja: o Natal tem de ter o início, o fim (o fim depois do início) e o texto.');
+    if (!eObjecto(n) || !DATA.test(String(n.inicio ?? '')) || !DATA.test(String(n.fim ?? '')) || n.fim < n.inicio || !texto(n.texto)) add('bloqueia', 'loja:natal', 'Dados da loja: o Natal tem de ter o início, o fim (o fim depois do início) e o texto.');
     const email = loja.empresa?.email;
     if (email != null && email !== '' && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(email))) add('bloqueia', 'loja:empresa:email', 'Dados da loja: o email dos dados legais não parece um email.');
   }

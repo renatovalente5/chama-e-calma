@@ -1,6 +1,7 @@
 _cliente/
 _site/
 _site-*/
+.cache/
 _propostas/
 node_modules/
 .DS_Store
