@@ -86,7 +86,11 @@ for (const f of paginas) {
     const ordem = ['capa-coco', 'capa-pavios', 'capa-margaridas'].map((n) => h.indexOf(`/assets/video/${n}.mp4`));
     if (ordem.some((i) => i < 0) || !(ordem[0] < ordem[1] && ordem[1] < ordem[2])) falha(f, 'os vídeos da capa não estão pela ordem da Joyce (coco, pavios, margaridas)');
     if (h.includes('/assets/video/capa-verter')) falha(f, 'o vídeo da cera a verter saiu da capa (a Joyce, 4 dez 20:01)');
+    // «O que prometemos? Porque comprar connosco?» (a Joyce, 3 dez): as promessas dela no fim da página inicial
+    if (!['Queima lenta e limpa', 'Perfumam antes de acesas', 'Como no site', 'Prontas a oferecer'].every((t) => h.includes(`<strong>${t}</strong>`))) falha(f, 'faltam as promessas da Joyce no fim da página inicial');
   }
+  if (/data-pagina="sobre"/.test(h) && !texto.includes('presentes, brindes, gestos, memórias, carinho e momentos')) falha(f, 'falta o «O que vendemos?» da Joyce (3 dez) no Sobre');
+  if (/meio ambiente|não (são )?tóxic/i.test(texto)) falha(f, '«meio ambiente» e «não tóxicas» são alegações que a lei pede provadas: ficam fora do site');
   if (/data-pagina="ajuda"/.test(h) && !texto.includes('mais de 4 horas seguidas')) falha(f, 'os cuidados não dizem as 4 horas seguidas');
   if (/\b70 ?%|\b30 ?% na entrega|momentos diferentes/.test(texto)) falha(f, 'pagar em duas vezes (70%/30%) saiu a pedido da Joyce');
   // o que a Joyce pediu a 4 dez à noite: «Conheça os nossos aromas» no rodapé (e a página, com todos os aromas e a frase
@@ -164,7 +168,8 @@ if (pers.find((x) => x.id === 'bodas-de-ouro')?.texto?.rotulo !== 'Quantos anos 
 for (const id of ['vela-crianca-ursinho', 'vela-crianca-comboio', 'vela-crianca-carrinho', 'vela-crianca-rotulo', 'vela-bebe-ursinho-margarida', 'travessa-melhor-mae-borboleta', 'travessa-profissionais', 'vela-logotipo', 'vela-obrigada-gerbera', 'travessa-conseguiste']) if (!pers.some((x) => x.id === id)) falha(C, `falta ${id} (pedida pela Joyce a 4 dez)`);
 // o que estava nos álbuns dela de 3 dez e faltava (revisto a 5 dez): a travessa do álbum «Nascimento bebé unissexo» e
 // os copinhos com estrelas do álbum dos brindes de menino
-if (!deOc('nascimento').includes('travessa-nascimento')) falha(C, 'falta a travessa de nascimento (o álbum «Nascimento bebé unissexo» dela)');
+if (!/48 horas/.test(catalogo.categorias.find((c) => c.id === 'aromas')?.frase || '') || catalogo.produtos.some((p) => p.categoria === 'aromas' && !/48 horas/.test(p.frase))) falha(C, 'as velas de aroma duram cerca de 48 horas (a Joyce, 3 dez: «As nossas velas duram 48h»)');
+if (!deOc('nascimento').includes('travessa-nascimento')) falha(C,'falta a travessa de nascimento (o álbum «Nascimento bebé unissexo» dela)');
 if (!catalogo.produtos.some((p) => p.id === 'brinde-copinho-estrelas' && p.categoria === 'brindes')) falha(C, 'faltam os copinhos com estrelas (brindes de menino)');
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.slice(0, 60).join('\n')); process.exit(1); }

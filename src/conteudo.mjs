@@ -61,12 +61,15 @@ export const INICIO = {
   ],
 };
 
-/** O que se diz uma vez só, no fim da página inicial. */
+/** O que se diz uma vez só, no fim da página inicial: o que a Joyce promete («O que prometemos? Porque comprar
+ *  connosco?», WhatsApp, 3 dez). «Feitas à mão» e «personalizadas» já estão na capa, e os portes no rodapé.
+ *  Ficaram de fora: «seguros para o meio ambiente» e «não tóxicas» (alegações que a lei pede provadas) e «preços
+ *  competitivos». As 48 horas estão nas velas de aroma (180 ml). */
 export const GARANTIAS = [
-  { icone: 'mao', t: 'Feitas à mão', d: 'Uma a uma, em cera de soja.' },
-  { icone: 'pincel', t: 'Personalizadas', d: 'Nome, frase, cor e aroma à escolha.' },
+  { icone: 'chama', t: 'Queima lenta e limpa', d: 'Sem fuligem e até ao fim, sem desperdício.' },
+  { icone: 'folha', t: 'Perfumam antes de acesas', d: 'Um aroma presente, mas suave, que não incomoda.' },
+  { icone: 'certo', t: 'Como no site', d: 'Chegam com o aspeto e o cheiro que o site promete.' },
   { icone: 'presente', t: 'Prontas a oferecer', d: 'Embaladas com cuidado e com um cartão que pode assinar.' },
-  { icone: 'carrinha', t: 'Envio por CTT', d: 'Ou entrega em mão na Linha de Sintra.' },
 ];
 
 /** Quem faz: a secção da página inicial e o «Sobre». */
@@ -79,6 +82,8 @@ export const QUEM = {
   curto: 'Faço cada vela à mão, em casa, a pensar em quem a vai receber.',
   texto: [
     'Faço as velas da Chama & Calma à mão, em casa, em Agualva-Cacém, desde novembro de 2023.',
+    // «O que vendemos?», nas palavras dela (WhatsApp, 3 dez)
+    'O que faço são presentes, brindes, gestos, memórias, carinho e momentos em forma de velas personalizadas.',
     'Antes de começar uma vela, quero saber para quem é: o nome, a data, o aroma de que gosta. É isso que a torna um presente e não só uma vela.',
     'Uso cera de soja, pavios de algodão e frascos de vidro que pode voltar a usar.',
   ],
