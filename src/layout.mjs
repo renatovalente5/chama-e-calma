@@ -1,5 +1,5 @@
 // O esqueleto de todas as páginas: <head>, cabeçalho e rodapé.
-import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, instagramUrl, icone } from './util.mjs';
+import { CFG, MARCA, EMAIL, esc, asset, absoluto, absolutoAsset, instagramUrl, icone } from './util.mjs';
 
 /** O botão dos 5% (a Joyce pediu-o a 4 dez: «durante toda a experiência do cliente pelo site enquanto vê os produtos»).
  *  Fica em baixo, à esquerda; abre um cartão pequeno com o código e «Copiar». Não aparece na encomenda (lá há o campo
@@ -77,7 +77,7 @@ export function ldInicio() {
     {
       '@context': 'https://schema.org', '@type': 'Store', name: MARCA.nome, url: absoluto('/'),
       image: absolutoAsset(`/assets/marca/partilha-${CFG.variante}.jpg`), logo: absolutoAsset('/assets/marca/icone-512.png'),
-      slogan: MARCA.frase, email: MARCA.email,
+      slogan: MARCA.frase, email: EMAIL,
       address: { '@type': 'PostalAddress', addressLocality: 'Agualva-Cacém', addressRegion: 'Lisboa', addressCountry: 'PT' },
       sameAs: [instagramUrl()],
     },

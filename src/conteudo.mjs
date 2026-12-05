@@ -6,11 +6,11 @@ import {
   COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, textoGarantia,
   ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes, BOTAO_ENCOMENDA, VARIACOES_DO_FEITO_A_MAO,
 } from '../legal-comum/index.mjs';
-import { MARCA, esc, url, euros, porConfirmar, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
+import { MARCA, EMAIL, esc, url, euros, porConfirmar, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
 
 const e = MARCA.empresa;
 const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) : porConfirmar(falta));
-export const emailHtml = `<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>`;
+export const emailHtml = `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>`;
 const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
 
 export const identificacao = () => `<ul class="identificacao">
@@ -184,7 +184,7 @@ export const CONTACTOS = {
   frase: 'Para dúvidas sobre uma vela, encomendas grandes ou uma ideia sua.',
   canais: () => [
     { icone: 'whatsapp', t: 'WhatsApp', d: 'Enviar mensagem', href: whatsappUrl('Olá Joyce!'), externo: true },
-    { icone: 'email', t: 'Email', d: MARCA.email, href: mailto('Olá, Chama & Calma!') },
+    { icone: 'email', t: 'Email', d: EMAIL, href: mailto('Olá, Chama & Calma!') },
     { icone: 'instagram', t: 'Instagram', d: '@' + MARCA.instagram, href: instagramUrl(), externo: true },
   ],
   local: 'Agualva-Cacém, Sintra. Recolhas combinadas na estação de comboios.',
@@ -198,7 +198,7 @@ export const canalHtml = (c, classe) => {
 export const REDES = () => [
   { icone: 'instagram', t: 'Instagram', href: instagramUrl() },
   { icone: 'whatsapp', t: 'WhatsApp', href: whatsappUrl() },
-  { icone: 'email', t: 'Email', href: `mailto:${MARCA.email}` },
+  { icone: 'email', t: 'Email', href: `mailto:${EMAIL}` },
 ];
 export const redesHtml = (classe = 'redes') => `<ul class="${classe}">${REDES().map((r) => `<li>${r.href.startsWith('http') ? fora(r.href, icone(r.icone), `aria-label="${esc(r.t)}"`) : `<a href="${esc(r.href)}" aria-label="${esc(r.t)}">${icone(r.icone)}</a>`}</li>`).join('')}</ul>`;
 
@@ -252,7 +252,7 @@ ${identificacao()}
 ${destinatariosHtml({ alojamento: 'github-pages', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
 <p>Para as entregas por CTT, a morada e o nome seguem para os CTT — Correios de Portugal.</p>
 <h2>Os seus direitos</h2>
-${direitosHtml({ email: MARCA.email })}`,
+${direitosHtml({ email: EMAIL })}`,
 };
 
 export const ERRO = {

@@ -7,6 +7,10 @@ const ler = (f) => JSON.parse(readFileSync(new URL(f, raiz), 'utf8'));
 
 // ——— o conteúdo (o formato está no cabeçalho de src/lib/regras.mjs; o painel edita-o) ———
 export const MARCA = ler(R.FICHEIROS.loja);
+/** O email que o site mostra (Contactos, rodapé, Termos, Privacidade e as ligações «mailto»): o dos dados legais, que
+ *  a Joyce muda no painel («Dados da loja → Dados legais»); sem ele, o da loja (o loja.email, que o painel não muda). */
+export const emailDe = (loja) => (typeof loja?.empresa?.email === 'string' && loja.empresa.email.trim()) || loja?.email;
+export const EMAIL = emailDe(MARCA);
 const CAT = ler(R.FICHEIROS.catalogo);
 /** A descrição de cada fotografia de media/fotos ({ alt }). */
 export const FOTOS = ler(R.FICHEIROS.fotos);
@@ -80,7 +84,7 @@ export const precoTexto = (p) => (typeof p.preco === 'number' ? euros(p.preco) :
 // ——— contactos: WhatsApp (só a ligação), email e redes ———
 export const whatsappUrl = (texto = '') => `https://wa.me/${MARCA.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
 export const instagramUrl = () => `https://www.instagram.com/${MARCA.instagram}/`;
-export const mailto = (assunto) => `mailto:${MARCA.email}?subject=${encodeURIComponent(assunto)}`;
+export const mailto = (assunto) => `mailto:${EMAIL}?subject=${encodeURIComponent(assunto)}`;
 /** Ligação para fora: abre num separador novo. */
 export const fora = (href, conteudo, atributos = '') => `<a href="${esc(href)}" target="_blank" rel="noopener"${atributos ? ' ' + atributos : ''}>${conteudo}</a>`;
 

@@ -11,6 +11,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as R from '../src/lib/regras.mjs';
+import { emailDe } from '../src/util.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const ler = (f) => JSON.parse(readFileSync(RAIZ + f, 'utf8'));
@@ -96,6 +97,9 @@ conferir(tem(com((c) => { c.loja.desconto.codigo = 'primeira5'; }), 'bloqueia', 
 conferir(tem(com((c) => { c.loja.natal.fim = '2026-01-01'; }), 'bloqueia', 'loja:natal') && tem(com((c) => { delete c.loja.natal; }), 'bloqueia', 'loja:natal'),
   'o Natal a acabar antes de começar, ou sem Natal: bloqueia');
 conferir(tem(com((c) => { c.loja.empresa.email = 'nao é email'; }), 'bloqueia', 'loja:empresa:email'), 'o email dos dados legais que não é email: bloqueia');
+conferir(emailDe({ email: 'loja@exemplo.pt', empresa: { email: 'legal@exemplo.pt' } }) === 'legal@exemplo.pt'
+  && emailDe({ email: 'loja@exemplo.pt', empresa: { email: ' ' } }) === 'loja@exemplo.pt' && emailDe({ email: 'loja@exemplo.pt', empresa: { email: null } }) === 'loja@exemplo.pt',
+  'o site mostra o email dos dados legais (o que o painel muda); sem ele, o da loja');
 conferir(chavesQueContam(com((c) => { c.loja.empresa.morada = null; c.loja.empresa.nif = null; })) === semMudar, 'sem morada e sem NIF, a pré-visualização segue (só a produção os pede)');
 conferir(tem(com((c) => { c.catalogo.categorias[0].foto = 'nao-existe'; }), 'bloqueia', `categoria:${C0}:foto`), 'categoria com uma fotografia que não existe: bloqueia');
 conferir(['nome', 'curto', 'frase'].every((k) => tem(com((c) => { c.catalogo.categorias[0][k] = ''; }), 'bloqueia', `categoria:${C0}:${k}`)), 'categoria sem nome, nome curto ou frase: bloqueia');
@@ -111,6 +115,8 @@ conferir(tem(com((c) => { c.produtos[P].preco = 0; }), 'neutraliza', `produto:${
 conferir(tem(com((c) => { c.produtos[P].frase = ''; }), 'neutraliza', `produto:${P}:frase`), 'sem frase: esconde o produto');
 conferir(tem(com((c) => { c.produtos[P].fotos = []; }), 'neutraliza', `produto:${P}:fotos`), 'sem fotografias: esconde o produto');
 conferir(tem(com((c) => { c.produtos[P].categoria = 'velas'; }), 'neutraliza', `produto:${P}:categoria`), 'numa categoria que não existe: esconde o produto');
+conferir(com((c) => { delete c.produtos[P].categoria; }).some((p) => p.chave === `produto:${P}:categoria` && p.classe === 'neutraliza' && !/undefined/.test(p.mensagem)),
+  'sem categoria: esconde o produto, e a mensagem não diz «undefined»');
 conferir(tem(com((c) => { c.produtos[P].ocasioes = ['primavera']; }), 'avisa', `produto:${P}:ocasiao`), 'numa ocasião que não existe: só avisa');
 conferir(tem(com((c) => { delete c.produtos[P].aromas; }), 'neutraliza', `produto:${P}:aromas`), 'sem dizer se o cliente escolhe o aroma: esconde o produto');
 conferir(tem(com((c) => { c.produtos[VELA].aroma = 'nao-existe'; }), 'neutraliza', `produto:${VELA}:aroma`), 'vela de aroma com um aroma que não existe: esconde o produto');

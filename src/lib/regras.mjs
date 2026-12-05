@@ -188,7 +188,7 @@ export function problemas({ loja, catalogo, produtos, fotos, ficheiros = null })
     if (!eObjecto(p)) { add('bloqueia', `produto:${slug}`, `O produto «${slug}» não se lê.`); continue; }
     const nome = texto(p.nome) ? p.nome : slug;
     if (!texto(p.nome)) add('neutraliza', `produto:${slug}:nome`, `O produto «${slug}» não tem nome.`);
-    if (!cats.has(p.categoria)) add('neutraliza', `produto:${slug}:categoria`, `«${nome}» está numa categoria que não existe (${p.categoria}).`);
+    if (!cats.has(p.categoria)) add('neutraliza', `produto:${slug}:categoria`, texto(p.categoria) ? `«${nome}» está numa categoria que não existe (${p.categoria}).` : `«${nome}» não tem categoria.`);
     if (precoDe(p) === null) add('neutraliza', `produto:${slug}:preco`, `«${nome}» não tem preço.`);
     if (!texto(p.frase)) add('neutraliza', `produto:${slug}:frase`, `«${nome}» não tem frase.`);
     if (!Array.isArray(p.fotos) || !p.fotos.length) add('neutraliza', `produto:${slug}:fotos`, `«${nome}» não tem fotografias.`);

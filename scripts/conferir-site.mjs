@@ -22,7 +22,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
-import { MARCA, CATALOGO, IMAGENS, FOTOS, TODOS_AROMAS } from '../src/util.mjs';
+import { MARCA, EMAIL, CATALOGO, IMAGENS, FOTOS, TODOS_AROMAS } from '../src/util.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -78,7 +78,7 @@ for (const f of paginas) {
   for (const [, lista] of h.matchAll(/(?:srcset|data-srcset)="([^"]+)"/g)) {
     for (const parte of lista.split(',')) { const u = parte.trim().split(/\s+/)[0]; if (u && !existe(u)) falha(f, `imagem em falta: ${u}`); }
   }
-  for (const [, href] of h.matchAll(/href="mailto:([^"?]+)/g)) if (href !== MARCA.email) falha(f, `email que não é o da marca: ${href}`);
+  for (const [, href] of h.matchAll(/href="mailto:([^"?]+)/g)) if (href !== EMAIL) falha(f, `email que não é o da marca (o dos dados legais): ${href}`);
   const og = h.match(/property="og:image" content="([^"]+)"/);
   if (!og) falha(f, 'sem og:image');
   else { const p = og[1].replace(/^https?:\/\/[^/]+/, ''); if (!existe(p)) falha(f, `og:image em falta: ${p}`); }
