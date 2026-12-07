@@ -1,0 +1,125 @@
+# O WORKER DAS ENCOMENDAS DA CHAMA & CALMA (docs/ENCOMENDAS.md, §7).
+#
+# Corre-se SEMPRE com --config apontado a este ficheiro: sem ele, o wrangler pode apanhar a configuração de outro
+# projeto numa pasta acima. O wrangler está instalado no painel:
+#   ~/Websites/chama-e-calma-painel/node_modules/.bin/wrangler deploy --config ~/Websites/chama-e-calma/worker/encomendas/wrangler.toml
+#
+# O index.js importa as contas do site (../../src/lib/contas.mjs): o wrangler junta-as no pacote. Publica-se da cópia
+# do repositório que tem o contas.mjs que o site publicado usa.
+name = "chama-e-calma-encomendas"
+main = "index.js"
+compatibility_date = "2026-09-01"
+
+[observability]
+enabled = true
+
+# As encomendas (encomenda.js diz as chaves: order:, session:, pi:, evt:).
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "6f424cfe2628492880a11aea0ec68809"
+
+# Os objetos duráveis (objecto.js), todos na jurisdição da UE:
+#   ENCOMENDA  um por encomenda: a verdade dela, com escritas que conferem a versão (o KV fica com a cópia);
+#   CONTADOR   os emails «Falta pagar» por endereço e por dia (o travão);
+#   CODIGOS    um por email: a reserva do código da primeira encomenda e as encomendas pagas desse email.
+# SQLite: o tipo do plano gratuito.
+[[durable_objects.bindings]]
+name = "ENCOMENDA"
+class_name = "Encomenda"
+
+[[durable_objects.bindings]]
+name = "CONTADOR"
+class_name = "Contador"
+
+[[durable_objects.bindings]]
+name = "CODIGOS"
+class_name = "Codigos"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Encomenda", "Contador", "Codigos"]
+
+# O travão do /checkout em todas as localizações da Cloudflare: 5 pedidos por minuto por IP. O namespace_id é único na
+# conta (1105 aqui, 1106 no ensaio).
+[[ratelimits]]
+name = "TRAVAO_CHECKOUT"
+namespace_id = "1105"
+simple = { limit = 5, period = 60 }
+
+# Os emails pela Cloudflare (Email Sending): só este remetente.
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["encomendas@chamaecalma.pt"]
+
+[vars]
+# O site. O loja.json vem de SITE_URL/loja.json (CATALOGO_URL só se vier de outro sítio).
+SITE_URL = "https://chamaecalma.pt"
+# As origens que podem chamar /checkout, /encomenda e /encomenda/desistir.
+ALLOWED_ORIGINS = "https://chamaecalma.pt"
+# O logótipo no topo dos emails: um PNG (o Outlook não mostra WebP nem SVG).
+LOGO_URL = "https://chamaecalma.pt/assets/marca/logo-email.png"
+# A caixa da loja: recebe «Encomenda paga» e os avisos raros, e é o «Responder para» dos emails ao cliente.
+STORE_EMAIL = "chamaecalma@gmail.com"
+# O remetente (o binding EMAIL só deixa este endereço); o nome que aparece é «Chama & Calma».
+FROM_EMAIL = "encomendas@chamaecalma.pt"
+# A versão da API da Stripe, fixada (a da Franja Kids). Não subir sem ler o changelog: o ui_mode «hosted_page» é dela.
+STRIPE_API_VERSION = "2026-07-29.dahlia"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# SEGREDOS: nunca aqui. Passam pelo stdin a partir dos ficheiros de _cliente/segredos/ (README.md):
+#   STRIPE_SECRET_KEY      a chave restrita da conta da loja (rk_live_…)
+#   STRIPE_WEBHOOK_SECRET  o whsec_… do endpoint /stripe/webhook
+#   PAINEL_SEGREDO         o mesmo do Worker do painel
+# ---------------------------------------------------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------------------------------------------------
+# O ENSAIO: o mesmo Worker noutro nome, com outro KV e as chaves de TESTE da Stripe, para provar o pagamento de ponta a
+# ponta com o site a correr no Mac (127.0.0.1:8985). O loja.json é o do site publicado. Os emails à loja vão para a
+# caixa de testes do Renato, nunca para a cliente. Publica-se com `--env ensaio`, e os segredos do ensaio também se põem
+# com `--env ensaio`. As ligações (KV, objetos, travão, email) não passam de cima para os ambientes: repetem-se todas
+# aqui.
+# ---------------------------------------------------------------------------------------------------------------------
+[env.ensaio]
+name = "chama-e-calma-encomendas-ensaio"
+
+[[env.ensaio.kv_namespaces]]
+binding = "ORDERS"
+id = "777e552385f541b8a5e9d1f26f25e9d0"
+
+[[env.ensaio.durable_objects.bindings]]
+name = "ENCOMENDA"
+class_name = "Encomenda"
+
+[[env.ensaio.durable_objects.bindings]]
+name = "CONTADOR"
+class_name = "Contador"
+
+[[env.ensaio.durable_objects.bindings]]
+name = "CODIGOS"
+class_name = "Codigos"
+
+[[env.ensaio.migrations]]
+tag = "v1"
+new_sqlite_classes = ["Encomenda", "Contador", "Codigos"]
+
+[[env.ensaio.ratelimits]]
+name = "TRAVAO_CHECKOUT"
+namespace_id = "1106"
+simple = { limit = 5, period = 60 }
+
+[[env.ensaio.send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["encomendas@chamaecalma.pt"]
+
+[env.ensaio.vars]
+SITE_URL = "http://127.0.0.1:8985"
+ALLOWED_ORIGINS = "http://127.0.0.1:8985"
+CATALOGO_URL = "https://chamaecalma.pt/loja.json"
+LOGO_URL = "https://chamaecalma.pt/assets/marca/logo-email.png"
+# O ensaio NUNCA escreve à loja verdadeira. Com ENSAIO = "1", os emails «à loja» só vão para o STORE_EMAIL do ensaio,
+# que é um SEGREDO (a caixa de testes do Renato, posta com `secret put STORE_EMAIL --env ensaio` a partir de
+# _cliente/segredos/EMAIL_ENSAIO): não fica aqui, porque este repositório é público. Sem esse segredo, o ensaio não manda
+# email nenhum à loja (nunca cai no empresa.email do loja.json publicado, que é a caixa da cliente). Não apagar.
+ENSAIO = "1"
+FROM_EMAIL = "encomendas@chamaecalma.pt"
+STRIPE_API_VERSION = "2026-07-29.dahlia"

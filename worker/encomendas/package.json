@@ -1,0 +1,9 @@
+{
+  "name": "chama-e-calma-encomendas",
+  "private": true,
+  "type": "module",
+  "description": "O Worker das encomendas da Chama & Calma (Cloudflare). Sem dependências: fetch puro; as contas vêm de src/lib/contas.mjs.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
