@@ -17,6 +17,7 @@ export function cents(euros) {
 export function pctQuantidade(escaloes, unidades) {
   let melhor = null;
   for (const e of escaloes || []) {
+    if (!e || typeof e !== 'object') continue;   // um escalão vazio (o painel a meio) não rebenta as contas
     if (unidades >= e.min && (!melhor || e.min > melhor.min)) melhor = e;
   }
   return melhor ? melhor.percentagem : 0;
@@ -41,7 +42,7 @@ export function contas({ linhas, loja, entrega, codigo }) {
   const pc = codigo && loja && loja.desconto ? Number(loja.desconto.percentagem) || 0 : 0;
   const pct = Math.max(pq, pc);
   const tipo = !pct ? null : pc > pq ? 'codigo' : 'quantidade';
-  const rotulo = !tipo ? '' : (tipo === 'codigo' ? `Código ${loja.desconto.codigo}` : 'Desconto de quantidade') + ` (${pct}%)`;
+  const rotulo = !tipo ? '' : (tipo === 'codigo' ? `Código ${String(loja.desconto.codigo).trim()}` : 'Desconto de quantidade') + ` (${pct}%)`;
   const desconto = Math.round((subtotal * pct) / 100);
   const portes = entrega ? cents(entrega.preco || 0) : 0;
   return { subtotal, unidades, pctQuantidade: pq, pctCodigo: pc, pct, tipo, rotulo, desconto, portes, total: subtotal - desconto + portes };

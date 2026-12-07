@@ -490,7 +490,9 @@
         : mb ? 'Falta pagar: use a referência Multibanco abaixo, no multibanco ou na app do seu banco. Quando o pagamento entrar, recebe a confirmação por email.'
           : 'Assim que o pagamento entrar, recebe a confirmação por email.';
       var validade = mb && mb.validade ? new Date(mb.validade * 1000).toLocaleDateString('pt-PT', { timeZone: 'Europe/Lisbon', day: 'numeric', month: 'long' }) : '';
-      var caixaMB = mb ? '<dl class="obrigado__multibanco"><div><dt>Entidade</dt><dd>' + escapar(mb.entidade) + '</dd></div><div><dt>Referência</dt><dd>' + escapar(mb.referencia) + '</dd></div><div><dt>Valor</dt><dd>' + eurosC(e.total_cents) + '</dd></div>' + (validade ? '<div><dt>Pagar até</dt><dd>' + escapar(validade) + '</dd></div>' : '') + '</dl>' : '';
+      // a referência como nos multibancos e no email: 123 456 789
+      var referencia = mb ? String(mb.referencia).replace(/\s/g, '').replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3') : '';
+      var caixaMB = mb ? '<dl class="obrigado__multibanco"><div><dt>Entidade</dt><dd>' + escapar(mb.entidade) + '</dd></div><div><dt>Referência</dt><dd>' + escapar(referencia) + '</dd></div><div><dt>Valor</dt><dd>' + eurosC(e.total_cents) + '</dd></div>' + (validade ? '<div><dt>Pagar até</dt><dd>' + escapar(validade) + '</dd></div>' : '') + '</dl>' : '';
       var entregaTexto = e.entrega === 'ctt' ? '' : '<p>Quando estiver pronta, combino consigo o dia e a hora ' + (e.entrega === 'recolha' ? 'da recolha' : 'da entrega') + ' por WhatsApp.</p>';
       var linhas = (e.linhas || []).map(function (l) {
         return '<li><span><strong>' + escapar(l.nome) + '</strong>' + (l.escolhas && l.escolhas.length ? '<small>' + l.escolhas.map(escapar).join(' · ') + '</small>' : '') +

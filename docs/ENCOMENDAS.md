@@ -58,7 +58,7 @@ Faz-se em `src/partes.mjs` (`lojaJson`). O Worker lê só a `versao: 1`; com out
   "codigo": "PRIMEIRA5",
   "cliente": { "nome": "…", "email": "…", "telefone": "…", "nif": "123456789",
                "morada": "…", "codigoPostal": "2735-000", "localidade": "…" },
-  "total_cents": 3989
+  "total_cents": 3914
 }
 ```
 
@@ -111,7 +111,7 @@ O `total_cents` que o site mostrou serve só para comparar. Se o Worker chegar a
 Recusas: 400 com `{ erro, campo? }`, frases em português de Portugal, no tratamento do site («Escreva…»), para o site
 mostrar tal e qual junto do campo. Sem `STRIPE_SECRET_KEY`: 503 `{ erro: 'O pagamento no site ainda não está ligado.' }`.
 
-**Resposta (200):** `{ "encomenda": "CC-20261207-7K2Q9M", "chave": "…", "url": "https://checkout.stripe.com/…", "total_cents": 3989 }`.
+**Resposta (200):** `{ "encomenda": "CC-20261207-7K2Q9M", "chave": "…", "url": "https://checkout.stripe.com/…", "total_cents": 3914 }`.
 - O site segue para o `url`.
 - A Stripe volta para `SITE_URL/encomenda/obrigado/?e=<id>&c=<chave>&s={CHECKOUT_SESSION_ID}` quando corre bem, e
   para `SITE_URL/encomenda/?cancelado=<id>&c=<chave>` quando a pessoa cancela.
@@ -164,7 +164,8 @@ Como na Franja Kids (§4 de lá):
 - a verdade é um objecto durável por encomenda, na jurisdição da UE, com escritas que conferem a `versao`;
 - `order:<id>` no KV `ORDERS` é a cópia, com os metadados que fazem a lista do painel;
 - `session:` e `pi:` são os índices, e `evt:` guarda os eventos já tratados;
-- as reservas do código: `codigo:<email em minúsculas>`.
+- as reservas do código: um objeto durável por email (`codigo:<email>`, com o email em minúsculas, sem a etiqueta depois
+  do «+» e, no Gmail, sem pontos).
 
 Os ids são `CC-AAAAMMDD-XXXXXX` e a chave tem 20 caracteres, do mesmo alfabeto.
 
