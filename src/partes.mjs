@@ -6,7 +6,7 @@ import {
   urlCategoria, AROMAS, CORES, TODOS_AROMAS, TODAS_CORES, FOTOS, euros, produtos,
 } from './util.mjs';
 import {
-  LINHAS_DA_FICHA, NOTA_OBSERVACOES, ENTREGAS, PAGAMENTOS, AVISO_PERSONALIZADO, BOTAO_ENCOMENDA, pagamentosTexto,
+  LINHAS_DA_FICHA, NOTA_OBSERVACOES, ENTREGAS, PAGAMENTOS, AVISO_PERSONALIZADO, BOTAO_ENCOMENDA, pagamentosTexto, idPagamento,
   PRAZO_ATE, PRAZO_CURTO, PRAZO_MAIS, descontosQuantidadeTexto, PAGINA_AROMAS,
 } from './conteudo.mjs';
 
@@ -81,10 +81,7 @@ const coresDe = (p) => (Array.isArray(p.cores) ? CORES.filter((c) => p.cores.inc
 
 /** O id de uma forma de pagamento do loja.json («MB WAY» → mbway, «Multibanco» → multibanco, «cartão» → cartao), como o
  *  Worker das encomendas a conhece (docs/ENCOMENDAS.md §1); null para uma que a Stripe não faz. */
-export function idPagamento(texto) {
-  const t = String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
-  return t === 'mbway' ? 'mbway' : t === 'multibanco' ? 'multibanco' : t.startsWith('cartao') ? 'cartao' : null;
-}
+export { idPagamento };
 const pagamentosComId = () => PAGAMENTOS.map((t) => ({ id: idPagamento(t), texto: t })).filter((p) => p.id);
 
 /** O formulário da ficha: o texto (nome ou frase), a cor, o aroma, as observações, a quantidade e o botão. */

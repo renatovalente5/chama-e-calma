@@ -102,7 +102,14 @@ export const LINHAS_DA_FICHA = [
 export const NOTA_OBSERVACOES = 'Em branco, faço igual à fotografia. Se pedir algo diferente e for preciso, falo consigo antes de começar.';
 
 // ——— O cesto e a encomenda ———
-export const PAGAMENTOS = MARCA.pagamentos;
+/** O id de uma forma de pagamento, pelo texto do loja.json: só as da Stripe (as que a encomenda e o Worker aceitam). */
+export function idPagamento(texto) {
+  const t = String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  return t === 'mbway' ? 'mbway' : t === 'multibanco' ? 'multibanco' : t.startsWith('cartao') ? 'cartao' : null;
+}
+// Os textos do site só dizem as formas que a encomenda deixa escolher: uma que a Stripe não faz (a transferência,
+// escrita à mão no loja.json) não aparece em lado nenhum, em vez de ser prometida e faltar no fim.
+export const PAGAMENTOS = (MARCA.pagamentos || []).filter((t) => idPagamento(t));
 export const pagamentosTexto = () => {
   const p = PAGAMENTOS;
   return p.length > 1 ? `${p.slice(0, -1).join(', ')} ou ${p.at(-1)}` : p[0] || '';

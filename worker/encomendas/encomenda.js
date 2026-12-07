@@ -78,7 +78,7 @@ export function razaoParaNao(enc, novo) {
       ? 'Só uma encomenda com entrega em mão ou recolha fica «pronta»; uma que segue pelos CTT marca-se «enviada».'
       : 'Só uma encomenda com entrega em mão ou recolha se marca «entregue».';
   }
-  if (SO_CTT.includes(novo) && !porCtt(enc)) return 'Só uma encomenda que segue pelos CTT se marca «enviada»: marque-a «pronta» e, depois, «entregue».';
+  if (SO_CTT.includes(novo) && !porCtt(enc)) return 'Só uma encomenda que segue pelos CTT se marca «enviada»: marca-a «pronta» e, depois, «entregue».';
   if (enc.estado === novo) return `A encomenda já está «${novo}».`;
   // Só as transições que fazem sentido para ESTA entrega: a mensagem lista-as.
   const permitidas = (TRANSICOES_PAINEL[enc.estado] || []).filter((e) => (SO_SEM_CTT.includes(e) ? semCtt(enc) : SO_CTT.includes(e) ? porCtt(enc) : true));

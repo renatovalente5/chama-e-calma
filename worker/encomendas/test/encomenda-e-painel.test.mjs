@@ -267,7 +267,7 @@ test('as razões das recusas dizem o que fazer', async () => {
     .then((r) => r.json.erro);
   assert.equal(await estado(ctt, 'paga', 'pronta'), 'Só uma encomenda com entrega em mão ou recolha fica «pronta»; uma que segue pelos CTT marca-se «enviada».');
   assert.equal(await estado(ctt, 'paga', 'entregue'), 'Só uma encomenda com entrega em mão ou recolha se marca «entregue».');
-  assert.equal(await estado(mao, 'paga', 'enviada'), 'Só uma encomenda que segue pelos CTT se marca «enviada»: marque-a «pronta» e, depois, «entregue».');
+  assert.equal(await estado(mao, 'paga', 'enviada'), 'Só uma encomenda que segue pelos CTT se marca «enviada»: marca-a «pronta» e, depois, «entregue».');
   assert.equal(await estado(mao, 'paga', 'paga'), 'A encomenda já está «paga».');
   assert.equal(await estado(mao, 'pendente', 'pronta'), 'De «pendente» só se passa a «paga», «anulada».');
   assert.equal(await estado(mao, 'entregue', 'anulada'), 'Uma encomenda «entregue» não muda mais de estado.');
@@ -351,7 +351,7 @@ test('a nota: junta-se às notas do painel, com quem e quando; vazia, 400', asyn
   const x = await registar(worker, env);
   const vazia = await painel(env, 'POST', `/encomendas/${x.encomenda}/nota`, { texto: '   ', por: 'joyce@painel' });
   assert.equal(vazia.status, 400);
-  assert.deepEqual(vazia.json, { erro: 'Escreva a nota.', campo: 'texto' });
+  assert.deepEqual(vazia.json, { erro: 'Escreve a nota.', campo: 'texto' });
   const r = await painel(env, 'POST', `/encomendas/${x.encomenda}/nota`, { texto: 'Ligar antes\r\nde entregar.', por: 'joyce@painel' });
   assert.equal(r.status, 200);
   assert.deepEqual(r.json.notas_painel.map((n) => [n.texto, n.por]), [['Ligar antes\nde entregar.', 'joyce@painel']]);

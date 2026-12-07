@@ -213,7 +213,7 @@ async function reembolsar(request, env, id) {
     console.error('o reembolso não se fez', id, e.status, e.codigo, e.message);
     const semPermissao = e.status === 401 || e.status === 403 || /permission/i.test(String(e.message));
     return json({ erro: semPermissao
-      ? 'A Stripe não deixou: a chave do Worker das encomendas não tem a permissão dos reembolsos. Fale com o Renato.'
+      ? 'A Stripe não deixou: a chave do Worker das encomendas não tem a permissão dos reembolsos. Fala com o Renato.'
       : `A Stripe recusou o reembolso: ${String(e.message).slice(0, 200)}` }, 409);
   }
   const em = agoraISO();
@@ -232,7 +232,7 @@ async function anotar(request, env, id) {
   const { corpo, resposta } = await lerCorpoJson(request);
   if (resposta) return resposta;
   const texto = limpar(corpo.texto, 1000, { linhas: true });
-  if (!texto) return json({ erro: 'Escreva a nota.', campo: 'texto' }, 400);
+  if (!texto) return json({ erro: 'Escreve a nota.', campo: 'texto' }, 400);
   const por = limpar(corpo.por, 160) || 'painel';
   const em = agoraISO();
   // a nota junta-se à encomenda de AGORA (gravada por cima de uma leitura atrasada, apagava um pagamento)

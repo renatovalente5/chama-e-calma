@@ -338,12 +338,20 @@ export function mensagens(env, aviso, enc, extras = {}) {
 
 /* Pela Cloudflare (Email Sending, o binding EMAIL). Sem ele, ou sem remetente, não se manda nada e a encomenda fica
    na mesma: 'sem chave' / 'sem remetente' (não são falhas: a Stripe não tem de reentregar por isso). */
+/* O «Responder para» só vai quando é outro endereço: igual ao destinatário (a Joyce a encomendar com o email da loja,
+   ou o ensaio, onde a loja e o cliente são a mesma caixa) é a marca das burlas, e o filtro manda-o para o Spam
+   (o REPLYTO_EQ_TO_ADDR do Rspamd, provado na caixa da Hostinger a 7 dez 2026: igual → Spam, diferente → entrada). */
+export const responderPara = (para, responderA) => {
+  const r = String(responderA || '').trim();
+  return r && r.toLowerCase() !== String(para || '').trim().toLowerCase() ? r : undefined;
+};
+
 export async function enviar(env, { para, assunto, texto, html, responderA }) {
   if (!env.EMAIL || typeof env.EMAIL.send !== 'function') { console.log('email não enviado (sem o binding EMAIL):', assunto); return 'sem chave'; }
   const de = remetenteDe(env);
   if (!de.email) { console.error('email não enviado (sem FROM_EMAIL):', assunto); return 'sem remetente'; }
   try {
-    await env.EMAIL.send({ from: de, to: para, subject: assunto, text: texto, html, replyTo: responderA || undefined });
+    await env.EMAIL.send({ from: de, to: para, subject: assunto, text: texto, html, replyTo: responderPara(para, responderA) });
     return 'enviado';
   } catch (e) {
     console.error('a Cloudflare recusou o email', e && e.code, assunto, e && e.message);

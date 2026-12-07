@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mensagens, avisar, fraseDaDesistencia, MOMENTOS, dataCurta } from '../email.js';
+import { mensagens, avisar, fraseDaDesistencia, MOMENTOS, dataCurta, responderPara } from '../email.js';
 import { CORES, CORES_ESCURAS } from '../email-html.js';
 import { envFalso, emailFalso, semAcentos, FRASE_PROIBIDA, PLURAL, textoDoHtml, clone, EMPRESA_DE_ENSAIO, LOJA_EMAIL, REMETENTE } from './ajuda.mjs';
 
@@ -225,6 +225,20 @@ test('avisar(): o remetente «Chama & Calma» <FROM_EMAIL>; ao cliente responde-
   assert.deepEqual(loja.from, { email: REMETENTE, name: 'Chama & Calma' });
   assert.equal(loja.to, LOJA_EMAIL);
   assert.equal(loja.replyTo, 'ana.sousa@exemplo.pt');
+});
+
+test('avisar(): o «Responder para» igual ao destinatário não vai (o filtro de spam castiga-o); diferente, vai', async () => {
+  // A Joyce a encomendar com o email da loja (e o ensaio, onde a loja e o cliente são a mesma caixa).
+  const e = envFalso();
+  await avisar(e, 'paga', { ...paraMomento('paga'), cliente: { ...paraMomento('paga').cliente, email: ` ${LOJA_EMAIL.toUpperCase()} ` } }, { origem: 'stripe' });
+  const [cliente, loja] = e.EMAIL.enviados;
+  assert.equal(cliente.replyTo, undefined);
+  assert.equal(loja.to, LOJA_EMAIL);
+  assert.equal(loja.replyTo, undefined);
+  assert.equal(responderPara('a@exemplo.pt', 'b@exemplo.pt'), 'b@exemplo.pt');
+  assert.equal(responderPara('a@exemplo.pt', ' A@Exemplo.pt '), undefined);
+  assert.equal(responderPara('a@exemplo.pt', ''), undefined);
+  assert.equal(responderPara('a@exemplo.pt', undefined), undefined);
 });
 
 test('avisar(): sem STORE_EMAIL vai para o email da empresa (o do loja.json); sem nenhum, «sem destinatário»; sem binding, sem remetente ou sem email do cliente, di-lo', async () => {
