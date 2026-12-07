@@ -35,6 +35,8 @@
   --t-h2: clamp(1.45rem, 1.15rem + 1.2vw, 2.25rem);
   --t-h3: 1.125rem;
 }
+/* No computador em modo escuro, o «light dark» punha a barra de deslocamento escura: fica com as cores da do modo claro. */
+@media (prefers-color-scheme: dark) { :root { scrollbar-color: #c1c1c1 #fafafa; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--cab-altura) + var(--faixa-h, 0px) + 16px); }
