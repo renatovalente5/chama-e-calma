@@ -7,10 +7,12 @@
 // construção; um que «neutraliza» esconde só aquele produto; um que «avisa» só se escreve. No GitHub Actions, cada
 // problema vai também como anotação (::error / ::warning): é o que o painel lê para dizer porque é que a publicação
 // parou (o site publicado fica como estava).
-import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { PASTAS } from './lib/regras.mjs';
+import { historia, dataDe, fontesDoHtml, COMUM } from './datas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -20,7 +22,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 const cache = join(raiz, '.cache/imagens');
 if (!('sem-imagens' in args) && !existsSync(join(cache, 'manifesto.json'))) execFileSync('python3', [join(raiz, 'scripts/imagens.py')], { stdio: 'inherit' });
 
-const { CFG, PROBLEMAS, IMAGENS, FOTOS, CATALOGO } = await import('./util.mjs');
+const { CFG, PROBLEMAS, IMAGENS, FOTOS, CATALOGO, VIDEOS, absoluto, esc } = await import('./util.mjs');
 CFG.variante = args.variante || 'a';
 CFG.base = (args.base || '').replace(/\/$/, '');
 CFG.baseImg = (args['base-img'] ?? CFG.base).replace(/\/$/, '');
@@ -77,7 +79,6 @@ if (CFG.variante === 'a') {
   // as contas da encomenda para o browser: as mesmas do Worker (src/lib/contas.mjs), como window.CCContas
   writeFileSync(join(saida, 'assets/js/contas.js'), contasParaOBrowser());
   writeFileSync(join(saida, '.nojekyll'), '');
-  writeFileSync(join(saida, 'robots.txt'), CFG.previa ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
 }
 
 /** O src/lib/contas.mjs (só `export function` / `export const` no topo, sem imports) dentro de uma função, com o que
@@ -90,13 +91,43 @@ function contasParaOBrowser() {
 }
 
 let n = 0;
+const doSitemap = [];   // [caminho, html]: as páginas de destino (as que vão ao Google quando o site abrir)
 for (const pg of listaDePaginas(variante)) {
   const html = documento(variante, pg);
   const ficheiro = pg.caminho.endsWith('.html') ? join(saida, pg.caminho) : join(saida, pg.caminho, 'index.html');
   mkdirSync(dirname(ficheiro), { recursive: true });
   writeFileSync(ficheiro, html);
+  if (pg.indexar !== false && !pg.caminho.endsWith('.html')) doSitemap.push([pg.caminho, html]);
   n += 1;
 }
 mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'loja.json'), JSON.stringify(pecasJson()));
+
+// ——— robots.txt e sitemap.xml ———
+// O sitemap: só as páginas de destino (o cesto, a encomenda, as legais e o 404 ficam de fora, com noindex), cada uma com
+// a data do último commit que mexeu no que ela mostra (src/datas.mjs). Sai também na pré-visualização, para se conferir
+// em cada publicação, mas aí o robots.txt não o anuncia.
+// O robots.txt da pré-visualização fecha o site a todos, menos às pré-visualizações das ligações (o facebookexternalhit
+// do Instagram e do Facebook, e o WhatsApp): sem elas, uma ligação partilhada sai sem fotografia nem título. O
+// meta-externalagent (o que recolhe para a IA da Meta) fica fechado com os outros. O do site final abre-o a todos.
+const ROBOTS_PREVIA = 'User-agent: facebookexternalhit\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: *\nDisallow: /\n';
+if (CFG.variante === 'a') {
+  writeFileSync(join(saida, 'robots.txt'), CFG.previa ? ROBOTS_PREVIA : `User-agent: *\nAllow: /\nSitemap: ${absoluto('/sitemap.xml')}\n`);
+  const { commits, porque, raso } = historia(raiz);
+  if (!commits) {
+    console.warn(`  ~ o sitemap sai sem datas: ${porque}`);
+    if (raso) anotar('warning', `Sitemap sem datas: ${porque}. (Não se corrige no painel.)`);
+  }
+  const naPasta = Object.fromEntries(readdirSync(join(raiz, PASTAS.fotos)).filter((f) => /\.jpg$/i.test(f)).map((f) => [f.replace(/\.jpg$/i, ''), `${PASTAS.fotos}/${f}`]));
+  const tabelas = {
+    fotos: Object.fromEntries(Object.entries(IMAGENS).filter(([nome]) => naPasta[nome]).map(([nome, m]) => [nome, { resumo: m.resumo, ficheiro: naPasta[nome] }])),
+    videos: Object.keys(VIDEOS),
+    produtos: readdirSync(join(raiz, PASTAS.produtos)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)),
+  };
+  const urls = doSitemap.map(([caminho, html]) => {
+    const data = commits ? dataDe(commits, [...COMUM, ...fontesDoHtml(html, tabelas)]) : '';
+    return `<url><loc>${esc(absoluto(caminho))}</loc>${data ? `<lastmod>${data}</lastmod>` : ''}</url>`;
+  });
+  writeFileSync(join(saida, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+}
 console.log(`site: ${n} páginas (${CATALOGO.produtos.length} produtos) em ${relative(raiz, saida)}/${CFG.base ? ` com base ${CFG.base}` : ''}${CFG.previa ? ', pré-visualização (noindex)' : ''}`);

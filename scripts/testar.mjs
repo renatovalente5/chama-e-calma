@@ -12,6 +12,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as R from '../src/lib/regras.mjs';
 import { emailDe } from '../src/util.mjs';
+import { historia, dataDe, fontesDoHtml } from '../src/datas.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const ler = (f) => JSON.parse(readFileSync(RAIZ + f, 'utf8'));
@@ -167,6 +168,37 @@ for (const a of catalogo.aromas) procurar(`Aromas: o aroma «${a.nome}»`, a);
 for (const [, p] of noSite) procurar(`Produtos: «${p.nome}»`, { nome: p.nome, frase: p.frase, tamanho: p.tamanho, texto: p.texto });
 for (const a of alegacoes) conferir(false, a);
 conferir(true, 'as alegações procuradas no conteúdo');
+
+// 7. As datas do sitemap (src/datas.mjs): a do último commit que mexeu no que a página mostra
+{
+  const C = [
+    { data: '2026-12-07T10:00:00+00:00', ficheiros: ['content/produtos/vela.json'] },
+    { data: '2026-12-06T09:00:00+00:00', ficheiros: ['media/fotos/vela-1.jpg', 'content/catalogo.json'] },
+    { data: '2026-12-05T08:00:00+00:00', ficheiros: ['src/layout.mjs'] },
+  ];
+  conferir(dataDe(C, ['content/catalogo.json']) === '2026-12-06T09:00:00+00:00', 'sitemap: a data do último commit que mexeu no ficheiro');
+  conferir(dataDe(C, ['src/', 'content/produtos/travessa.json']) === '2026-12-05T08:00:00+00:00', 'sitemap: uma pasta («/» no fim) conta o que está dentro');
+  conferir(dataDe(C, ['src', 'content/produtos/travessa.json']) === '', 'sitemap: sem a barra, é um ficheiro; nenhum commit mexeu: sem data');
+  conferir(dataDe(C, ['content/produtos/', 'media/fotos/vela-1.jpg']) === '2026-12-07T10:00:00+00:00', 'sitemap: ganha a mais recente');
+  conferir(dataDe([{ data: '2026-12-07T10:00:00+01:00', ficheiros: ['a'] }, { data: '2026-12-07T09:30:00+00:00', ficheiros: ['a'] }], ['a']) === '2026-12-07T09:30:00+00:00',
+    'sitemap: compara as horas com o fuso, seja qual for a ordem dos commits');
+  // uma pasta dentro do repositório (e a cópia do ensaio do painel, que não é um repositório): sem datas
+  conferir(historia(RAIZ + 'src/').commits === null, 'sitemap: uma pasta que não é a raiz de um repositório não dá datas');
+  const h = historia(RAIZ);
+  conferir(h.commits === null || (h.commits.length > 0 && h.commits.every((c) => !Number.isNaN(Date.parse(c.data)) && /T\d{2}:\d{2}:\d{2}/.test(c.data))),
+    `sitemap: os commits do repositório, cada um com a data e a hora (${h.porque})`);
+
+  // o que cada página mostra, pelo HTML dela
+  const tabelas = { fotos: { 'vela-1': { resumo: 'ab12', ficheiro: 'media/fotos/vela-1.JPG' }, 'vela-10': { resumo: 'cd34', ficheiro: 'media/fotos/vela-10.jpg' } }, videos: ['capa'], produtos: ['vela', 'vela-grande'] };
+  const fontes = (html) => fontesDoHtml(html, tabelas).join(' ');
+  conferir(fontes('<img src="/assets/img/vela-1-ab12-640.webp">') === 'content/fotos.json media/fotos/vela-1.JPG scripts/imagens.py', 'sitemap: a fotografia que a página mostra (o ficheiro como está na pasta)');
+  conferir(fontes('<img src="/assets/img/vela-10-cd34-640.webp"><a href="/produto/vela-grande/">') === 'content/fotos.json content/produtos/vela-grande.json media/fotos/vela-10.jpg scripts/imagens.py',
+    'sitemap: um nome que começa como outro não conta o outro (vela-10 não é vela-1; vela-grande não é vela)');
+  conferir(fontes('<video poster="/assets/video/capa-poster.webp"><source src="/assets/video/capa.mp4?v=1"></video>').split(' ').includes('media/videos/capa.mp4'), 'sitemap: o vídeo que a página mostra');
+  conferir(fontes('<body data-pagina="loja">').includes('content/produtos/') && !fontes('<body data-pagina="produto"><a href="/produto/vela/">').split(' ').includes('content/produtos/'),
+    'sitemap: as listas contam a pasta dos produtos toda; a ficha, só os produtos que mostra');
+  conferir(fontes('<body data-pagina="ajuda"><p>Texto</p>') === '', 'sitemap: uma página só com texto fica só com o que é comum');
+}
 
 console.log(`${ok} testes certos${falhas.length ? `, ${falhas.length} falhas:\n - ` + falhas.join('\n - ') : ''}`);
 // As anotações (no GitHub Actions): os problemas do conteúdo com a frase das regras (o ecrã antes de «: »), como as do

@@ -1,10 +1,12 @@
 // Confere o site construído (_site/), depois do src/build.mjs:
 //   node scripts/conferir-site.mjs [_site] [/base]              o que o workflow corre em «Conferir o que sai»
-//   node scripts/conferir-site.mjs [_site] [/base] --final      no site final: sem noindex e sem «[por confirmar]»
+//   node scripts/conferir-site.mjs [_site] [/base] --final      no site final: sem noindex (menos o cesto, a encomenda, as
+//                                                               legais e o 404), o robots.txt aberto e sem «[por confirmar]»
 //   node scripts/conferir-site.mjs [_site] [/base] --pedidos    também o que a Joyce pediu até 5 dez 2026 (só à mão)
 //
 // O que se confere sempre: ligações, fragmentos (#…) e ficheiros que existem, um só <h1>, título, descrição e partilha
-// em cada página, o noindex da pré-visualização, nada de «undefined», a faixa do topo com o código da primeira
+// em cada página, o noindex da pré-visualização, o robots.txt e o sitemap.xml (as páginas de destino, com a data de
+// cada uma quando há a história do git), nada de «undefined», a faixa do topo com o código da primeira
 // encomenda, o botão dos 5%, as opiniões, a frase e os vídeos da capa na página inicial, as 4 horas nos cuidados, a
 // página dos aromas (os que estão à venda, com a frase de cada um), «Conheça os nossos aromas» no rodapé, a «mensagem
 // especial» no exemplo das observações, os produtos do cesto (loja.json), as miniaturas do painel, o Livro de
@@ -22,6 +24,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { historia } from '../src/datas.mjs';
 import { MARCA, EMAIL, CATALOGO, IMAGENS, FOTOS, TODOS_AROMAS } from '../src/util.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +48,10 @@ const paginas = [];
 // início, loja, categorias, produtos e: aromas, cesto, encomenda, obrigado, sobre, ajuda, contactos, termos, privacidade, 404
 const esperadas = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 10;
 if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas, há ${paginas.length}`);
+// as que ficam fora do Google também no site final (noindex) e fora do sitemap; as outras são as páginas de destino
+const FORA = new Set(['/cesto/', '/encomenda/', '/encomenda/obrigado/', '/termos/', '/privacidade/', '/404.html']);
+const caminhoDe = (f) => f.slice(site.length).replace(/index\.html$/, '');
+const enderecoDe = new Map();   // caminho → o og:url da página (o endereço completo dela)
 
 const existe = (href) => {
   let c = decodeURIComponent(href.split('#')[0].split('?')[0]);
@@ -66,7 +73,12 @@ for (const f of paginas) {
   const h = readFileSync(f, 'utf8');
   if (!/<title>[^<]{5,}<\/title>/.test(h)) falha(f, 'sem <title>');
   if (!/<meta name="description" content="[^"]+">/.test(h)) falha(f, 'sem descrição');
-  if (final === h.includes('name="robots" content="noindex')) falha(f, final ? 'o site final não pode ser noindex' : 'a pré-visualização tem de ser noindex');
+  const fora = !final || FORA.has(caminhoDe(f));
+  if (fora !== h.includes('name="robots" content="noindex')) falha(f, !final ? 'a pré-visualização tem de ser noindex' : fora ? 'tem de ser noindex (fica fora do Google)' : 'o site final não pode ser noindex');
+  const ogUrl = h.match(/<meta property="og:url" content="([^"]+)">/)?.[1];
+  if (!ogUrl) falha(f, 'sem og:url'); else enderecoDe.set(caminhoDe(f), ogUrl.replace(/&amp;/g, '&'));
+  const canonico = h.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+  if (fora ? canonico : canonico !== ogUrl) falha(f, fora ? 'uma página fora do Google não leva o canonical' : 'o canonical tem de ser o endereço da página (o og:url)');
   if ((h.match(/<h1[\s>]/g) || []).length !== 1) falha(f, `tem ${(h.match(/<h1[\s>]/g) || []).length} <h1>`);
   if (/undefined|NaN|\[object /.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) falha(f, 'texto estragado (undefined/NaN/[object])');
   for (const [, href] of h.matchAll(/(?:href|src|poster|data-src)="([^"]+)"/g)) {
@@ -121,6 +133,34 @@ for (const f of paginas) {
   if (/(gerad[oa]s? (por|com) (IA|inteligência artificial))/i.test(texto)) falha(f, 'menção a imagens de IA');
   if (final && /por-confirmar/.test(h)) falha(f, 'ainda tem «[por confirmar]» (não pode ir para o ar assim)');
   if (pedidos && /\b70 ?%|\b30 ?% na entrega|momentos diferentes/.test(texto)) falha(f, 'pagar em duas vezes (70%/30%) saiu a pedido da Joyce');
+}
+// o sitemap: as páginas de destino (todas menos as FORA), pelo endereço de cada uma (o og:url), e cada uma com a data
+// quando o repositório tem a história (src/datas.mjs; a cópia do ensaio do painel não a tem, e um checkout raso também
+// não: aí o src/build.mjs avisa e as datas ficam de fora)
+{
+  const sm = join(site, 'sitemap.xml');
+  if (!existsSync(sm)) falha(sm, 'falta o sitemap.xml');
+  else {
+    const x = readFileSync(sm, 'utf8');
+    if (!x.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n') || !x.endsWith('</urlset>\n')) falha(sm, 'não tem o princípio e o fim de um sitemap');
+    const urls = [...x.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(([, loc, data]) => [loc.replace(/&amp;/g, '&'), data]);
+    if (urls.length !== (x.match(/<url>/g) || []).length) falha(sm, 'cada <url> leva só o <loc> e o <lastmod>');
+    const destino = paginas.map(caminhoDe).filter((c) => !FORA.has(c)).map((c) => enderecoDe.get(c));
+    const locs = urls.map(([loc]) => loc);
+    for (const e of destino) if (!locs.includes(e)) falha(sm, `falta ${e}`);
+    for (const l of locs) if (!destino.includes(l)) falha(sm, `não pode ter ${l} (só as páginas de destino)`);
+    if (new Set(locs).size !== locs.length) falha(sm, 'tem endereços repetidos');
+    const { commits } = historia(raiz);
+    for (const [loc, data] of urls) {
+      if (data ? !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(data) || Number.isNaN(Date.parse(data)) : commits) falha(sm, data ? `${loc}: «${data}» não é uma data com a hora e o fuso` : `${loc}: sem data (com a história do git, todas têm)`);
+    }
+  }
+  // o robots.txt: na pré-visualização, fechado a todos menos às pré-visualizações das ligações (o facebookexternalhit e o
+  // WhatsApp); no site final, aberto, com o endereço do sitemap
+  const rb = join(site, 'robots.txt');
+  const certo = final ? `User-agent: *\nAllow: /\nSitemap: ${enderecoDe.get('/')}sitemap.xml\n`
+    : 'User-agent: facebookexternalhit\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: *\nDisallow: /\n';
+  if (!existsSync(rb) || readFileSync(rb, 'utf8') !== certo) falha(rb, final ? 'o do site final abre o site a todos e diz onde está o sitemap' : 'o da pré-visualização fecha o site a todos, menos ao facebookexternalhit e ao WhatsApp');
 }
 // o #… de cada ligação existe na página de destino (um id ou uma ocasião do filtro)
 for (const [de, para, frag] of fragmentos) {
@@ -229,4 +269,4 @@ if (erros.length) {
   }
   process.exit(1);
 }
-console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, miniaturas do painel, partilhas, ${final ? 'indexáveis' : 'noindex'}, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos${pedidos ? ', e os pedidos da Joyce até 5 dez' : ''}`);
+console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, miniaturas do painel, partilhas, ${final ? 'indexáveis (menos as de fora)' : 'noindex'}, o robots.txt, o sitemap, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos${pedidos ? ', e os pedidos da Joyce até 5 dez' : ''}`);

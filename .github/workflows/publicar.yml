@@ -5,9 +5,13 @@
 # nas variáveis do repositório (Settings → Secrets and variables → Actions → Variables): SITE_URL
 # (https://chamaecalma.pt) e, se for preciso, SITE_BASE («/» para a raiz). O scripts/endereco.mjs explica as regras.
 #
-# O site é a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026. AINDA é pré-visualização: noindex, robots.txt
-# «Disallow: /», e o que a Joyce ainda não disse aparece «[por confirmar: …]». Para abrir ao Google: --final=sim no
-# src/build.mjs e --final no scripts/conferir-site.mjs.
+# O site é a proposta A «Vinho», que a Joyce escolheu a 4 dez 2026. AINDA é pré-visualização: noindex, o robots.txt
+# fechado (menos às pré-visualizações das ligações no WhatsApp, no Instagram e no Facebook), e o que a Joyce ainda não
+# disse aparece «[por confirmar: …]». Para abrir ao Google: --final=sim no src/build.mjs e --final no
+# scripts/conferir-site.mjs (o robots.txt abre-se e anuncia o sitemap.xml, que já sai em cada publicação).
+#
+# O checkout traz a história toda (fetch-depth: 0), sem as fotografias antigas (filter: blob:none): a data de cada
+# página no sitemap é a do último commit que mexeu no que ela mostra (src/datas.mjs).
 #
 # O PAINEL (o projeto chama-e-calma-painel) grava no main e acompanha as corridas deste workflow: o job «publicar»
 # acabado bem quer dizer «publicado»; as razões de uma publicação parada são as anotações ::error do imagens.py, do
@@ -35,6 +39,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
