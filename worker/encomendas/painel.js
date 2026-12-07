@@ -190,8 +190,10 @@ async function mudar(request, env, id) {
    resto de um reembolso parcial). A Idempotency-Key leva o número e o que já se devolveu: dois cliques nunca devolvem
    duas vezes. O estado NÃO muda aqui: muda no webhook (charge.refunded → «reembolsada», com o email «Reembolso feito»),
    como quando se reembolsa no Dashboard; aqui fica no histórico quem pediu, e o reembolso da Stripe em
-   stripe.reembolso. Uma recusa da Stripe é 409, com a frase. */
-export const PAGOU = (enc) => Boolean(enc && enc.stripe && enc.stripe.pago_em) || (enc && Array.isArray(enc.historico) ? enc.historico : []).some((h) => h && h.estado === 'paga');
+   stripe.reembolso. Uma recusa da Stripe é 409, com a frase.
+   «Paga pela Stripe» é o stripe.pago_em, que só o webhook grava (marcarPaga): uma encomenda marcada «paga» à mão (o
+   dinheiro entrou por outro lado) não se reembolsa pela Stripe, mesmo com um PaymentIntent (um Multibanco por pagar). */
+export const PAGOU = (enc) => Boolean(enc && enc.stripe && enc.stripe.pago_em);
 async function reembolsar(request, env, id) {
   const { corpo, resposta } = await lerCorpoJson(request);
   if (resposta) return resposta;

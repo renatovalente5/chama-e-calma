@@ -396,3 +396,18 @@ test('o reembolso: só de uma paga pela Stripe; pede-o com a chave de idempotên
   assert.equal((await painel(env, 'POST', `/encomendas/${z.encomenda}/reembolso`, { por: 'joyce@painel' })).status, 200);
   assert.ok(env.EMAIL.enviados.some((m) => m.to === LOJA_EMAIL && /Pagamento numa encomenda anulada/.test(m.subject)));
 });
+
+test('o reembolso: uma encomenda marcada «paga» à mão (com o PaymentIntent de um Multibanco por pagar) não se reembolsa pela Stripe', async () => {
+  rede = redeFalsa();
+  const env = envFalso();
+  const x = await registar(worker, env);
+  await webhook(worker, env, eventoDaSessao('completed', x.encomenda, x.sessao, { pi: 'pi_mb', metodo: 'multibanco' }));
+  const marcada = await painel(env, 'POST', `/encomendas/${x.encomenda}/estado`, { estado: 'paga', por: 'joyce@painel', avisar: false });
+  assert.equal(marcada.status, 200, marcada.texto);
+  assert.equal(marcada.json.estado, 'paga');
+  assert.equal(marcada.json.stripe.payment_intent, 'pi_mb');
+  const r = await painel(env, 'POST', `/encomendas/${x.encomenda}/reembolso`, { por: 'joyce@painel' });
+  assert.equal(r.status, 409);
+  assert.deepEqual(r.json, { erro: 'Esta encomenda não foi paga pela Stripe: não há nada a reembolsar.' });
+  assert.equal(rede.stripe.reembolsos.length, 0, 'a Stripe nem é chamada');
+});
