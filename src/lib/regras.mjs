@@ -24,7 +24,8 @@
  *
  * A loja (content/loja.json): nome, lema, frase, descricao, dona, desde, email, whatsapp (só algarismos, com o
  * indicativo), telefone, instagram, facebook, tiktok, local, concelho, empresa { nome, nif, morada, email },
- * pagamentos [textos], entregas [{ id, nome, preco (euros), frase, morada (true: pede a morada) }],
+ * pagamentos [textos: «MB WAY», «Multibanco», «cartão» — as que a Stripe recebe (FORMAS_DE_PAGAMENTO, idPagamento)],
+ * entregas [{ id, nome, preco (euros), frase, morada (true: pede a morada) }],
  * prazos { unidades, ate, mais }, quantidade [{ min, percentagem, texto }] (o desconto de quantidade, pelo menos um
  * escalão: conta a encomenda toda e vale o maior escalão atingido), natal { inicio, fim (AAAA-MM-DD), texto } (a
  * faixa do topo mostra-o até ao fim), desconto { codigo, percentagem, frase } (o código da primeira encomenda, que a
@@ -83,6 +84,14 @@ export function portesDe(loja, entregaId) {
   const e = (loja?.entregas || []).find((x) => x?.id === entregaId);
   return e && numero(e.preco) ? centimos(e.preco) : null;
 }
+/** As formas de pagamento que a Stripe recebe (o Worker das encomendas não aceita outras), por esta ordem: [id, texto]. */
+export const FORMAS_DE_PAGAMENTO = Object.freeze([['mbway', 'MB WAY'], ['multibanco', 'Multibanco'], ['cartao', 'cartão']]);
+/** O id de uma forma de pagamento do loja.json («MB WAY» → mbway, «Multibanco» → multibanco, «cartão» → cartao); null
+ *  para uma que a Stripe não faz. */
+export function idPagamento(t) {
+  const s = String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  return s === 'mbway' ? 'mbway' : s === 'multibanco' ? 'multibanco' : s.startsWith('cartao') ? 'cartao' : null;
+}
 
 /* O ecrã do painel onde se corrige cada problema (pelo princípio da chave). */
 export const ECRAS = Object.freeze({
@@ -120,6 +129,7 @@ export function problemas({ loja, catalogo, produtos, fotos, ficheiros = null })
     if (!/^[A-Za-z0-9._]{1,30}$/.test(String(loja.instagram ?? ''))) add('bloqueia', 'loja:instagram', 'Dados da loja: o Instagram tem de ser o nome da conta, sem espaços.');
     if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(loja.email ?? ''))) add('bloqueia', 'loja:email', 'Dados da loja: o email não parece um email.');
     if (!Array.isArray(loja.pagamentos) || !loja.pagamentos.length || !loja.pagamentos.every(texto)) add('bloqueia', 'loja:pagamentos', 'Dados da loja: faltam as formas de pagamento.');
+    else if (!loja.pagamentos.every(idPagamento)) add('bloqueia', 'loja:pagamentos', 'Dados da loja: as formas de pagamento só podem ser MB WAY, Multibanco e cartão.');
     const ents = Array.isArray(loja.entregas) ? loja.entregas : [];
     if (!ents.length) add('bloqueia', 'loja:entregas', 'Dados da loja: faltam as formas de entrega.');
     for (const e of ents) {
