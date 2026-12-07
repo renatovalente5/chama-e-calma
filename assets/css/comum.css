@@ -107,13 +107,16 @@ input, select, textarea { font-size: 16px !important; }
 .campo input:focus, .campo textarea:focus, .campo select:focus { outline: 2px solid var(--marca); outline-offset: 0; border-color: var(--marca); }
 .campo input::placeholder, .campo textarea::placeholder { color: var(--tinta-2); opacity: .8; }
 /* em modo escuro: o preenchimento automático do Chrome punha letra branca num campo claro, e a pega do Safari
-   (aumentar a caixa de texto) ficava clara, quase invisível */
+   (aumentar a caixa de texto) ficava clara, quase invisível. A pega só se desenha no Safari: no Chromium do
+   telemóvel (o das apps da Meta) a pega desenhada desaparecia, e a dele já fica igual no escuro. */
 @media (prefers-color-scheme: dark) {
   .campo input:-webkit-autofill, .campo input:-webkit-autofill:hover, .campo input:-webkit-autofill:focus, .campo textarea:-webkit-autofill {
     -webkit-text-fill-color: var(--tinta); caret-color: var(--tinta); box-shadow: inset 0 0 0 100vmax #e8f0fe;
   }
-  .campo textarea::-webkit-resizer {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%236a5d52' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
+  @supports (font: -apple-system-body) {
+    .campo textarea::-webkit-resizer {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%236a5d52' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
+    }
   }
 }
 .campo-par { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
