@@ -45,6 +45,7 @@ ${indexar ? `<link rel="canonical" href="${absoluto(pg.caminho)}">` : '<meta nam
 <meta property="og:image:height" content="${pg.imagemH || 630}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${v.tema}">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="${asset('/assets/marca/favicon.ico')}" sizes="48x48">
 <link rel="icon" href="${asset('/assets/marca/simbolo-icone.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${asset('/assets/marca/icone-180.png')}">

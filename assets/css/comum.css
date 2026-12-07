@@ -2,7 +2,12 @@
    legais, avisos). O a.css dá as cores, as letras, as formas e a arrumação.
    Contrastes medidos por conta (texto ≥ 4,5:1, contornos ≥ 3:1): ver o início de cada proposta. */
 
+/* «light dark» (aqui e na meta do layout), sem nenhum estilo escuro: o navegador das apps da Meta no Android, com o
+   telemóvel em modo escuro, escurece sozinho as páginas que não o dizem («only light» não chega). Como as cores do site
+   são todas explícitas, ele fica claro; o que o browser desenha sozinho (a bola da opção, o preenchimento automático)
+   é desenhado aqui. */
 :root {
+  color-scheme: light dark;
   --margem: clamp(18px, 4.5vw, 40px);
   --contentor: 1200px;
   --fundo: #fbf8f3;
@@ -101,6 +106,16 @@ input, select, textarea { font-size: 16px !important; }
 .campo textarea { min-height: 84px; resize: vertical; }
 .campo input:focus, .campo textarea:focus, .campo select:focus { outline: 2px solid var(--marca); outline-offset: 0; border-color: var(--marca); }
 .campo input::placeholder, .campo textarea::placeholder { color: var(--tinta-2); opacity: .8; }
+/* em modo escuro: o preenchimento automático do Chrome punha letra branca num campo claro, e a pega do Safari
+   (aumentar a caixa de texto) ficava clara, quase invisível */
+@media (prefers-color-scheme: dark) {
+  .campo input:-webkit-autofill, .campo input:-webkit-autofill:hover, .campo input:-webkit-autofill:focus, .campo textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--tinta); caret-color: var(--tinta); box-shadow: inset 0 0 0 100vmax #e8f0fe;
+  }
+  .campo textarea::-webkit-resizer {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%236a5d52' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
+  }
+}
 .campo-par { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
 .campo__junto { display: flex; gap: 8px; }
 .campo__junto input { flex: 1; min-width: 0; }
@@ -261,7 +276,11 @@ input, select, textarea { font-size: 16px !important; }
   position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 56px;
   border: 1px solid var(--borda); border-radius: var(--raio-campo); background: var(--superficie); cursor: pointer;
 }
-.opcao input { width: 20px; height: 20px; margin: 0; accent-color: var(--marca); flex: none; }
+.opcao input {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin: 0; flex: none;
+  border: 1.5px solid var(--tinta-2); border-radius: 50%; background: var(--superficie); transition: border-width .15s, border-color .15s;
+}
+.opcao input:checked { border: 6px solid var(--marca); }
 .opcao:has(input:checked) { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
 .opcao__texto { display: grid; gap: 1px; min-width: 0; flex: 1; }
 .opcao__texto span { font-size: .875rem; color: var(--tinta-2); }

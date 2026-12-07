@@ -63,7 +63,7 @@ body { font-size: 15.5px; }
 .cab__acoes { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .cab__cesto, .cab__menu { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; text-decoration: none; color: inherit; }
 .cab__cesto:hover, .cab__menu:hover { background: var(--suave); }
-.contador { position: absolute; top: 3px; right: 1px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--marca); color: #fff; font-size: 11px; font-weight: 700; line-height: 19px; text-align: center; font-variant-numeric: tabular-nums; }
+.contador { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--marca); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
 @media (min-width: 1000px) { .cab__nav { display: flex; } .cab__menu { display: none; } .cab__logo img { height: 44px; } }
 @media (max-width: 374px) { .cab__dentro { gap: 10px; } .cab__logo img { height: 34px; } }
 /* no início, por cima do vídeo: transparente e o logótipo de letras claras; ao descer fica creme */
@@ -127,8 +127,11 @@ body { font-size: 15.5px; }
 /* ——— secções do início ——— */
 .seccao { padding-top: var(--seccao); }
 .seccao--ultima { padding-bottom: var(--seccao); }
-.seccao__cab { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
-.seccao__cab h2 { font-size: var(--t-h2); }
+/* o título fica com o espaço que sobra (flex 1 1 0) e o «Ver tudo» nunca encolhe: antes encolhiam os dois e, no
+   iPhone, a seta de «Mais de Presentes personalizados» saía 2 px do ecrã (a página deslizava para o lado). Se a
+   palavra mais comprida do título não couber ao lado, o «Ver tudo» desce para baixo dele. */
+.seccao__cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; margin-bottom: 26px; }
+.seccao__cab h2 { font-size: var(--t-h2); flex: 1 1 0; }
 .seccao__cab .ligacao-seta { white-space: nowrap; }
 .seccao .fila { display: grid; grid-template-columns: minmax(0, 1fr); }
 .seccao .fila[data-fila] { gap: 0; }
