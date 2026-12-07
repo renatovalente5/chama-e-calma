@@ -1,12 +1,13 @@
 // Constrói o site da Chama & Calma em _site/ (ou noutra pasta), com os ficheiros de assets/.
-//   node src/build.mjs [--base=/chama-e-calma] [--site=https://…] [--final=sim] [--sem-imagens] [--saida=_site]
+//   node src/build.mjs [--base=/chama-e-calma] [--site=https://…] [--final=sim] [--api=https://…] [--sem-imagens] [--saida=_site]
+// --api: o Worker das encomendas (docs/ENCOMENDAS.md); sem ele, o botão de pagar só avisa que o pagamento não está ligado.
 // As fotografias: python3 scripts/imagens.py (as versões web, com cache em .cache/imagens). Sem o manifesto, o gerador
 // corre-o; com --sem-imagens (o workflow, que as prepara num passo à parte), não.
 // O conteúdo está em content/ (o painel edita-o) e as regras em src/lib/regras.mjs: um problema que «bloqueia» pára a
 // construção; um que «neutraliza» esconde só aquele produto; um que «avisa» só se escreve. No GitHub Actions, cada
 // problema vai também como anotação (::error / ::warning): é o que o painel lê para dizer porque é que a publicação
 // parou (o site publicado fica como estava).
-import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -26,6 +27,7 @@ CFG.baseImg = (args['base-img'] ?? CFG.base).replace(/\/$/, '');
 CFG.site = (args.site || CFG.site).replace(/\/$/, '');
 CFG.previa = args.final !== 'sim';
 CFG.versao = args.versao || String(Date.now()).slice(-6);
+CFG.api = (args.api || '').replace(/\/$/, '');
 const saida = resolve(raiz, args.saida || '_site');
 
 // ——— as regras do conteúdo ———
@@ -72,8 +74,19 @@ if (CFG.variante === 'a') {
       if (destino) cpSync(join(cache, x), join(saida, 'assets/painel', destino));
     }
   }
+  // as contas da encomenda para o browser: as mesmas do Worker (src/lib/contas.mjs), como window.CCContas
+  writeFileSync(join(saida, 'assets/js/contas.js'), contasParaOBrowser());
   writeFileSync(join(saida, '.nojekyll'), '');
   writeFileSync(join(saida, 'robots.txt'), CFG.previa ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+}
+
+/** O src/lib/contas.mjs (só `export function` / `export const` no topo, sem imports) dentro de uma função, com o que
+ *  exporta em window.CCContas. */
+function contasParaOBrowser() {
+  const fonte = readFileSync(join(raiz, 'src/lib/contas.mjs'), 'utf8');
+  if (/^\s*import\b/m.test(fonte)) throw new Error('src/lib/contas.mjs não pode importar nada: vai tal e qual para o browser.');
+  const nomes = [...fonte.matchAll(/^export (?:async )?(?:function|const|let) (\w+)/gm)].map((m) => m[1]);
+  return `/* Gerado pelo src/build.mjs a partir de src/lib/contas.mjs: não mudar aqui. */\n(function () {\n'use strict';\n${fonte.replace(/^export /gm, '')}\nwindow.CCContas = { ${nomes.map((x) => `${x}: ${x}`).join(', ')} };\n})();\n`;
 }
 
 let n = 0;

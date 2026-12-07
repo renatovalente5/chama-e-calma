@@ -43,14 +43,16 @@
       return loja;
     });
   }
-  /** O desconto de quantidade: contam as unidades da encomenda toda; vale o maior escalão atingido. */
-  function porQuantidade(l) {
-    var u = l.reduce(function (s, i) { return s + i.qtd; }, 0);
-    var d = (loja.quantidade || []).filter(function (x) { return u >= x.min; }).pop();
-    return { unidades: u, percentagem: d ? d.percentagem : 0 };
+  /* As contas (o subtotal, o desconto que vale, os portes e o total, em cêntimos) são as do Worker das encomendas:
+     src/lib/contas.mjs, que o build põe em assets/js/contas.js (window.CCContas) nas páginas do cesto, da encomenda e
+     do obrigado. O total que aqui se mostra é o que se paga. */
+  var K = window.CCContas;
+  var eurosC = function (c) { return euros(c / 100); };
+  /** As linhas do cesto que se podem comprar: o produto continua na loja e tem preço. */
+  function aVenda() { return ler().filter(function (i) { var p = loja.porId[i.id]; return p && typeof p.preco === 'number'; }); }
+  function contasDe(l, entrega, codigo) {
+    return K.contas({ linhas: l.map(function (i) { return { preco: loja.porId[i.id].preco, qtd: i.qtd }; }), loja: loja, entrega: entrega, codigo: codigo });
   }
-  /** pct % de um valor em euros, arredondado ao cêntimo (as contas fazem-se em cêntimos). */
-  function parte(v, pct) { return Math.round(Math.round(v * 100) * pct / 100) / 100; }
   /** As escolhas de uma linha do cesto, em texto («Nome: Maria · Bege · Lavanda»). */
   function escolhas(i) {
     var partes = [];
@@ -217,7 +219,7 @@
   if (C) {
     var lista = $('[data-cesto-lista]', C), vazio = $('[data-cesto-vazio]', C), resumo = $('[data-cesto-resumo]', C);
     var desenhar = function () {
-      var l = ler().filter(function (i) { return loja.porId[i.id]; });
+      var l = aVenda();
       vazio.hidden = l.length > 0;
       resumo.hidden = l.length < 1;
       lista.innerHTML = l.map(function (i, k) {
@@ -228,27 +230,27 @@
           '<div class="item__texto"><a class="item__nome" href="' + p.url + '">' + escapar(p.nome) + '</a>' +
           (e ? '<span class="item__escolhas">' + e + '</span>' : '') +
           (i.obs ? '<span class="item__obs">' + escapar(i.obs) + '</span>' : '') +
-          '<span class="item__unit">' + euros(p.preco) + (p.unidade ? ' / ' + escapar(p.unidade) : '') + '</span></div>' +
+          '<span class="item__unit">' + eurosC(K.cents(p.preco)) + (p.unidade ? ' / ' + escapar(p.unidade) : '') + '</span></div>' +
           '<div class="item__acoes"><div class="quantidade quantidade--pequena">' +
           '<button type="button" data-k-menos="' + k + '" aria-label="Menos uma"' + (i.qtd <= p.minimo ? ' disabled' : '') + '>−</button>' +
           '<span aria-live="polite">' + i.qtd + '</span>' +
           '<button type="button" data-k-mais="' + k + '" aria-label="Mais uma">+</button></div>' +
-          '<strong class="item__preco">' + euros(p.preco * i.qtd) + '</strong>' +
+          '<strong class="item__preco">' + eurosC(K.cents(p.preco) * i.qtd) + '</strong>' +
           '<button type="button" class="item__tirar" data-k-tirar="' + k + '">Tirar</button></div></article>';
       }).join('');
-      var soma = l.reduce(function (s, i) { return s + loja.porId[i.id].preco * i.qtd; }, 0);
-      $$('[data-subtotal]', C).forEach(function (d) { d.textContent = euros(soma); });
-      var q = porQuantidade(l), dq = parte(soma, q.percentagem), lq = $('[data-linha-quantidade]', C);
+      // no cesto ainda não há entrega nem código: só o desconto de quantidade
+      var c = contasDe(l, null, false), lq = $('[data-linha-quantidade]', C);
+      $$('[data-subtotal]', C).forEach(function (d) { d.textContent = eurosC(c.subtotal); });
       if (lq) {
-        lq.hidden = !dq;
-        $('[data-quantidade-rotulo]', C).textContent = 'Desconto de quantidade (' + q.percentagem + '%)';
-        $('[data-desconto-quantidade]', C).textContent = '−' + euros(dq);
+        lq.hidden = !c.desconto;
+        $('[data-quantidade-rotulo]', C).textContent = c.rotulo;
+        $('[data-desconto-quantidade]', C).textContent = '−' + eurosC(c.desconto);
       }
     };
     C.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-k-mais],[data-k-menos],[data-k-tirar]');
       if (!b) return;
-      var ls = ler().filter(function (i) { return loja.porId[i.id]; });
+      var ls = aVenda();
       var k = +(b.dataset.kMais || b.dataset.kMenos || b.dataset.kTirar);
       if (!ls[k]) return;
       var minimo = loja.porId[ls[k].id].minimo || 1;
@@ -261,12 +263,30 @@
   }
 
   // ——— a encomenda ———
+  /* Com o Worker das encomendas (<html data-api>, docs/ENCOMENDAS.md), «Encomendar e pagar» abre a página segura da
+     Stripe; sem ele (a pré-visualização), só avisa. A encomenda que se foi pagar e o que se escreveu ficam neste
+     separador (sessionStorage): ao voltar da Stripe sem pagar, a encomenda fica sem efeito e os campos voltam. */
+  var API = H.dataset.api || '';
+  var PAGAMENTO = 'chamaecalma:pagamento', DADOS = 'chamaecalma:dados';
+  var PAGAS = ['paga', 'pronta', 'enviada', 'entregue'];
+  var enc = encodeURIComponent;
+  var separador = {
+    ler: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    gravar: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sem armazenamento: não se repõe */ } },
+    largar: function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* idem */ } },
+  };
   var E = $('form[data-encomenda]');
   if (E) {
     var artigos = $('[data-encomenda-artigos]', E);
+    var botao = $('[data-encomenda-botao]', E), botaoTexto = $('span', botao), textoBotao = botaoTexto.textContent;
+    var erroEnvio = $('[data-encomenda-erro]', E), avisoPagamento = $('[data-aviso-pagamento]', E);
     var codigoOk = false;
+    var entregaEscolhida = function () {
+      var id = E.elements.entrega.value || loja.entregas[0].id;
+      return loja.entregas.find(function (x) { return x.id === id; }) || loja.entregas[0];
+    };
     var calcular = function () {
-      var l = ler().filter(function (i) { return loja.porId[i.id]; });
+      var l = aVenda();
       var cheia = $('[data-encomenda-cheia]', E), vaz = $('[data-encomenda-vazia]', E);
       cheia.hidden = l.length < 1; vaz.hidden = l.length > 0;
       artigos.innerHTML = l.map(function (i) {
@@ -274,48 +294,236 @@
         var e = escolhas(i);
         return '<li><img src="' + p.foto + '" width="54" height="72" alt=""><span><strong>' + escapar(p.nome) + '</strong>' +
           (e ? '<small>' + e + '</small>' : '') + (i.obs ? '<small>' + escapar(i.obs) + '</small>' : '') +
-          '<small>' + i.qtd + ' × ' + euros(p.preco) + '</small></span><b>' + euros(p.preco * i.qtd) + '</b></li>';
+          '<small>' + i.qtd + ' × ' + eurosC(K.cents(p.preco)) + '</small></span><b>' + eurosC(K.cents(p.preco) * i.qtd) + '</b></li>';
       }).join('');
-      var soma = l.reduce(function (s, i) { return s + loja.porId[i.id].preco * i.qtd; }, 0);
-      var ent = loja.entregas.find(function (x) { return x.id === (E.elements.entrega.value || loja.entregas[0].id); }) || loja.entregas[0];
+      var ent = entregaEscolhida();
       // os descontos não se somam: fica o maior (o de quantidade ou o do código)
-      var q = porQuantidade(l), pc = codigoOk ? loja.desconto.percentagem : 0, pct = Math.max(pc, q.percentagem);
-      var desc = parte(soma, pct);
-      $('[data-subtotal]', E).textContent = euros(soma);
-      $('[data-linha-desconto]', E).hidden = !desc;
-      $('[data-desconto-rotulo]', E).textContent = (pc > q.percentagem ? 'Código ' + loja.desconto.codigo : 'Desconto de quantidade') + ' (' + pct + '%)';
-      $('[data-desconto]', E).textContent = '−' + euros(desc);
+      var c = contasDe(l, ent, codigoOk);
+      $('[data-subtotal]', E).textContent = eurosC(c.subtotal);
+      $('[data-linha-desconto]', E).hidden = !c.desconto;
+      $('[data-desconto-rotulo]', E).textContent = c.rotulo;
+      $('[data-desconto]', E).textContent = '−' + eurosC(c.desconto);
       var pz = $('[data-prazo-texto]', E);
-      if (pz && loja.prazo) pz.textContent = q.unidades > loja.prazo.unidades ? loja.prazo.longo : loja.prazo.curto;
-      $('[data-portes]', E).textContent = ent.preco ? euros(ent.preco) : 'Grátis';
-      $('[data-total]', E).textContent = euros(soma - desc + ent.preco);
+      if (pz && loja.prazo) pz.textContent = c.unidades > loja.prazo.unidades ? loja.prazo.longo : loja.prazo.curto;
+      $('[data-portes]', E).textContent = c.portes ? eurosC(c.portes) : 'Grátis';
+      $('[data-total]', E).textContent = eurosC(c.total);
       $('[data-aviso-personalizado]', E).hidden = !l.some(function (i) { return loja.porId[i.id].personalizado; });
       // a morada só quando a entrega a pede
       var morada = $('[data-morada]', E);
       morada.hidden = !ent.morada;
       $$('input', morada).forEach(function (x) { x.required = !!ent.morada; x.disabled = !ent.morada; });
       $('[data-recolha]', E).hidden = !!ent.morada;
+      return { linhas: l, entrega: ent, contas: c };
     };
     $$('input[name="entrega"]', E).forEach(function (r) { r.addEventListener('change', calcular); });
     var estado = $('[data-codigo-estado]', E);
     var frase = estado ? estado.textContent : '';
-    $('[data-aplicar-codigo]', E).addEventListener('click', function () {
+    var aplicarCodigo = function () {
       var c = (E.elements.codigo.value || '').trim().toUpperCase();
       codigoOk = !!c && c === String(loja.desconto.codigo).toUpperCase();
-      var qp = porQuantidade(ler().filter(function (i) { return loja.porId[i.id]; })).percentagem;
+      var qp = K.pctQuantidade(loja.quantidade, aVenda().reduce(function (s, i) { return s + i.qtd; }, 0));
       estado.textContent = !c ? frase : !codigoOk ? 'Este código não existe.'
         : qp >= loja.desconto.percentagem ? 'Os descontos não se somam: fica o de quantidade, de ' + qp + '%.'
         : 'Código aplicado: ' + loja.desconto.percentagem + '% de desconto.';
-      estado.classList.toggle('erro', !!c && !codigoOk);
+      estado.classList.toggle('campo__ajuda--erro', !!c && !codigoOk);
       calcular();
-    });
-    E.elements.codigo.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('[data-aplicar-codigo]', E).click(); } });
+      return !c || codigoOk;
+    };
+    $('[data-aplicar-codigo]', E).addEventListener('click', aplicarCodigo);
+    E.elements.codigo.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); aplicarCodigo(); } });
+
+    // os campos como o Worker os lê (os nomes do pedido → os do formulário)
+    var CAMPOS = { nome: 'nome', email: 'email', telefone: 'telemovel', nif: 'nif', morada: 'morada', codigoPostal: 'cp', localidade: 'localidade' };
+    var GUARDADOS = ['nome', 'email', 'telemovel', 'morada', 'cp', 'localidade', 'nif', 'codigo'];
+    var v = function (n) { var x = E.elements[n]; return x ? (x.value || '').trim() : ''; };
+    var dizerErro = function (t) { erroEnvio.textContent = t; erroEnvio.hidden = !t; };
+    // um erro que o Worker põe num campo: a bolha do browser junto dele, até se escrever outra vez
+    var marcarCampo = function (nome, t) {
+      var x = E.elements[nome];
+      if (!x || !x.setCustomValidity) return;
+      x.setCustomValidity(t);
+      x.reportValidity();
+    };
+    E.addEventListener('input', function (e) { if (e.target.setCustomValidity) e.target.setCustomValidity(''); });
+    var pronto = function () { botao.disabled = false; botaoTexto.textContent = textoBotao; };
+
     E.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (botao.disabled || !loja) return;
+      dizerErro('');
       if (!E.reportValidity()) return;
-      avisar(E.dataset.previa || 'O pagamento ainda não está ligado.', 6000);
+      // um código escrito e não aplicado aplica-se agora; um que não existe pára aqui
+      if (!aplicarCodigo()) { E.elements.codigo.focus(); dizerErro('Este código não existe. Corrija-o ou apague-o.'); return; }
+      if (!API) { avisar(E.dataset.previa || 'O pagamento ainda não está ligado.', 6000); return; }
+      var feito = calcular(), ent = feito.entrega;
+      if (!feito.linhas.length) return;
+      var cliente = { nome: v('nome'), email: v('email'), telefone: v('telemovel') };
+      if (v('nif')) cliente.nif = v('nif');
+      if (ent.morada) { cliente.morada = v('morada'); cliente.codigoPostal = v('cp'); cliente.localidade = v('localidade'); }
+      var pedido = {
+        linhas: feito.linhas.map(function (i) { return { produto: i.id, cor: i.cor || '', aroma: i.aroma || '', texto: i.texto || '', obs: i.obs || '', qtd: i.qtd }; }),
+        entrega: ent.id,
+        pagamento: E.elements.pagamento.value,
+        codigo: codigoOk ? v('codigo').toUpperCase() : '',
+        cliente: cliente,
+        total_cents: feito.contas.total,
+      };
+      botao.disabled = true;
+      botaoTexto.textContent = 'A abrir o pagamento…';
+      var estadoHttp = 0;
+      fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) })
+        .then(function (r) { estadoHttp = r.status; return r.json().catch(function () { return {}; }); })
+        .then(function (j) {
+          if (estadoHttp === 200 && j.url) {
+            separador.gravar(PAGAMENTO, { e: j.encomenda, c: j.chave });
+            var dados = { entrega: ent.id, pagamento: pedido.pagamento, codigoOk: codigoOk };
+            GUARDADOS.forEach(function (k) { dados[k] = E.elements[k] ? E.elements[k].value : ''; });
+            separador.gravar(DADOS, dados);
+            location.assign(j.url);
+            return;
+          }
+          pronto();
+          if (estadoHttp === 409) {
+            // os preços mudaram: o resumo volta a fazer-se com o loja.json de agora
+            loja = null;
+            carregarLoja().then(calcular).catch(function () {});
+            dizerErro(j.erro || 'Os preços mudaram entretanto. Confirme o total e carregue outra vez em «Encomendar e pagar».');
+          } else if (estadoHttp === 400 && j.campo === 'codigo') {
+            codigoOk = false;
+            estado.textContent = j.erro || 'Este código já não vale.';
+            estado.classList.add('campo__ajuda--erro');
+            calcular();
+            dizerErro((j.erro || 'Este código já não vale.') + ' Tirei o desconto: confirme o total e carregue outra vez em «Encomendar e pagar».');
+          } else if (estadoHttp === 400 && CAMPOS[j.campo]) {
+            dizerErro(j.erro || 'Confirme este campo.');
+            marcarCampo(CAMPOS[j.campo], j.erro || 'Confirme este campo.');
+          } else if (estadoHttp === 400 && j.campo === 'linhas') {
+            loja = null;
+            carregarLoja().then(calcular).catch(function () {});
+            dizerErro(j.erro || 'Uma das velas do cesto mudou entretanto. Veja o cesto e carregue outra vez em «Encomendar e pagar».');
+          } else if (estadoHttp === 429) {
+            dizerErro('Foram muitos pedidos seguidos. Espere um minuto e carregue outra vez em «Encomendar e pagar».');
+          } else {
+            dizerErro(j.erro || 'Não consegui abrir o pagamento. Tente outra vez daqui a pouco, ou fale comigo pelo WhatsApp.');
+          }
+        })
+        .catch(function () {
+          pronto();
+          dizerErro('Não consegui abrir o pagamento (sem ligação à internet?). Tente outra vez daqui a pouco.');
+        });
     });
-    carregarLoja().then(calcular).catch(function () {});
+
+    /* De volta da Stripe sem pagar: o «Voltar» da página dela traz o número e a chave (?cancelado=&c=); o «voltar» do
+       browser não traz nada, mas a encomenda ficou guardada neste separador. Nos dois casos, a página da Stripe fecha-se
+       e a encomenda fica sem efeito (POST /encomenda/desistir, sem emails). Se afinal ficou feita (pagou nesse instante,
+       ou o Multibanco já deu a referência), vai para o obrigado. */
+    var deVoltaDaStripe = function () {
+      var q = new URLSearchParams(location.search);
+      var pelaMorada = q.get('cancelado') && q.get('c') ? { e: q.get('cancelado'), c: q.get('c') } : null;
+      var pendente = pelaMorada || separador.ler(PAGAMENTO);
+      if (q.has('cancelado')) history.replaceState(null, '', location.pathname);  // a chave não fica na barra
+      separador.largar(PAGAMENTO);
+      if (!pendente && !q.has('cancelado')) return;
+      var naoConcluido = function () {
+        avisoPagamento.textContent = 'O pagamento não se concluiu e não se cobrou nada. Os seus dados estão aqui: confirme e carregue outra vez em «Encomendar e pagar».';
+        avisoPagamento.hidden = false;
+      };
+      if (pendente && pendente.e && pendente.c && API) {
+        fetch(API + '/encomenda/desistir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e: pendente.e, c: pendente.c }), keepalive: true })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            if (j && (j.feita === true || PAGAS.indexOf(j.estado) >= 0)) location.replace(BASE + '/encomenda/obrigado/?e=' + enc(pendente.e) + '&c=' + enc(pendente.c) + (typeof j.s === 'string' ? '&s=' + enc(j.s) : ''));
+            else naoConcluido();
+          })
+          .catch(naoConcluido);
+      } else naoConcluido();
+      var dados = separador.ler(DADOS);
+      if (!dados || typeof dados !== 'object') return;
+      GUARDADOS.forEach(function (k) { if (typeof dados[k] === 'string' && E.elements[k]) E.elements[k].value = dados[k]; });
+      ['entrega', 'pagamento'].forEach(function (k) {
+        var r = typeof dados[k] === 'string' && $$('input[name="' + k + '"]', E).find(function (x) { return x.value === dados[k]; });
+        if (r) r.checked = true;
+      });
+      if (dados.codigoOk) aplicarCodigo();
+    };
+    carregarLoja().then(function () { deVoltaDaStripe(); calcular(); }).catch(function () {});
+    // ao voltar atrás para esta página (bfcache), ela volta como estava: com o botão em «A abrir o pagamento…»
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !loja) return;
+      pronto();
+      deVoltaDaStripe();
+      calcular();
+    });
+  }
+
+  // ——— o obrigado: como está a encomenda (o Worker só devolve o que a pessoa já sabe: sem email, telefone nem morada) ———
+  var O = $('[data-obrigado]');
+  if (O) {
+    var oq = new URLSearchParams(location.search);
+    var oCorpo = $('[data-obrigado-corpo]', O), oTitulo = $('[data-obrigado-titulo]', O);
+    var oId = oq.get('e'), oChave = oq.get('c'), oSessao = oq.get('s');
+    var oPedido = oId && oChave ? 'e=' + enc(oId) + '&c=' + enc(oChave) + (oSessao ? '&s=' + enc(oSessao) : '') : oSessao ? 's=' + enc(oSessao) : '';
+    // a encomenda está feita: o cesto e o que a encomenda guardou para o «voltar» já não servem
+    var feita = function () { gravar([]); separador.largar(PAGAMENTO); separador.largar(DADOS); };
+    var espreita = '<p class="obrigado__nota">Se não vir o email na caixa de entrada, espreite no Spam ou no Lixo.</p>';
+    var simples = function (n) { return '<p>Recebi a sua encomenda' + (n ? ' <strong class="obrigado__numero">' + escapar(n) + '</strong>' : '') + '. Mandei-lhe um email com o resumo.</p>' + espreita; };
+    var voltar = '<p><a class="botao botao--principal" href="' + BASE + '/encomenda/">Voltar à encomenda</a></p>';
+    var FECHADAS = {
+      anulada: ['Esta encomenda foi anulada. Se tiver alguma dúvida, fale comigo.', ''],
+      expirou: ['O pagamento não se concluiu e a encomenda ficou sem efeito. Não se cobrou nada.', voltar],
+      falhou: ['O pagamento falhou e não se cobrou nada. Pode tentar outra vez.', voltar],
+      reembolsada: ['O pagamento desta encomenda foi devolvido.', ''],
+    };
+    var desenharObrigado = function (e) {
+      if (FECHADAS[e.estado]) {
+        oTitulo.textContent = 'A sua encomenda';
+        oCorpo.innerHTML = '<p>A encomenda <strong class="obrigado__numero">' + escapar(e.encomenda) + '</strong>: ' + FECHADAS[e.estado][0] + '</p>' + FECHADAS[e.estado][1];
+        return;
+      }
+      feita();
+      var pago = PAGAS.indexOf(e.estado) >= 0;
+      var mb = e.estado === 'pendente' && e.multibanco;
+      oTitulo.textContent = mb ? 'Falta pagar' : 'Obrigada!';
+      var numero = '<strong class="obrigado__numero">' + escapar(e.encomenda) + '</strong>';
+      var nome = e.cliente && e.cliente.nome ? escapar(e.cliente.nome) + ', recebi' : 'Recebi';
+      var proximo = pago ? 'O pagamento entrou e mandei-lhe um email com o resumo.'
+        : mb ? 'Falta pagar: use a referência Multibanco abaixo, no multibanco ou na app do seu banco. Quando o pagamento entrar, recebe a confirmação por email.'
+          : 'Assim que o pagamento entrar, recebe a confirmação por email.';
+      var validade = mb && mb.validade ? new Date(mb.validade * 1000).toLocaleDateString('pt-PT', { timeZone: 'Europe/Lisbon', day: 'numeric', month: 'long' }) : '';
+      var caixaMB = mb ? '<dl class="obrigado__multibanco"><div><dt>Entidade</dt><dd>' + escapar(mb.entidade) + '</dd></div><div><dt>Referência</dt><dd>' + escapar(mb.referencia) + '</dd></div><div><dt>Valor</dt><dd>' + eurosC(e.total_cents) + '</dd></div>' + (validade ? '<div><dt>Pagar até</dt><dd>' + escapar(validade) + '</dd></div>' : '') + '</dl>' : '';
+      var entregaTexto = e.entrega === 'ctt' ? '' : '<p>Quando estiver pronta, combino consigo o dia e a hora ' + (e.entrega === 'recolha' ? 'da recolha' : 'da entrega') + ' por WhatsApp.</p>';
+      var linhas = (e.linhas || []).map(function (l) {
+        return '<li><span><strong>' + escapar(l.nome) + '</strong>' + (l.escolhas && l.escolhas.length ? '<small>' + l.escolhas.map(escapar).join(' · ') + '</small>' : '') +
+          '<small>' + l.qtd + (l.qtd === 1 ? ' unidade' : ' unidades') + '</small></span><b>' + eurosC(l.total_cents) + '</b></li>';
+      }).join('');
+      oCorpo.innerHTML = '<p>' + nome + ' a sua encomenda ' + numero + '.</p><p>' + proximo + '</p>' + caixaMB + (pago ? entregaTexto : '') + espreita +
+        '<div class="obrigado__resumo"><ul class="encomenda__artigos obrigado__linhas">' + linhas + '</ul>' +
+        '<dl class="totais"><div><dt>Subtotal</dt><dd>' + eurosC(e.subtotal_cents) + '</dd></div>' +
+        (e.desconto && e.desconto.cents ? '<div><dt>' + escapar(e.desconto.rotulo) + '</dt><dd>−' + eurosC(e.desconto.cents) + '</dd></div>' : '') +
+        '<div><dt>Portes</dt><dd>' + (e.portes_cents ? eurosC(e.portes_cents) : 'Grátis') + '</dd></div>' +
+        '<div class="totais__total"><dt>Total</dt><dd>' + eurosC(e.total_cents) + '</dd></div></dl></div>';
+    };
+    var oUltimo = '';
+    var verEncomenda = function (tentativa) {
+      fetch(API + '/encomenda?' + oPedido).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (e) {
+        var marca = e.estado + (e.multibanco ? ':mb' : '');
+        if (marca !== oUltimo) { oUltimo = marca; desenharObrigado(e); }
+        // o webhook da Stripe chega em segundos: enquanto não chega, pergunta-se outra vez, umas poucas vezes
+        if (e.estado === 'pendente' && !e.multibanco && tentativa < 8) setTimeout(function () { verEncomenda(tentativa + 1); }, 2500 + tentativa * 1000);
+      }).catch(function (st) {
+        if (oUltimo) return;  // já se mostrou a encomenda: fica como está
+        // não existe (um endereço inventado, ou de outra encomenda): não diz que recebeu nada, e o cesto fica
+        if (st === 404) { oTitulo.textContent = 'A sua encomenda'; oCorpo.innerHTML = '<p>Não encontrei esta encomenda. Se acabou de encomendar, tem o resumo no seu email.</p>'; return; }
+        // sem rede: vinda da Stripe, só se chega aqui depois de pagar
+        if (oSessao) feita();
+        oCorpo.innerHTML = simples(oId);
+      });
+    };
+    // aberta à mão (sem encomenda no endereço), não diz que recebeu nada
+    if (!oPedido) { oTitulo.textContent = 'A sua encomenda'; oCorpo.innerHTML = '<p>Aqui aparece a sua encomenda logo depois de a fazer. Se já encomendou, tem o resumo no seu email.</p>'; }
+    else if (!API) oCorpo.innerHTML = simples(oId);
+    else verEncomenda(0);
+    oTitulo.focus({ preventScroll: true });
   }
 
   // ——— a loja: os separadores trocam só o painel, sem saltar para o topo ———
@@ -452,5 +660,5 @@
 
   contar();
   // com coisas no cesto, as outras páginas também confirmam que ainda existem (o cesto e a encomenda já o fazem)
-  if (!C && !E && ler().length) carregarLoja().catch(function () {});
+  if (!C && !E && !O && ler().length) carregarLoja().catch(function () {});
 })();

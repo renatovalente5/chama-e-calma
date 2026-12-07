@@ -99,7 +99,7 @@ legend strong { font-weight: 500; color: var(--tinta-2); }
 .campo { display: grid; gap: 6px; min-width: 0; }
 .campo__rotulo { font-weight: 600; font-size: .95rem; }
 .campo__ajuda { font-size: .875rem; color: var(--tinta-2); line-height: 1.45; }
-.campo__ajuda.erro { color: #9a2018; }
+.campo__ajuda--erro { color: #9a2018; }
 input, select, textarea { font-size: 16px !important; }
 .campo input, .campo select, .campo textarea {
   width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--borda); border-radius: var(--raio-campo);
@@ -305,6 +305,24 @@ input, select, textarea { font-size: 16px !important; }
 .encomenda__aviso { display: flex; gap: 10px; font-size: .875rem; color: var(--tinta-2); }
 .encomenda__aviso a, .encomenda__legal a { color: var(--tinta); }
 .encomenda__legal { font-size: .85rem; color: var(--tinta-2); text-align: center; }
+/* o Worker recusou o pedido (junto do botão), e quem voltou da Stripe sem pagar (por cima de tudo) */
+.encomenda__erro { color: #9a2018; font-size: .925rem; line-height: 1.45; }
+.encomenda__voltou { margin: 0 0 28px; padding: 14px 18px; border-radius: var(--raio-campo); background: var(--suave); border-left: 3px solid var(--marca); line-height: 1.5; }
+
+/* ——— o obrigado (depois da página de pagamento) ——— */
+.obrigado { display: grid; gap: 16px; max-width: 640px; padding-top: clamp(28px, 5vw, 56px); }
+.obrigado h1 { font-size: var(--t-h1); }
+.obrigado h1:focus { outline: none; }
+.obrigado__corpo { display: grid; gap: 14px; line-height: 1.55; }
+.obrigado__nota { font-size: .9rem; color: var(--tinta-2); }
+.obrigado__numero { white-space: nowrap; }
+.obrigado__multibanco { margin: 4px 0; display: grid; gap: 10px; padding: 20px 22px; border-radius: var(--raio); background: var(--suave); }
+.obrigado__multibanco > div { display: flex; justify-content: space-between; gap: 16px; }
+.obrigado__multibanco dt { color: var(--tinta-2); }
+.obrigado__multibanco dd { margin: 0; font-weight: 700; font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.obrigado__resumo { display: grid; gap: 18px; margin-top: 6px; padding: 22px; border-radius: var(--raio); background: var(--suave); }
+.obrigado__linhas li { grid-template-columns: minmax(0, 1fr) auto; }
+.obrigado .botao { justify-self: start; }
 
 /* ——— páginas de texto (legais, ajuda) ——— */
 .texto { max-width: 760px; }

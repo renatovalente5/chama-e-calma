@@ -202,6 +202,16 @@ export const REDES = () => [
 ];
 export const redesHtml = (classe = 'redes') => `<ul class="${classe}">${REDES().map((r) => `<li>${r.href.startsWith('http') ? fora(r.href, icone(r.icone), `aria-label="${esc(r.t)}"`) : `<a href="${esc(r.href)}" aria-label="${esc(r.t)}">${icone(r.icone)}</a>`}</li>`).join('')}</ul>`;
 
+/* Os passos da encomenda da legal-comum, com os emails como são (worker/encomendas, docs/ENCOMENDAS.md §6): a
+   confirmação chega quando o pagamento entra e leva ligações para os Termos, sem anexos (como na Franja Kids e no
+   Armazém dos Pneus). */
+const AVISO_DOS_EMAILS = /Recebe logo um aviso de receção por email e, até [^<]*? a confirmação da encomenda com as condições inteiras em anexo\./;
+function comoSeFazAEncomenda() {
+  const h = COMO_SE_FAZ_A_ENCOMENDA({ canal: 'site', pagamentos: PAGAMENTOS, urlTermos: url('/termos/'), classe: 'passos-legais' });
+  if (!AVISO_DOS_EMAILS.test(h)) throw new Error('legal-comum: a frase dos emails em «Como se faz a encomenda» mudou; rever src/conteudo.mjs');
+  return h.replace(AVISO_DOS_EMAILS, 'Assim que o pagamento entra, recebe por email a confirmação da encomenda, com o resumo, as condições de desistência e a ligação para estes termos e condições.');
+}
+
 // ——— Páginas legais (iguais nas três; noindex e fora do mapa do site) ———
 export const TERMOS = {
   titulo: 'Termos e condições',
@@ -210,7 +220,7 @@ export const TERMOS = {
 <h2>1. Quem vende</h2>
 ${identificacao()}
 <h2>2. Como se faz a encomenda</h2>
-${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'site', pagamentos: PAGAMENTOS, urlTermos: url('/termos/'), classe: 'passos-legais' })}
+${comoSeFazAEncomenda()}
 <h2>3. Preços e pagamento</h2>
 <p>Os preços são finais, com os impostos aplicáveis incluídos. Os portes de cada forma de entrega aparecem no cesto, antes de pagar. Formas de pagamento: ${esc(pagamentosTexto())}. A encomenda fica confirmada com o pagamento.</p>
 <p>Desconto de quantidade: ${esc(descontosQuantidadeTexto())}, contadas todas as unidades da encomenda. ${esc(NAO_SE_SOMAM)}</p>
@@ -235,6 +245,14 @@ ${ralHtml({ ambito: 'nacional' })}
 <p>Pode também usar o ${fora(LIVRO_URL, 'Livro de Reclamações Eletrónico')}.</p>`,
 };
 
+/** Quem recebe dados (a legal-comum). A Cloudflare tem o DNS e o Worker das encomendas (worker/encomendas): guarda as
+ *  encomendas feitas no site e manda os emails delas (Email Sending). Esta finalidade a legal-comum ainda não tem. */
+const destinatarios = () => {
+  const h = destinatariosHtml({ alojamento: 'github-pages', dns: 'cloudflare', email: 'google', pagamentos: 'stripe', whatsapp: true, instagram: true }, { formato: 'lista' });
+  if (!h.includes('DNS do domínio.')) throw new Error('legal-comum: a linha da Cloudflare mudou; rever src/conteudo.mjs');
+  return h.replace('DNS do domínio.', 'DNS do domínio; guardar as encomendas feitas no site e enviar os emails delas.');
+};
+
 export const PRIVACIDADE = {
   titulo: 'Política de privacidade',
   frase: 'Que dados trato, para quê, e os seus direitos.',
@@ -244,12 +262,12 @@ ${identificacao()}
 <h2>Que dados e para quê</h2>
 <ul>
   <li><strong>Encomendas:</strong> nome, email, telemóvel, morada de entrega, NIF (se o der) e o texto das personalizações, para fazer, entregar e faturar a encomenda (execução do contrato e obrigações fiscais). As encomendas ficam guardadas 10 anos, como a lei fiscal obriga.</li>
-  <li><strong>Pagamentos:</strong> são feitos na plataforma de pagamentos ${porConfirmar('qual (ex.: ifthenpay ou Stripe)')}; eu não vejo os dados do cartão.</li>
+  <li><strong>Pagamentos:</strong> são feitos na página segura da Stripe (MB WAY, Multibanco ou cartão); eu não vejo os dados do cartão.</li>
   <li><strong>Mensagens:</strong> o nome, o contacto e o que me escreve por email, WhatsApp ou Instagram, para responder (12 meses).</li>
   <li><strong>Este site</strong> não usa cookies nem estatísticas. O cesto fica guardado só no seu browser (armazenamento local), para não se perder de página para página.</li>
 </ul>
 <h2>A quem os dou</h2>
-${destinatariosHtml({ alojamento: 'github-pages', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
+${destinatarios()}
 <p>Para as entregas por CTT, a morada e o nome seguem para os CTT — Correios de Portugal.</p>
 <h2>Os seus direitos</h2>
 ${direitosHtml({ email: EMAIL })}`,

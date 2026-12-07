@@ -2,7 +2,7 @@
 // de um produto, os separadores e as ocasiões da loja, o formulário da ficha (nome ou frase, cor, aroma, observações,
 // quantidade), o cesto e a encomenda. O site.js liga-se a estes data-*.
 import {
-  MARCA, esc, url, foto, fotoUrl, preco, icone, categorias, categoria, ocasioes, ocasioesDe, produtosDe, urlProduto,
+  MARCA, EMAIL, esc, url, foto, fotoUrl, preco, icone, categorias, categoria, ocasioes, ocasioesDe, produtosDe, urlProduto,
   urlCategoria, AROMAS, CORES, TODOS_AROMAS, TODAS_CORES, FOTOS, euros, produtos,
 } from './util.mjs';
 import {
@@ -79,6 +79,14 @@ export function fotosDoProduto(p, { sizes = '(min-width: 900px) 50vw, 100vw' } =
 const aromasDe = (p) => (p.aromas === true ? AROMAS : Array.isArray(p.aromas) ? AROMAS.filter((a) => p.aromas.includes(a.id)) : []);
 const coresDe = (p) => (Array.isArray(p.cores) ? CORES.filter((c) => p.cores.includes(c.id)) : []);
 
+/** O id de uma forma de pagamento do loja.json («MB WAY» → mbway, «Multibanco» → multibanco, «cartão» → cartao), como o
+ *  Worker das encomendas a conhece (docs/ENCOMENDAS.md §1); null para uma que a Stripe não faz. */
+export function idPagamento(texto) {
+  const t = String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  return t === 'mbway' ? 'mbway' : t === 'multibanco' ? 'multibanco' : t.startsWith('cartao') ? 'cartao' : null;
+}
+const pagamentosComId = () => PAGAMENTOS.map((t) => ({ id: idPagamento(t), texto: t })).filter((p) => p.id);
+
 /** O formulário da ficha: o texto (nome ou frase), a cor, o aroma, as observações, a quantidade e o botão. */
 export function formularioProduto(p, { classe = 'compra' } = {}) {
   const t = p.texto;
@@ -151,12 +159,13 @@ export function miolosDoCesto({ classe = 'cesto' } = {}) {
 export function miolosDaEncomenda({ classe = 'encomenda' } = {}) {
   const radio = (nome, valor, conteudo, i) => `<label class="opcao"><input type="radio" name="${nome}" value="${esc(valor)}"${i === 0 ? ' checked' : ''} required>${conteudo}</label>`;
   const entregas = ENTREGAS.map((x, i) => radio('entrega', x.id, `<span class="opcao__texto"><strong>${esc(x.nome)}</strong><span>${esc(x.frase)}</span></span><b class="opcao__preco">${x.preco ? euros(x.preco) : 'Grátis'}</b>`, i)).join('\n      ');
-  const pagamentos = PAGAMENTOS.map((p, i) => radio('pagamento', p, `<span class="opcao__texto"><strong>${esc(p.charAt(0).toUpperCase() + p.slice(1))}</strong></span>`, i)).join('\n      ');
+  const pagamentos = pagamentosComId().map((p, i) => radio('pagamento', p.id, `<span class="opcao__texto"><strong>${esc(p.texto.charAt(0).toUpperCase() + p.texto.slice(1))}</strong></span>`, i)).join('\n      ');
   return `<form class="${classe}" data-encomenda novalidate>
   <div class="${classe}__vazio" data-encomenda-vazia hidden>
     <p>O cesto está vazio.</p>
     <a class="botao botao--principal" href="${url('/loja/')}">Ver as velas</a>
   </div>
+  <p class="${classe}__voltou" data-aviso-pagamento role="status" hidden></p>
   <div class="${classe}__colunas" data-encomenda-cheia>
     <div class="${classe}__dados">
       <fieldset class="grupo">
@@ -207,16 +216,19 @@ export function miolosDaEncomenda({ classe = 'encomenda' } = {}) {
       </dl>
       <p class="${classe}__aviso" data-prazo>${icone('relogio')} <span data-prazo-texto>${esc(PRAZO_CURTO)}.</span></p>
       <p class="${classe}__aviso" data-aviso-personalizado hidden>${icone('info')} <span>${esc(AVISO_PERSONALIZADO.replace(' (pode ver as condições).', ''))} (<a href="${url('/termos/#livre-resolucao')}">condições</a>).</span></p>
-      <button class="botao botao--principal botao--largo" type="submit">${icone('cadeado')}<span>${esc(BOTAO_ENCOMENDA)}</span></button>
+      <p class="${classe}__erro" data-encomenda-erro role="alert" hidden></p>
+      <button class="botao botao--principal botao--largo" type="submit" data-encomenda-botao>${icone('cadeado')}<span>${esc(BOTAO_ENCOMENDA)}</span></button>
       <p class="${classe}__legal">Pode ver os <a href="${url('/termos/')}">termos e condições</a> e a <a href="${url('/privacidade/')}">política de privacidade</a>.</p>
     </aside>
   </div>
 </form>`;
 }
 
-/** Os produtos para o cesto desta proposta (assets partilhados, ligações desta proposta). */
+/** O loja.json: os preços e as escolhas para o cesto e a encomenda, e o que o Worker das encomendas confere antes de
+ *  abrir o pagamento (o formato, versão 1, está em docs/ENCOMENDAS.md §1). */
 export function lojaJson() {
   return {
+    versao: 1,
     produtos: produtos.map((p) => ({
       id: p.id,
       nome: p.nome,
@@ -227,14 +239,22 @@ export function lojaJson() {
       unidade: p.unidade || null,
       personalizado: !!p.personalizado,
       minimo: p.minimo || 1,
+      // o que a ficha deixa escolher (formularioProduto): só isto passa no Worker
+      cores: coresDe(p).map((c) => c.id),
+      aromas: aromasDe(p).map((a) => a.id),
+      texto: p.texto ? { rotulo: p.texto.rotulo, max: p.texto.max || 40, obrigatorio: !!p.texto.obrigatorio } : null,
+      obs: p.observacoes !== false,
     })),
     aromas: Object.fromEntries(TODOS_AROMAS.map((a) => [a.id, a.nome])),
     cores: Object.fromEntries(TODAS_CORES.map((c) => [c.id, c.nome])),
     entregas: ENTREGAS,
+    pagamentos: pagamentosComId().map((p) => p.id),
     desconto: MARCA.desconto,
     // contam as unidades da encomenda toda; não se somam ao código: fica o maior
     quantidade: MARCA.quantidade,
     prazo: { unidades: MARCA.prazos.unidades, curto: `${PRAZO_CURTO}.`, longo: `${PRAZO_MAIS}.` },
+    // quem vende, para os emails das encomendas (a morada não vai aqui)
+    empresa: { nome: MARCA.empresa?.nome || '', nif: MARCA.empresa?.nif || '', email: EMAIL },
   };
 }
 

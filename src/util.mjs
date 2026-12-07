@@ -43,7 +43,8 @@ export const OPINIOES = ler('content/opinioes.json');
 export const ANO = 2026;
 
 // A configuração da construção (src/build.mjs preenche-a a partir da linha de comandos).
-export const CFG = { variante: 'a', base: '', baseImg: '', site: 'http://127.0.0.1:8985', previa: true, versao: '1' };
+// api: o endereço do Worker das encomendas (docs/ENCOMENDAS.md); vazio, o botão de pagar só avisa que não está ligado.
+export const CFG = { variante: 'a', base: '', baseImg: '', site: 'http://127.0.0.1:8985', previa: true, versao: '1', api: '' };
 
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

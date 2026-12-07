@@ -45,6 +45,7 @@ export function listaDePaginas(v) {
   });
   L.push({ id: 'cesto', caminho: '/cesto/', titulo: 'Cesto', corpo: v.cesto(), indexar: false, descricao: 'As velas que escolheu, com as personalizações.' });
   L.push({ id: 'encomenda', caminho: '/encomenda/', titulo: 'Encomenda', corpo: v.encomenda(), indexar: false, descricao: 'Os seus dados, a entrega e o pagamento.' });
+  L.push({ id: 'obrigado', caminho: '/encomenda/obrigado/', titulo: 'Obrigada', corpo: v.obrigado(), indexar: false, descricao: 'A sua encomenda.' });
   L.push({ id: 'sobre', caminho: '/sobre/', titulo: 'Sobre', corpo: v.sobre(), descricao: `${QUEM.titulo} ${QUEM.texto[0]}` });
   L.push({ id: 'ajuda', caminho: '/ajuda/', titulo: AJUDA.titulo, corpo: v.ajuda(), descricao: 'Como encomendar, prazos, entregas e portes, pagamento, trocas e os cuidados com a vela.' });
   L.push({ id: 'contactos', caminho: '/contactos/', titulo: CONTACTOS.titulo, corpo: v.contactos(), descricao: 'Fale com a Chama & Calma por WhatsApp, email ou Instagram. Agualva-Cacém, Sintra.' });

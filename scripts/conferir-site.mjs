@@ -42,8 +42,8 @@ const paginas = [];
     if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) paginas.push(f);
   }
 })(site);
-// início, loja, categorias, produtos e: aromas, cesto, encomenda, sobre, ajuda, contactos, termos, privacidade, 404
-const esperadas = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 9;
+// início, loja, categorias, produtos e: aromas, cesto, encomenda, obrigado, sobre, ajuda, contactos, termos, privacidade, 404
+const esperadas = 1 + 1 + catalogo.categorias.length + catalogo.produtos.length + 10;
 if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas, há ${paginas.length}`);
 
 const existe = (href) => {
@@ -90,11 +90,14 @@ for (const f of paginas) {
   if (!/Livro de Reclamações/.test(h)) falha(f, 'sem a ligação ao Livro de Reclamações no rodapé');
   if (!/<div class="faixa">/.test(h) || !h.includes(MARCA.desconto.codigo)) falha(f, `falta a faixa do topo com o código ${MARCA.desconto.codigo}`);
   if (/data-pagina="inicio"/.test(h) && !/class="seccao contentor opinioes"/.test(h)) falha(f, 'a página inicial não tem as opiniões');
-  // o botão dos 5% em todo o site (menos na encomenda, que tem o campo do código), a frase em grande e os vídeos da capa
-  // pela ordem da Joyce (4 dez), as promessas dela no fim da página inicial e o «O que vendemos?» no Sobre (3 dez), as
-  // 4 horas seguidas nos cuidados
-  const naEncomenda = /data-pagina="encomenda"/.test(h);
-  if (naEncomenda === /data-cupao>/.test(h)) falha(f, naEncomenda ? 'a encomenda não leva o botão dos 5%' : 'falta o botão dos 5%');
+  // o botão dos 5% em todo o site (menos na encomenda, que tem o campo do código, e no obrigado, que vem depois dela), a
+  // frase em grande e os vídeos da capa pela ordem da Joyce (4 dez), as promessas dela no fim da página inicial e o «O
+  // que vendemos?» no Sobre (3 dez), as 4 horas seguidas nos cuidados
+  const naEncomenda = /data-pagina="(encomenda|obrigado)"/.test(h);
+  if (naEncomenda === /data-cupao>/.test(h)) falha(f, naEncomenda ? 'a encomenda e o obrigado não levam o botão dos 5%' : 'falta o botão dos 5%');
+  // as contas da encomenda (o assets/js/contas.js que o build gera) antes do site.js, só onde se fazem
+  const contas = h.indexOf('/assets/js/contas.js'), siteJs = h.indexOf('/assets/js/site.js');
+  if (/data-pagina="(cesto|encomenda|obrigado)"/.test(h) ? !(contas > 0 && contas < siteJs) : contas >= 0) falha(f, 'o contas.js tem de ir antes do site.js no cesto, na encomenda e no obrigado (e só aí)');
   if (/data-pagina="inicio"/.test(h)) {
     if (!/class="quem__frase">Nenhuma vela é por acaso\.</.test(h)) falha(f, 'falta a frase «Nenhuma vela é por acaso.» em destaque');
     const ordem = ['capa-coco', 'capa-pavios', 'capa-margaridas'].map((n) => h.indexOf(`/assets/video/${n}.mp4`));
@@ -134,6 +137,34 @@ else {
     if (!existe(p.url)) falha(j, `${p.id}: ligação partida ${p.url}`);
     if (!existe(p.foto)) falha(j, `${p.id}: fotografia em falta ${p.foto}`);
     if (typeof p.preco !== 'number') falha(j, `${p.id}: sem preço (o cesto precisa dele)`);
+    // o que o Worker das encomendas confere (docs/ENCOMENDAS.md §1): as escolhas são as da ficha
+    if (!Array.isArray(p.cores) || !Array.isArray(p.aromas) || typeof p.obs !== 'boolean') falha(j, `${p.id}: faltam as cores, os aromas ou as observações (versão 1)`);
+    else {
+      for (const c of p.cores) if (!loja.cores[c]) falha(j, `${p.id}: a cor ${c} não tem nome`);
+      for (const a of p.aromas) if (!loja.aromas[a]) falha(j, `${p.id}: o aroma ${a} não tem nome`);
+    }
+    if (p.texto !== null && !(p.texto && typeof p.texto.rotulo === 'string' && Number.isInteger(p.texto.max) && typeof p.texto.obrigatorio === 'boolean')) falha(j, `${p.id}: o texto não está no formato do Worker`);
+  }
+  if (loja.versao !== 1) falha(j, `versão ${loja.versao} (o Worker das encomendas só lê a 1)`);
+  if (!Array.isArray(loja.pagamentos) || !loja.pagamentos.length || !loja.pagamentos.every((x) => ['mbway', 'multibanco', 'cartao'].includes(x))) falha(j, `formas de pagamento que o Worker não conhece: ${JSON.stringify(loja.pagamentos)}`);
+  if (!loja.empresa || !loja.empresa.nome || !/^\d{9}$/.test(loja.empresa.nif || '') || !/@/.test(loja.empresa.email || '')) falha(j, 'falta quem vende (empresa: nome, NIF e email) para os emails das encomendas');
+  for (const x of loja.entregas) if (typeof x.preco !== 'number' || typeof x.morada !== 'boolean') falha(j, `a entrega ${x.id} não tem preço ou «morada»`);
+  // a página da encomenda só oferece as formas de pagamento que o Worker conhece, pelos ids
+  const enc = readFileSync(join(site, 'encomenda/index.html'), 'utf8');
+  const valores = [...enc.matchAll(/name="pagamento" value="([^"]*)"/g)].map((m) => m[1]);
+  if (valores.join() !== loja.pagamentos.join()) falha(j, `a encomenda oferece ${valores.join(', ')} e o loja.json diz ${loja.pagamentos.join(', ')}`);
+}
+// as contas no browser: as mesmas do Worker (src/lib/contas.mjs)
+{
+  const c = join(site, 'assets/js/contas.js');
+  if (!existsSync(c)) falha(c, 'falta o contas.js (o build gera-o a partir de src/lib/contas.mjs)');
+  else {
+    const janela = {};
+    new Function('window', readFileSync(c, 'utf8'))(janela);
+    const K = janela.CCContas;
+    const lj = { quantidade: [{ min: 31, percentagem: 5 }, { min: 51, percentagem: 10 }], desconto: { codigo: 'PRIMEIRA5', percentagem: 5 } };
+    const r = K && K.contas({ linhas: [{ preco: 34.99, qtd: 1 }, { preco: 2.5, qtd: 3 }], loja: lj, entrega: { preco: 5.9 }, codigo: true });
+    if (!r || r.subtotal !== 4249 || r.desconto !== 212 || r.portes !== 590 || r.total !== 4627) falha(c, `as contas no browser não dão o que deviam: ${JSON.stringify(r)}`);
   }
 }
 // as fotografias do site: cada uma das usadas tem as versões web; e todas, as duas do painel (o projeto

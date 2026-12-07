@@ -6,7 +6,7 @@ import { CFG, MARCA, EMAIL, esc, asset, absoluto, absolutoAsset, instagramUrl, i
  *  do código) e, no início, só depois dos botões da capa (o site.js esconde-o enquanto estão à vista). */
 function cupao(pg) {
   const d = MARCA.desconto;
-  if (!d || !d.codigo || pg.id === 'encomenda') return '';
+  if (!d || !d.codigo || pg.id === 'encomenda' || pg.id === 'obrigado') return '';
   return `<div class="cupao${pg.inicio ? ' cupao--escondido' : ''}" data-cupao>
   <div class="cupao__painel" id="cupao-painel" role="dialog" aria-labelledby="cupao-titulo" hidden>
     <button class="cupao__fechar" type="button" aria-label="Fechar" data-cupao-fechar>${icone('fechar')}</button>
@@ -18,6 +18,9 @@ function cupao(pg) {
 </div>`;
 }
 
+/** As páginas que fazem as contas da encomenda (o assets/js/contas.js, que o build gera, vai antes do site.js). */
+const CONTAS = new Set(['cesto', 'encomenda', 'obrigado']);
+
 export function documento(v, pg) {
   const nome = MARCA.nome;
   const titulo = pg.inicio ? `${nome} · Velas personalizadas feitas à mão` : `${pg.titulo} · ${nome}`;
@@ -27,7 +30,7 @@ export function documento(v, pg) {
   const ld = (pg.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
   const q = `?v=${CFG.versao}`;
   return `<!doctype html>
-<html lang="pt-PT" class="v-${CFG.variante}" data-base="${esc(CFG.base)}">
+<html lang="pt-PT" class="v-${CFG.variante}" data-base="${esc(CFG.base)}"${CFG.api ? ` data-api="${esc(CFG.api)}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,7 +57,7 @@ ${(pg.preload || []).join('\n')}
 <link rel="stylesheet" href="${asset('/assets/fontes/fontes.css')}${q}">
 <link rel="stylesheet" href="${asset('/assets/css/comum.css')}${q}">
 <link rel="stylesheet" href="${asset(`/assets/css/${CFG.variante}.css`)}${q}">
-<script src="${asset('/assets/js/site.js')}${q}" defer></script>
+${CONTAS.has(pg.id) ? `<script src="${asset('/assets/js/contas.js')}${q}" defer></script>\n` : ''}<script src="${asset('/assets/js/site.js')}${q}" defer></script>
 ${ld}
 </head>
 <body class="pg-${esc(pg.id)}${pg.classe ? ' ' + pg.classe : ''}" data-pagina="${esc(pg.id)}">

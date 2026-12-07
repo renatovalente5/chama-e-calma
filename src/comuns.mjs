@@ -44,6 +44,14 @@ export const cesto = () => `${cabecaDePagina('Cesto', '')}
 export const encomenda = () => `${cabecaDePagina('Encomenda', '')}
 <div class="contentor pagina-corpo">${miolosDaEncomenda().replace('<form class="encomenda"', `<form class="encomenda" data-previa="${esc(CFG.previa ? NOTA_PREVIA : '')}"`)}</div>`;
 
+/** Depois da página de pagamento da Stripe: o site.js pergunta ao Worker como está a encomenda (?e=&c=&s=) e escreve
+ *  aqui o resumo, a referência Multibanco que falta pagar, ou que o pagamento não se concluiu. */
+export const obrigado = () => `<div class="obrigado contentor pagina-corpo" data-obrigado>
+  <h1 tabindex="-1" data-obrigado-titulo>Obrigada!</h1>
+  <div class="obrigado__corpo" data-obrigado-corpo aria-live="polite"><p>Um momento: estou a ver a sua encomenda…</p></div>
+  <noscript><p>A confirmação da encomenda chega-lhe por email.</p></noscript>
+</div>`;
+
 export function sobre({ botao = 'botao botao--principal' } = {}) {
   return `<div class="sobre contentor">
   <div class="sobre__foto">${foto(QUEM.foto, { alt: QUEM.alt, sizes: '(min-width: 900px) 420px, 80vw', prioridade: true })}</div>

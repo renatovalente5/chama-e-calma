@@ -12,7 +12,7 @@ import {
   cartaoProduto, cartaoCategoria, separadores, filtroOcasioes, grelhaProdutos, formularioProduto, etiqueta, navHtml,
   cestoLigacao, menuBotao, gaveta, migalhasProduto, rodapeColunas,
 } from './partes.mjs';
-import { cabecaDePagina, cesto, encomenda, sobre, ajuda, contactos, legal, erro, galeria, aromas } from './comuns.mjs';
+import { cabecaDePagina, cesto, encomenda, obrigado, sobre, ajuda, contactos, legal, erro, galeria, aromas } from './comuns.mjs';
 
 // A ordem que a Joyce pediu (4 dez): o coco com 2 pavios (o escuro, por baixo do título; no telemóvel é o único), os
 // copos com os pauzinhos dos pavios e as margaridas (em vez da cera a verter: ela pediu-o às 20:01 e disse que fica este)
@@ -175,5 +175,5 @@ export const variante = {
   fontes: ['montserrat.woff2'],
   cabecalho, rodape,
   preloadInicio: () => (capaVideos()[0] ? [`<link rel="preload" as="image" href="${posterUrl(capaVideos()[0])}" fetchpriority="high">`] : []),
-  inicio, loja, produto, cesto, encomenda, sobre, ajuda, contactos, legal, erro, aromas,
+  inicio, loja, produto, cesto, encomenda, obrigado, sobre, ajuda, contactos, legal, erro, aromas,
 };
