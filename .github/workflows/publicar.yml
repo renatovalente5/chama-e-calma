@@ -13,6 +13,10 @@
 # O checkout traz a história toda (fetch-depth: 0), sem as fotografias antigas (filter: blob:none): a data de cada
 # página no sitemap é a do último commit que mexeu no que ela mostra (src/datas.mjs).
 #
+# Os PAGAMENTOS (desde 8 dez 2026, com a conta a sério da Stripe): o build leva o --api do Worker das encomendas
+# (docs/ENCOMENDAS.md), e o «Conferir o que sai» pára a publicação se ele faltar. Sem o --api, o botão de pagar só
+# avisa que o pagamento não está ligado.
+#
 # O PAINEL (o projeto chama-e-calma-painel) grava no main e acompanha as corridas deste workflow: o job «publicar»
 # acabado bem quer dizer «publicado»; as razões de uma publicação parada são as anotações ::error do imagens.py, do
 # testar.mjs, do gerador e do conferir-site.mjs. O nome deste ficheiro está no wrangler.toml do painel
@@ -70,7 +74,7 @@ jobs:
           SITE="$(node scripts/endereco.mjs site)"
           BASE="$(node scripts/endereco.mjs base)"
           echo "o site: ${SITE}${BASE}/"
-          node src/build.mjs --base="$BASE" --site="$SITE" --sem-imagens
+          node src/build.mjs --base="$BASE" --site="$SITE" --api=https://chama-e-calma-encomendas.renato-lima-valente-dcb.workers.dev --sem-imagens
       - name: Conferir o que sai
         env:
           SITE_URL: ${{ vars.SITE_URL }}
@@ -85,6 +89,7 @@ jobs:
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
           grep -q "data-base=\"${BASE}\"" _site/index.html || { echo "falta a base «${BASE}»"; exit 1; }
           grep -qF "<meta property=\"og:url\" content=\"${SITE}${BASE}/\">" _site/index.html || { echo "o endereço do site tem de ser ${SITE}${BASE}/"; exit 1; }
+          grep -qF 'data-api="https://chama-e-calma-encomendas.renato-lima-valente-dcb.workers.dev"' _site/index.html || { echo "falta o Worker das encomendas (--api): o botão de pagar não ia funcionar"; exit 1; }
           case "$SITE" in
             *.github.io) ;;
             *) if grep -rlIF 'github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi ;;
