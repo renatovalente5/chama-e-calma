@@ -12,6 +12,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as R from '../src/lib/regras.mjs';
 import { emailDe } from '../src/util.mjs';
+import * as util from '../src/util.mjs';
 import { historia, dataDe, fontesDoHtml } from '../src/datas.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
@@ -102,6 +103,20 @@ conferir(emailDe({ email: 'loja@exemplo.pt', empresa: { email: 'legal@exemplo.pt
   && emailDe({ email: 'loja@exemplo.pt', empresa: { email: ' ' } }) === 'loja@exemplo.pt' && emailDe({ email: 'loja@exemplo.pt', empresa: { email: null } }) === 'loja@exemplo.pt',
   'o site mostra o email dos dados legais (o que o painel muda); sem ele, o da loja');
 conferir(chavesQueContam(com((c) => { c.loja.empresa.morada = null; c.loja.empresa.nif = null; })) === semMudar, 'sem morada e sem NIF, a pré-visualização segue (só a produção os pede)');
+// A morada nos Termos e na Privacidade (o Renato, 9 dez 2026): a morada completa só se pede à Joyce depois de o site
+// estar pago; até lá, a pré-visualização mostra a localidade, sem marcar a falta. O site final continua a marcá-la, e
+// o «Conferir o que sai» com --final pára: o site não sai do noindex sem a morada.
+const morada = (...a) => util.moradaHtml?.(...a);
+const LOCAL = 'Agualva-Cacém, Sintra';
+conferir(morada({ morada: null }, { previa: true, local: LOCAL }) === 'Agualva-Cacém, Sintra',
+  'sem morada, a pré-visualização mostra a localidade, sem «[por confirmar]»');
+conferir(/por-confirmar/.test(morada({ morada: null }, { previa: false, local: LOCAL }) ?? ''),
+  'sem morada, o site final marca a falta (e o --final pára)');
+conferir(morada({ morada: ' Rua A, 1, 2735-000 Cacém ' }, { previa: true, local: LOCAL }) === 'Rua A, 1, 2735-000 Cacém'
+  && morada({ morada: 'Rua A, 1' }, { previa: false, local: LOCAL }) === 'Rua A, 1',
+  'com a morada, mostra-a, na pré-visualização e no site final');
+conferir(/por-confirmar/.test(morada({ morada: '' }, { previa: true, local: ' ' }) ?? ''),
+  'sem morada nem localidade, a pré-visualização marca a falta');
 conferir(tem(com((c) => { c.catalogo.categorias[0].foto = 'nao-existe'; }), 'bloqueia', `categoria:${C0}:foto`), 'categoria com uma fotografia que não existe: bloqueia');
 conferir(['nome', 'curto', 'frase'].every((k) => tem(com((c) => { c.catalogo.categorias[0][k] = ''; }), 'bloqueia', `categoria:${C0}:${k}`)), 'categoria sem nome, nome curto ou frase: bloqueia');
 conferir(tem(com((c) => { c.catalogo.ocasioes[0].nome = ''; }), 'bloqueia', `ocasiao:${O0}:nome`), 'ocasião sem nome: bloqueia');

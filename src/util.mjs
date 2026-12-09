@@ -57,6 +57,15 @@ export const absolutoAsset = (caminho) => `${CFG.site}${CFG.baseImg}${caminho}`;
 
 /** O que a marca ainda não disse: aparece assim na pré-visualização (o teste --final impede que vá para o ar). */
 export const porConfirmar = (o) => `<span class="por-confirmar">[por confirmar: ${esc(o)}]</span>`;
+/** A morada dos Termos e da Privacidade. A morada completa só se pede à marca depois de o site estar pago (o Renato,
+ *  9 dez 2026): até lá, a pré-visualização mostra a localidade, sem marcar a falta; o site final marca-a, e o
+ *  «Conferir o que sai» com --final pára. */
+export const moradaHtml = (empresa = MARCA.empresa || {}, { previa = CFG.previa, local = MARCA.local } = {}) => {
+  const texto = (v) => (typeof v === 'string' ? v.trim() : '');
+  if (texto(empresa.morada)) return esc(texto(empresa.morada));
+  if (previa && texto(local)) return esc(texto(local));
+  return porConfirmar('morada completa');
+};
 
 // ——— catálogo ———
 export const produtos = CATALOGO.produtos;

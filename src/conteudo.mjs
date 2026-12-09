@@ -1,12 +1,12 @@
 // O conteúdo do site: as frases do site, a ajuda e as
 // páginas legais. Os textos da lei vêm da legal-comum; o que a Joyce ainda não disse aparece «[por confirmar: …]»
-// (só na pré-visualização). Os textos são na 1.ª pessoa («eu»), como ela escreve desde 2026. A identificação NÃO vai
+// (só na pré-visualização; a morada, até ela a dar, mostra a localidade: moradaHtml no util.mjs). Os textos são na 1.ª pessoa («eu»), como ela escreve desde 2026. A identificação NÃO vai
 // no rodapé: Contactos, Termos e Privacidade. O Livro de Reclamações só no rodapé, discreto.
 import {
   COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, textoGarantia,
   ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes, BOTAO_ENCOMENDA, VARIACOES_DO_FEITO_A_MAO,
 } from '../legal-comum/index.mjs';
-import { MARCA, EMAIL, esc, url, euros, porConfirmar, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
+import { MARCA, EMAIL, esc, url, euros, porConfirmar, moradaHtml, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
 import { idPagamento } from './lib/regras.mjs';
 
 const e = MARCA.empresa;
@@ -17,7 +17,7 @@ const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join(''
 export const identificacao = () => `<ul class="identificacao">
   <li><span>Nome</span> ${valor(e.nome, 'nome de quem vende')}</li>
   <li><span>NIF</span> ${valor(e.nif, 'NIF')}</li>
-  <li><span>Morada</span> ${valor(e.morada, 'morada completa')}</li>
+  <li><span>Morada</span> ${moradaHtml(e)}</li>
   <li><span>Email</span> ${emailHtml}</li>
 </ul>`;
 
