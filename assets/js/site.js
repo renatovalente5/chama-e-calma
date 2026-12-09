@@ -390,6 +390,8 @@
             dizerErro(j.erro || 'Os preços mudaram entretanto. Confirme o total e carregue outra vez em «Encomendar e pagar».');
           } else if (estadoHttp === 400 && j.campo === 'codigo') {
             codigoOk = false;
+            // o código sai da caixa: lá, o «carregue outra vez» voltava a aplicá-lo e a recusa repetia-se sem fim
+            E.elements.codigo.value = '';
             estado.textContent = j.erro || 'Este código já não vale.';
             estado.classList.add('campo__ajuda--erro');
             calcular();
