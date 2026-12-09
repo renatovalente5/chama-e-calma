@@ -18,7 +18,8 @@
     "rotulo": "Nome da equipa",
     "max": 20,
     "obrigatorio": true,
-    "exemplo": "Ex.: Equipa Comercial"
+    "exemplo": "Ex.: Equipa Comercial",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

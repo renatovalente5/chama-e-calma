@@ -18,7 +18,8 @@
     "rotulo": "Frase",
     "max": 24,
     "obrigatorio": true,
-    "exemplo": "Ex.: Conseguiste!"
+    "exemplo": "Ex.: Conseguiste!",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

@@ -15,7 +15,8 @@
     "rotulo": "Nome da família ou nomes",
     "max": 30,
     "obrigatorio": true,
-    "exemplo": "Ex.: Família Silva"
+    "exemplo": "Ex.: Família Silva",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

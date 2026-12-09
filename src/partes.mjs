@@ -84,12 +84,18 @@ const coresDe = (p) => (Array.isArray(p.cores) ? CORES.filter((c) => p.cores.inc
 export { idPagamento };
 const pagamentosComId = () => PAGAMENTOS.map((t) => ({ id: idPagamento(t), texto: t })).filter((p) => p.id);
 
+/** O máximo de palavras do texto de um produto (texto.palavras, um inteiro positivo), ou 0 sem limite. A Joyce, 9 dez
+    2026: nas travessas coração, «máximo 3 palavras». O site.js e o Worker das encomendas contam-nas da mesma maneira. */
+const palavrasDe = (t) => (Number.isInteger(t?.palavras) && t.palavras > 0 ? t.palavras : 0);
+
 /** O formulário da ficha: o texto (nome ou frase), a cor, o aroma, as observações, a quantidade e o botão. */
 export function formularioProduto(p, { classe = 'compra' } = {}) {
   const t = p.texto;
+  const n = palavrasDe(t);
+  const nota = t ? [t.obrigatorio ? '' : 'opcional', n ? `até ${n} palavra${n === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ') : '';
   const texto = t ? `<label class="campo">
-      <span class="campo__rotulo">${esc(t.rotulo)}${t.obrigatorio ? '' : ' <span class="opcional">(opcional)</span>'}</span>
-      <input name="texto" maxlength="${t.max || 40}"${t.obrigatorio ? ' required' : ''} autocomplete="off" placeholder="${esc(t.exemplo || '')}">
+      <span class="campo__rotulo">${esc(t.rotulo)}${nota ? ` <span class="opcional">(${nota})</span>` : ''}</span>
+      <input name="texto" maxlength="${t.max || 40}"${n ? ` data-palavras="${n}"` : ''}${t.obrigatorio ? ' required' : ''} autocomplete="off" placeholder="${esc(t.exemplo || '')}">
       ${t.ajuda ? `<span class="campo__ajuda">${esc(t.ajuda)}</span>` : ''}
     </label>` : '';
   const cs = coresDe(p);
@@ -239,7 +245,7 @@ export function lojaJson() {
       // o que a ficha deixa escolher (formularioProduto): só isto passa no Worker
       cores: coresDe(p).map((c) => c.id),
       aromas: aromasDe(p).map((a) => a.id),
-      texto: p.texto ? { rotulo: p.texto.rotulo, max: p.texto.max || 40, obrigatorio: !!p.texto.obrigatorio } : null,
+      texto: p.texto ? { rotulo: p.texto.rotulo, max: p.texto.max || 40, obrigatorio: !!p.texto.obrigatorio, ...(palavrasDe(p.texto) ? { palavras: palavrasDe(p.texto) } : {}) } : null,
       obs: p.observacoes !== false,
     })),
     aromas: Object.fromEntries(TODOS_AROMAS.map((a) => [a.id, a.nome])),

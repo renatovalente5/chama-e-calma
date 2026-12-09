@@ -19,7 +19,8 @@
     "rotulo": "Nome ou frase",
     "max": 24,
     "obrigatorio": true,
-    "exemplo": "Ex.: Brilha muito!"
+    "exemplo": "Ex.: Brilha muito!",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

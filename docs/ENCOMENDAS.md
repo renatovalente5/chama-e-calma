@@ -43,7 +43,7 @@ Faz-se em `src/partes.mjs` (`lojaJson`). O Worker lê só a `versao: 1`; com out
 
 - `preco` está em euros. Um produto com `null` não se vende.
 - `cores` e `aromas` são os ids que a ficha oferece. Uma lista vazia quer dizer que não há escolha. `texto` é `null`
-  quando a vela não leva nome nem frase. `obs: false` quer dizer que a ficha não tem «Observações».
+  quando a vela não leva nome nem frase; `texto.palavras` só vem quando há um máximo de palavras. `obs: false` quer dizer que a ficha não tem «Observações».
 - `pagamentos`: os meios que o finalizar mostra, já como ids. `mbway` → `mb_way` na Stripe, `multibanco` → `multibanco`,
   `cartao` → `card` (com o Apple Pay e o Google Pay).
 - `empresa` é quem vende, para os emails: o nome, o NIF e o email da loja. A morada não vai aqui.
@@ -73,6 +73,8 @@ As regras de cada linha:
   - sem `texto` no produto, tem de vir vazio;
   - com `obrigatorio`, não pode vir vazio;
   - no máximo `texto.max` caracteres (40 quando não há `max`).
+  - com `texto.palavras` (um inteiro positivo), no máximo essas palavras: o que está entre espaços, depois de limpo
+    (as travessas coração levam 3, a pedido da Joyce a 9 dez 2026).
 - `obs`: até 300 caracteres. Com `obs: false`, tem de vir vazio.
 
 As regras do resto:

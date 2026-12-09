@@ -19,7 +19,8 @@
     "rotulo": "Frase",
     "max": 30,
     "obrigatorio": true,
-    "exemplo": "Ex.: 70 anos de bênçãos"
+    "exemplo": "Ex.: 70 anos abençoados",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

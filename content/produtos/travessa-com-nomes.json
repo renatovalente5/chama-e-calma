@@ -20,7 +20,8 @@
     "rotulo": "Nomes",
     "max": 30,
     "obrigatorio": true,
-    "exemplo": "Ex.: Paulo, Maria e João"
+    "exemplo": "Ex.: Paulo, Maria, João",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

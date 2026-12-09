@@ -17,7 +17,8 @@
     "rotulo": "Nomes, data ou anos",
     "max": 24,
     "obrigatorio": true,
-    "exemplo": "Ex.: Ana & Rui, 50 anos"
+    "exemplo": "Ex.: Ana & Rui",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

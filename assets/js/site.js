@@ -11,6 +11,13 @@
   var euros = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
   var escapar = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var menos = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // o que este browser lembra além do cesto: que a janela dos 5% já se viu, e que já se comprou aqui (o código da
+  // primeira encomenda deixa de vir no campo e a janela não aparece)
+  var VISTA = 'chamaecalma:boas-vindas', SEM_CODIGO = 'chamaecalma:sem-codigo';
+  var lembrar = {
+    ler: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    gravar: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } },
+  };
 
   // ——— aviso curto (role=status) ———
   var avisoT;
@@ -154,6 +161,26 @@
     } else cupao.classList.remove('cupao--escondido');
   }
 
+  // ——— a janela dos 5% (a Joyce, 9 dez 2026): aparece uma vez, pouco depois de se abrir o site, e não volta; nem a quem
+  // já comprou neste browser. Fecha no X, no «Continuar», no Escape e com um toque fora dela. ———
+  var bv = $('dialog[data-boas-vindas]');
+  if (bv && typeof bv.showModal === 'function' && !lembrar.ler(VISTA) && !lembrar.ler(SEM_CODIGO)) {
+    var bvFechar = function () { if (bv.open) bv.close(); };
+    $('[data-boas-vindas-fechar]', bv).addEventListener('click', bvFechar);
+    $('[data-boas-vindas-continuar]', bv).addEventListener('click', bvFechar);
+    // um toque no fundo (fora da caixa) chega ao próprio <dialog>: a caixa enche-o todo
+    bv.addEventListener('click', function (e) { if (e.target === bv) bvFechar(); });
+    setTimeout(function () {
+      var cartao = $('#cupao-painel');
+      if (lembrar.ler(VISTA) || (cartao && !cartao.hidden) || $('dialog[open]')) return;
+      lembrar.gravar(VISTA, new Date().toISOString().slice(0, 10));
+      bv.showModal();
+      // o browser foca o X, e o Chrome desenha-lhe o anel do foco: o foco vai para o título (lido com o nome da janela)
+      var bvTitulo = $('#boas-vindas-titulo', bv);
+      if (bvTitulo) bvTitulo.focus({ preventScroll: true });
+    }, 1500);
+  }
+
   // ——— a ficha: fotografias ———
   $$('[data-galeria]').forEach(function (g) {
     var faixa = $('[data-galeria-faixa]', g);
@@ -197,10 +224,15 @@
       $('[data-mais]', f).addEventListener('click', function () { acerta(1); });
       q.addEventListener('change', function () { acerta(0); });
     }
+    // o máximo de palavras do texto (data-palavras, a Joyce, 9 dez 2026): contam-se como no Worker, o que está entre espaços
+    var tf = $('input[name="texto"]', f);
+    var maxPalavras = tf ? parseInt(tf.getAttribute('data-palavras'), 10) || 0 : 0;
+    if (maxPalavras) tf.addEventListener('input', function () { tf.setCustomValidity(''); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var t = $('input[name="texto"]', f);
+      var t = tf;
       if (t) t.value = t.value.trim();
+      if (t && maxPalavras) t.setCustomValidity(t.value.split(/\s+/).filter(Boolean).length > maxPalavras ? 'Escreva no máximo ' + maxPalavras + (maxPalavras === 1 ? ' palavra.' : ' palavras.') : '');
       if (!f.reportValidity()) return;
       var v = function (n) { var x = f.elements[n]; return x ? (x.value || '').trim() : ''; };
       var item = { id: f.dataset.produto, texto: v('texto'), cor: v('cor'), aroma: v('aroma'), obs: v('obs'), qtd: Math.max(min, parseInt(q && q.value, 10) || min) };
@@ -390,6 +422,7 @@
             dizerErro(j.erro || 'Os preços mudaram entretanto. Confirme o total e carregue outra vez em «Encomendar e pagar».');
           } else if (estadoHttp === 400 && j.campo === 'codigo') {
             codigoOk = false;
+            lembrar.gravar(SEM_CODIGO, '1');  // já comprou: o código não volta a vir no campo
             // o código sai da caixa: lá, o «carregue outra vez» voltava a aplicá-lo e a recusa repetia-se sem fim
             E.elements.codigo.value = '';
             estado.textContent = j.erro || 'Este código já não vale.';
@@ -425,7 +458,7 @@
       var pendente = pelaMorada || separador.ler(PAGAMENTO);
       if (q.has('cancelado')) history.replaceState(null, '', location.pathname);  // a chave não fica na barra
       separador.largar(PAGAMENTO);
-      if (!pendente && !q.has('cancelado')) return;
+      if (!pendente && !q.has('cancelado')) return false;
       var naoConcluido = function () {
         avisoPagamento.textContent = 'O pagamento não se concluiu e não se cobrou nada. Os seus dados estão aqui: confirme e carregue outra vez em «Encomendar e pagar».';
         avisoPagamento.hidden = false;
@@ -440,15 +473,25 @@
           .catch(naoConcluido);
       } else naoConcluido();
       var dados = separador.ler(DADOS);
-      if (!dados || typeof dados !== 'object') return;
+      if (!dados || typeof dados !== 'object') return false;
       GUARDADOS.forEach(function (k) { if (typeof dados[k] === 'string' && E.elements[k]) E.elements[k].value = dados[k]; });
       ['entrega', 'pagamento'].forEach(function (k) {
         var r = typeof dados[k] === 'string' && $$('input[name="' + k + '"]', E).find(function (x) { return x.value === dados[k]; });
         if (r) r.checked = true;
       });
       if (dados.codigoOk) aplicarCodigo();
+      return true;
     };
-    carregarLoja().then(function () { deVoltaDaStripe(); calcular(); }).catch(function () {});
+    /* O código da primeira encomenda já vem no campo, com o desconto no total (a Joyce, 9 dez 2026). Não vem a quem já
+       comprou neste browser (o obrigado de uma encomenda paga, ou o Worker recusou-o) nem a quem voltou da Stripe: aí os
+       campos ficam como a pessoa os deixou, com ou sem o código. */
+    var codigoPorOmissao = function () {
+      var d = loja.desconto;
+      if (!d || !d.codigo || E.elements.codigo.value || lembrar.ler(SEM_CODIGO)) return;
+      E.elements.codigo.value = d.codigo;
+      aplicarCodigo();
+    };
+    carregarLoja().then(function () { if (!deVoltaDaStripe()) codigoPorOmissao(); calcular(); }).catch(function () {});
     // ao voltar atrás para esta página (bfcache), ela volta como estava: com o botão em «A abrir o pagamento…»
     window.addEventListener('pageshow', function (e) {
       if (!e.persisted || !loja) return;
@@ -484,6 +527,7 @@
       }
       feita();
       var pago = PAGAS.indexOf(e.estado) >= 0;
+      if (pago) lembrar.gravar(SEM_CODIGO, '1');  // já comprou neste browser: o código da primeira encomenda não volta a vir
       var mb = e.estado === 'pendente' && e.multibanco;
       oTitulo.textContent = mb ? 'Falta pagar' : 'Obrigada!';
       var numero = '<strong class="obrigado__numero">' + escapar(e.encomenda) + '</strong>';

@@ -119,6 +119,33 @@ test('cada recusa do §2 pelo /checkout: 400 com a frase, o campo e (nas linhas 
   assert.equal(env.ORDERS.escritas, 0, 'nem grava nada');
 });
 
+/* As palavras do texto (a Joyce, 9 dez 2026: nas travessas coração, «máximo 3 palavras»; o loja.json leva-as em
+   texto.palavras). Uma palavra é o que está entre espaços, por isso o «&» também conta. */
+test('as palavras: com texto.palavras, um texto com mais palavras é recusado; até lá passa', () => {
+  const loja = lojaDeEnsaio();
+  const p = loja.produtos.find((x) => x.id === 'anos-de-casado');
+  p.texto = { ...p.texto, palavras: 3 };
+  const comTexto = (texto) => pedidoValido({ linhas: [linhaValida({ texto })] }, loja);
+  const recusa = `O texto de «${ANOS}» tem mais de 3 palavras: tire-a do cesto e junte-a outra vez com um texto mais curto.`;
+  for (const longo of ['Ana Maria Rita Sousa', 'Ana & Rui Sousa', ' Ana  Rui   e   Rita ']) {
+    assert.throws(() => validarPedido(comTexto(longo), loja),
+      (e) => e instanceof ErroDoPedido && e.message === recusa && e.campo === 'linhas' && e.linha === 0, longo);
+  }
+  for (const curto of ['Ana & Rui', '  Ana   Rui  ', 'Bodas de Ouro', 'Ana']) {
+    assert.doesNotThrow(() => validarPedido(comTexto(curto), loja), curto);
+  }
+});
+
+test('as palavras: sem texto.palavras, ou com um valor que não é um inteiro positivo, só conta o máximo de letras', () => {
+  const loja = lojaDeEnsaio();
+  const p = loja.produtos.find((x) => x.id === 'anos-de-casado');
+  const comTexto = (texto) => pedidoValido({ linhas: [linhaValida({ texto })] }, loja);
+  for (const palavras of [undefined, null, 0, -1, 2.5, '3', true]) {
+    p.texto = { rotulo: 'Nomes do casal', max: 24, obrigatorio: true, ...(palavras === undefined ? {} : { palavras }) };
+    assert.doesNotThrow(() => validarPedido(comTexto('Ana Maria Rita Sousa'), loja), String(palavras));
+  }
+});
+
 test('o pedido inválido inteiro: sem JSON, sem total, corpo enorme', async () => {
   rede = redeFalsa();
   const env = envFalso();

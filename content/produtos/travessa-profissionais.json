@@ -18,7 +18,8 @@
     "rotulo": "Profissão e nome",
     "max": 20,
     "obrigatorio": true,
-    "exemplo": "Ex.: Enf. Catarina"
+    "exemplo": "Ex.: Enf. Catarina",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

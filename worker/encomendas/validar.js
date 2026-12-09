@@ -182,6 +182,9 @@ function validarLinha(loja, l, i) {
     const rotulo = typeof t.rotulo === 'string' && t.rotulo.trim() ? t.rotulo.trim() : 'o texto';
     if (!texto && t.obrigatorio === true) throw recusa(`Falta o texto de «${nome}» (${rotulo}): tire-a do cesto e junte-a outra vez.`);
     if (texto.length > max) throw recusa(`O texto de «${nome}» tem mais de ${max} caracteres: tire-a do cesto e junte-a outra vez com um texto mais curto.`);
+    // o máximo de palavras (texto.palavras; a Joyce, 9 dez 2026): o que está entre espaços, como a ficha as conta
+    const palavras = Number.isInteger(t.palavras) && t.palavras > 0 ? t.palavras : 0;
+    if (palavras && texto.split(/\s+/).filter(Boolean).length > palavras) throw recusa(`O texto de «${nome}» tem mais de ${palavras} palavra${palavras === 1 ? '' : 's'}: tire-a do cesto e junte-a outra vez com um texto mais curto.`);
   }
 
   const obs = limpar(l.obs, Infinity, { linhas: true });

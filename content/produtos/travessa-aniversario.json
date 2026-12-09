@@ -18,7 +18,8 @@
     "rotulo": "Nome e idade",
     "max": 20,
     "obrigatorio": true,
-    "exemplo": "Ex.: Fátima 64"
+    "exemplo": "Ex.: Fátima 64",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

@@ -2,19 +2,19 @@
 //   node scripts/conferir-site.mjs [_site] [/base]              o que o workflow corre em «Conferir o que sai»
 //   node scripts/conferir-site.mjs [_site] [/base] --final      no site final: sem noindex (menos o cesto, a encomenda, as
 //                                                               legais e o 404), o robots.txt aberto e sem «[por confirmar]»
-//   node scripts/conferir-site.mjs [_site] [/base] --pedidos    também o que a Joyce pediu até 5 dez 2026 (só à mão)
+//   node scripts/conferir-site.mjs [_site] [/base] --pedidos    também o que a Joyce pediu até 9 dez 2026 (só à mão)
 //
 // O que se confere sempre: ligações, fragmentos (#…) e ficheiros que existem, um só <h1>, título, descrição e partilha
 // em cada página, o noindex da pré-visualização, o robots.txt e o sitemap.xml (as páginas de destino, com a data de
 // cada uma quando há a história do git), nada de «undefined», a faixa do topo com o código da primeira
-// encomenda, o botão dos 5%, as opiniões, a frase e os vídeos da capa na página inicial, as 4 horas nos cuidados, a
+// encomenda, o botão dos 5% e a janela dos 5% da primeira visita, as palavras do texto, as opiniões, a frase e os vídeos da capa na página inicial, as 4 horas nos cuidados, a
 // página dos aromas (os que estão à venda, com a frase de cada um), «Conheça os nossos aromas» no rodapé, a «mensagem
 // especial» no exemplo das observações, os produtos do cesto (loja.json), as miniaturas do painel, o Livro de
 // Reclamações no rodapé, o botão «Encomendar e pagar», nenhum telefone à vista e nenhuma das frases que a lei proíbe
 // (legal-comum). Os textos fixos vêm do código (src/conteudo.mjs): o painel não os muda.
 //
 // --pedidos: o CONTEÚDO como a Joyce o pediu até 5 dez 2026 (os preços, os tamanhos, as cores e as ocasiões dos
-// personalizados…), congelado aqui. Serviu para conferir os pedidos dela antes do painel; DEPOIS DE ELA MEXER NO
+// personalizados…) e as 3 palavras das travessas coração (9 dez), congelado aqui. Serviu para conferir os pedidos dela antes do painel; DEPOIS DE ELA MEXER NO
 // PAINEL, o que ela gravou vale mais do que isto (nunca se «corrige» o conteúdo dela para passar aqui). Fica fora do
 // workflow.
 //
@@ -37,6 +37,10 @@ const catalogo = CATALOGO;
 const erros = [];
 const daJoyce = [];   // as que se corrigem no painel (um texto dela): vão para as anotações sem «(Não se corrige no painel.)»
 const falha = (f, m, { texto = false } = {}) => { const e = `${f.replace(site, '')}: ${m}`; erros.push(e); if (texto) daJoyce.push(e); };
+/* O máximo de palavras do texto de um produto (texto.palavras, um inteiro positivo), ou 0 sem limite. */
+const palavrasDe = (p) => (Number.isInteger(p?.texto?.palavras) && p.texto.palavras > 0 ? p.texto.palavras : 0);
+/* Quantas palavras tem um texto: o que está entre espaços (como no site.js e no Worker). */
+const contarPalavras = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 
 const paginas = [];
 (function andar(d) {
@@ -107,6 +111,8 @@ for (const f of paginas) {
   // que vendemos?» no Sobre (3 dez), as 4 horas seguidas nos cuidados
   const naEncomenda = /data-pagina="(encomenda|obrigado)"/.test(h);
   if (naEncomenda === /data-cupao>/.test(h)) falha(f, naEncomenda ? 'a encomenda e o obrigado não levam o botão dos 5%' : 'falta o botão dos 5%');
+  // a janela dos 5% da primeira visita (a Joyce, 9 dez 2026), onde está o botão dos 5%
+  if (naEncomenda === /<dialog [^>]*data-boas-vindas[ >]/.test(h)) falha(f, naEncomenda ? 'a encomenda e o obrigado não levam a janela dos 5%' : 'falta a janela dos 5% da primeira visita');
   // as contas da encomenda (o assets/js/contas.js que o build gera) antes do site.js, só onde se fazem
   const contas = h.indexOf('/assets/js/contas.js'), siteJs = h.indexOf('/assets/js/site.js');
   if (/data-pagina="(cesto|encomenda|obrigado)"/.test(h) ? !(contas > 0 && contas < siteJs) : contas >= 0) falha(f, 'o contas.js tem de ir antes do site.js no cesto, na encomenda e no obrigado (e só aí)');
@@ -184,6 +190,16 @@ else {
       for (const a of p.aromas) if (!loja.aromas[a]) falha(j, `${p.id}: o aroma ${a} não tem nome`);
     }
     if (p.texto !== null && !(p.texto && typeof p.texto.rotulo === 'string' && Number.isInteger(p.texto.max) && typeof p.texto.obrigatorio === 'boolean')) falha(j, `${p.id}: o texto não está no formato do Worker`);
+    // as palavras do texto (a Joyce, 9 dez 2026): o Worker conta-as pelo loja.json, e a ficha diz-as e conta-as
+    const n = palavrasDe(catalogo.produtos.find((x) => x.id === p.id));
+    if (n ? p.texto?.palavras !== n : p.texto && 'palavras' in p.texto) falha(j, `${p.id}: as palavras do texto não são as do produto (${n || 'sem limite'})`);
+    const ficha = join(site, 'produto', p.id, 'index.html');
+    if (existsSync(ficha)) {
+      const hf = readFileSync(ficha, 'utf8');
+      const campo = /<input name="texto"[^>]*>/.exec(hf)?.[0] || '';
+      if (n && (!campo.includes(`data-palavras="${n}"`) || !hf.includes(`até ${n} palavra${n === 1 ? '' : 's'}`))) falha(ficha, `a ficha não diz «até ${n} palavras» ou o campo não as conta`);
+      if (!n && /data-palavras|palavras\)/.test(campo + (/<span class="campo__rotulo">[\s\S]*?<\/span>\s*<input name="texto"/.exec(hf)?.[0] || ''))) falha(ficha, 'a ficha fala de palavras sem o produto as limitar');
+    }
   }
   if (loja.versao !== 1) falha(j, `versão ${loja.versao} (o Worker das encomendas só lê a 1)`);
   if (!Array.isArray(loja.pagamentos) || !loja.pagamentos.length || !loja.pagamentos.every((x) => ['mbway', 'multibanco', 'cartao'].includes(x))) falha(j, `formas de pagamento que o Worker não conhece: ${JSON.stringify(loja.pagamentos)}`);
@@ -257,6 +273,15 @@ if (pedidos) {
   if (!/48 horas/.test(catalogo.categorias.find((c) => c.id === 'aromas')?.frase || '') || catalogo.produtos.some((p) => p.categoria === 'aromas' && !/48 horas/.test(p.frase))) falha(C, 'as velas de aroma duram cerca de 48 horas (a Joyce, 3 dez: «As nossas velas duram 48h»)');
   if (!deOc('nascimento').includes('travessa-nascimento')) falha(C, 'falta a travessa de nascimento (o álbum «Nascimento bebé unissexo» dela)');
   if (!catalogo.produtos.some((p) => p.id === 'brinde-copinho-estrelas' && p.categoria === 'brindes')) falha(C, 'faltam os copinhos com estrelas (brindes de menino)');
+  // as velas em forma de coração levam no máximo 3 palavras (a Joyce, 9 dez 2026: «se não ficar pré-definido, acham que
+  // aquilo tem que caber um testamento»), e o exemplo de cada uma cabe nelas
+  const coracoes = catalogo.produtos.filter((p) => /^Travessa coração/.test(p.nome));
+  if (coracoes.length !== 13) falha(C, `as travessas coração eram 13 a 9 dez (há ${coracoes.length})`);
+  for (const p of coracoes) {
+    if (palavrasDe(p) !== 3) falha(C, `${p.id}: a travessa coração leva no máximo 3 palavras (a Joyce, 9 dez)`);
+    const ex = String(p.texto?.exemplo || '').replace(/^Ex\.:\s*/, '');
+    if (contarPalavras(ex) > 3) falha(C, `${p.id}: o exemplo «${ex}» tem mais de 3 palavras`);
+  }
 }
 
 if (erros.length) {
@@ -269,4 +294,4 @@ if (erros.length) {
   }
   process.exit(1);
 }
-console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, miniaturas do painel, partilhas, ${final ? 'indexáveis (menos as de fora)' : 'noindex'}, o robots.txt, o sitemap, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos${pedidos ? ', e os pedidos da Joyce até 5 dez' : ''}`);
+console.log(`ok: ${paginas.length} páginas, ligações, fragmentos, imagens, miniaturas do painel, partilhas, ${final ? 'indexáveis (menos as de fora)' : 'noindex'}, o robots.txt, o sitemap, um <h1> por página, a faixa, as opiniões, o cesto e os textos legais conferidos${pedidos ? ', e os pedidos da Joyce até 9 dez' : ''}`);

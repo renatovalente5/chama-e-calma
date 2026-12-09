@@ -19,7 +19,8 @@
     "rotulo": "Texto",
     "max": 20,
     "obrigatorio": true,
-    "exemplo": "Ex.: Melhor Mãe"
+    "exemplo": "Ex.: Melhor Mãe",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

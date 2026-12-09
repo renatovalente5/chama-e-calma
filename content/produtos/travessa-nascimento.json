@@ -19,7 +19,8 @@
     "max": 12,
     "obrigatorio": true,
     "exemplo": "Ex.: Tomás",
-    "ajuda": "A data, o peso e a altura pode escrevê-los nas observações."
+    "ajuda": "A data, o peso e a altura pode escrevê-los nas observações.",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

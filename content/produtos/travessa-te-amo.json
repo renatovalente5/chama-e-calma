@@ -16,7 +16,8 @@
     "rotulo": "Frase e anos",
     "max": 20,
     "obrigatorio": true,
-    "exemplo": "Ex.: Te amo 4"
+    "exemplo": "Ex.: Te amo 4",
+    "palavras": 3
   },
   "personalizado": true,
   "fotos": [

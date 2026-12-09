@@ -11,11 +11,27 @@ function cupao(pg) {
   <div class="cupao__painel" id="cupao-painel" role="dialog" aria-labelledby="cupao-titulo" hidden>
     <button class="cupao__fechar" type="button" aria-label="Fechar" data-cupao-fechar>${icone('fechar')}</button>
     <p class="cupao__titulo" id="cupao-titulo">${esc(d.frase)}</p>
-    <p class="cupao__texto" role="status" data-cupao-texto>Use o código no fim da encomenda.</p>
+    <p class="cupao__texto" role="status" data-cupao-texto>Já vai aplicado no fim da encomenda.</p>
     <button class="cupao__codigo" type="button" data-cupao-copiar="${esc(d.codigo)}"><span>${esc(d.codigo)}</span><span class="cupao__copiar" data-cupao-estado>Copiar</span></button>
   </div>
   <button class="cupao__botao" type="button" aria-expanded="false" aria-controls="cupao-painel" aria-label="${esc(d.frase)}: ver o código" data-cupao-abrir><span aria-hidden="true">${d.percentagem}%</span></button>
 </div>`;
+}
+
+/** A janela dos 5% da primeira visita (a Joyce, 9 dez 2026): o site.js abre-a uma vez. Vai onde vai o botão dos 5%
+    (a encomenda tem o campo do código, já com ele, e o obrigado vem depois dela). */
+function boasVindas(pg) {
+  const d = MARCA.desconto;
+  if (!d || !d.codigo || pg.id === 'encomenda' || pg.id === 'obrigado') return '';
+  return `<dialog class="boas-vindas" data-boas-vindas aria-labelledby="boas-vindas-titulo">
+  <div class="boas-vindas__caixa">
+    <button class="boas-vindas__fechar" type="button" aria-label="Fechar" data-boas-vindas-fechar>${icone('fechar')}</button>
+    <span class="boas-vindas__selo" aria-hidden="true">${icone('presente')}</span>
+    <h2 class="boas-vindas__titulo" id="boas-vindas-titulo" tabindex="-1">${esc(d.frase)}</h2>
+    <p class="boas-vindas__texto">O desconto já vai aplicado no fim da encomenda.</p>
+    <button class="botao botao--principal botao--largo boas-vindas__continuar" type="button" data-boas-vindas-continuar>Continuar</button>
+  </div>
+</dialog>`;
 }
 
 /** As páginas que fazem as contas da encomenda (o assets/js/contas.js, que o build gera, vai antes do site.js). */
@@ -68,6 +84,7 @@ ${pg.corpo}
 </main>
 ${v.rodape(pg)}
 ${cupao(pg)}
+${boasVindas(pg)}
 <div class="aviso" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
