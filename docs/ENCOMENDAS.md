@@ -204,6 +204,10 @@ Os estados:
 Cada mudança junta uma linha ao `historico`: `por` diz `site`, `stripe`, `cliente` ou o email de quem marcou no
 painel, e pode levar uma `nota`.
 
+`avisos` guarda o resultado de cada email (`{ em, cliente, loja }`). Enquanto o webhook manda um, a encomenda leva por
+uns segundos `avisando: { <aviso>: "<quando>" }`, a reserva que impede duas entregas da Stripe ao mesmo tempo de mandar o
+mesmo email duas vezes (a outra responde 503 e a Stripe reentrega); o painel ignora-a.
+
 O painel só pode pedir estas transições (o Worker recusa as outras com 409):
 - `pendente` → `paga` ou `anulada`;
 - `paga` → `pronta`, `enviada`, `entregue` ou `anulada`;

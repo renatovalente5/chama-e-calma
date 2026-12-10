@@ -122,6 +122,56 @@ test('o Multibanco: a sessão completa sem pagar fica «pendente»; a referênci
   assert.equal(emails().length, 3);
 });
 
+test('duas entregas AO MESMO TEMPO (a Stripe reentrega o requires_action enquanto a 1.ª ainda manda) mandam o «Falta pagar» UMA vez; a 2.ª responde 503 e a reentrega acaba sem repetir; uma reserva velha não trava', async () => {
+  const { env, encomenda, sessao, ler, emails } = await pendente(pedidoValido({ pagamento: 'multibanco' }));
+  rede.stripe.completar(sessao, { paga: false, pi: 'pi_mb' });
+  assert.equal((await webhook(worker, env, eventoDaSessao('completed', encomenda, sessao, { pi: 'pi_mb', metodo: 'multibanco' }))).status, 200);
+  // o email da 1.ª entrega fica a meio (a Cloudflare demora) até a 2.ª chegar ao mesmo ponto
+  const real = env.EMAIL.send.bind(env.EMAIL);
+  let soltar, chegou;
+  const portao = new Promise((r) => { soltar = r; });
+  const aMeio = new Promise((r) => { chegou = r; });
+  env.EMAIL.send = async (msg) => { chegou(); await portao; return real(msg); };
+  const primeira = webhook(worker, env, eventoMultibanco(encomenda, { pi: 'pi_mb', id: 'evt_ra' }));
+  await aMeio;
+  const segunda = webhook(worker, env, eventoMultibanco(encomenda, { pi: 'pi_mb', id: 'evt_ra2' }));
+  await new Promise((r) => setTimeout(r, 30));
+  soltar();
+  const [a, b] = await Promise.all([primeira, segunda]);
+  env.EMAIL.send = real;
+  assert.equal(a.status, 200, a.texto);
+  assert.equal(b.status, 503, 'reserva viva de outra entrega: não 2xx, para a Stripe reentregar');
+  assert.deepEqual(assuntos(emails()), [`ana.sousa@exemplo.pt | Falta pagar: referência Multibanco da encomenda ${encomenda}`], 'um email só');
+  // a reentrega, já com o aviso feito: salta-o e acaba (200), sem repetir o email
+  assert.equal((await webhook(worker, env, eventoMultibanco(encomenda, { pi: 'pi_mb', id: 'evt_ra2' }))).status, 200);
+  assert.equal(emails().length, 1, 'a reentrega não repete o email');
+  const enc = await ler();
+  assert.equal(enc.avisos.multibanco.cliente, 'enviado');
+  assert.equal(enc.avisando, undefined, 'a reserva sai quando o resultado se grava');
+  // uma reserva velha (a entrega que a fez morreu antes de mandar): a entrega seguinte manda
+  const x = await registar(worker, env, pedidoValido({ pagamento: 'multibanco' }));
+  const { alterarEncomenda } = await import('../encomenda.js');
+  await alterarEncomenda(env, x.encomenda, (e) => { e.avisando = { multibanco: new Date(Date.now() - 10 * 60_000).toISOString() }; return {}; });
+  assert.equal((await webhook(worker, env, eventoMultibanco(x.encomenda, { pi: 'pi_mb2', id: 'evt_velha' }))).status, 200);
+  assert.equal(emails().filter((m) => m.subject.includes(x.encomenda)).length, 1, 'a reserva velha não trava o email');
+  assert.equal((await lerDoObjecto(env, x.encomenda)).avisando, undefined);
+});
+
+test('se o envio rebenta (uma exceção, não um email recusado), a reserva sai e a reentrega manda o email', async () => {
+  const { env, encomenda, sessao, ler, emails } = await pendente(pedidoValido({ pagamento: 'multibanco' }));
+  rede.stripe.completar(sessao, { paga: false, pi: 'pi_mb' });
+  assert.equal((await webhook(worker, env, eventoDaSessao('completed', encomenda, sessao, { pi: 'pi_mb', metodo: 'multibanco' }))).status, 200);
+  const real = env.EMAIL.send.bind(env.EMAIL);
+  env.EMAIL.send = async () => { throw new Error('rebentou'); };
+  const a = await webhook(worker, env, eventoMultibanco(encomenda, { pi: 'pi_mb', id: 'evt_rebenta' }));
+  assert.ok(a.status >= 500, `a Stripe tem de reentregar (${a.status})`);
+  assert.equal((await ler()).avisando, undefined, 'a reserva não fica presa 2 minutos');
+  env.EMAIL.send = real;
+  const b = await webhook(worker, env, eventoMultibanco(encomenda, { pi: 'pi_mb', id: 'evt_rebenta' }));
+  assert.equal(b.status, 200, b.texto);
+  assert.equal(emails().filter((m) => m.subject.includes(encomenda)).length, 1, 'a reentrega mandou o email');
+});
+
 test('a referência Multibanco no «obrigado» antes do webhook: lê-se do PaymentIntent da sessão (?e=&c=&s= e ?s=)', async () => {
   const { env, encomenda, chave, sessao } = await pendente(pedidoValido({ pagamento: 'multibanco' }));
   rede.stripe.completar(sessao, { paga: false, pi: 'pi_mb' });

@@ -32,6 +32,8 @@ import { rotaPainel } from './painel.js';
 export { Encomenda, Contador, Codigos } from './objecto.js';
 
 const JANELA_DE_REENTREGA_SEGUNDOS = 3600;   // até quando vale pedir à Stripe que reentregue
+/* A reserva de um aviso (enc.avisando) deixa de valer ao fim disto: a entrega que a fez morreu antes de gravar. */
+const RESERVA_MS = 120_000;
 // O aviso ao cliente sem pagamento («Falta pagar»), com o travão por endereço (podeAvisarCliente).
 const TRAVADOS = Object.freeze(['multibanco']);
 
@@ -319,26 +321,59 @@ async function webhook(request, env) {
 
   /* Cada aviso vai uma vez (a marca enc.avisos, lida da encomenda de agora). O resultado grava-se mesmo quando um email
      falha: na reentrega, só se repete o destinatário que falhou (o outro não recebe o mesmo email duas vezes). O «Falta
-     pagar» do Multibanco tem o travão por endereço. */
+     pagar» do Multibanco tem o travão por endereço.
+     A RESERVA: duas entregas ao mesmo tempo (a Stripe reentrega um evento enquanto a 1.ª entrega ainda manda o email,
+     ou dois eventos com o mesmo aviso no mesmo segundo) liam as duas «ainda não foi» e o cliente recebia o mesmo email
+     duas vezes (visto no ensaio da mim'arte a 10 dez, com o mesmo código). Antes de mandar, a entrega reserva o aviso na
+     encomenda (enc.avisando, numa escrita que confere a versão: só uma ganha); a outra vê a reserva, não manda e
+     responde 503 para a Stripe reentregar. A reserva sai quando o resultado se grava (ou se o envio rebentar), e uma
+     que ficou (a entrega morreu a meio) deixa de valer ao fim de RESERVA_MS. */
+  const largarReserva = (x, aviso) => {
+    if (!x.avisando) return;
+    delete x.avisando[aviso];
+    if (!Object.keys(x.avisando).length) delete x.avisando;
+  };
   let enviou = false;
+  let emCurso = false;
   for (const aviso of r.avisos) {
-    const actual = (await lerEncomenda(env, id)) || r.enc;
-    const anterior = actual.avisos && actual.avisos[aviso];
-    if (anterior && !falhou(anterior)) continue;
-    const extras = { origem: 'stripe' };
-    if (anterior) extras.so = { cliente: anterior.cliente === 'falhou', loja: anterior.loja === 'falhou' };
-    const paraCliente = !extras.so || extras.so.cliente;
-    if (TRAVADOS.includes(aviso) && paraCliente && !(await podeAvisarCliente(env, actual.cliente && actual.cliente.email))) {
-      extras.semCliente = 'travado: emails de mais para este endereço hoje';
+    const reservaEm = agoraISO();
+    const reserva = await alterarEncomenda(env, id, (x) => {
+      const feito = x.avisos && x.avisos[aviso];
+      if (feito && !falhou(feito)) return { parar: true, saltar: true };
+      const outra = x.avisando && x.avisando[aviso];
+      if (outra && Date.now() - Date.parse(outra) < RESERVA_MS) return { parar: true, saltar: true, emCurso: true };
+      x.avisando = { ...(x.avisando || {}), [aviso]: reservaEm };
+      return {};
+    }, { em: reservaEm });
+    if (reserva.emCurso) emCurso = true;
+    if (!reserva.enc || reserva.saltar) continue;
+    // a reserva é nossa: se algo rebentar daqui até ao resultado gravado, larga-se, para a reentrega não ficar 2 minutos à espera
+    let largada = false;
+    try {
+      const actual = reserva.enc;
+      const anterior = actual.avisos && actual.avisos[aviso];
+      const extras = { origem: 'stripe' };
+      if (anterior) extras.so = { cliente: anterior.cliente === 'falhou', loja: anterior.loja === 'falhou' };
+      const paraCliente = !extras.so || extras.so.cliente;
+      if (TRAVADOS.includes(aviso) && paraCliente && !(await podeAvisarCliente(env, actual.cliente && actual.cliente.email))) {
+        extras.semCliente = 'travado: emails de mais para este endereço hoje';
+      }
+      const resultado = juntarAvisos(anterior, await avisar(env, aviso, actual, extras));
+      await alterarEncomenda(env, id, (x) => { x.avisos = { ...(x.avisos || {}), [aviso]: resultado }; largarReserva(x, aviso); return {}; });
+      largada = true;
+      if (falhou(resultado)) {
+        console.error('EMAIL NÃO ENVIADO', aviso, id, JSON.stringify(resultado), '— 500 para a Stripe reentregar');
+        return new Response('emails por enviar', { status: 500 });
+      }
+      enviou = true;
+    } finally {
+      if (!largada) await alterarEncomenda(env, id, (x) => { largarReserva(x, aviso); return {}; }).catch(() => {});
     }
-    const resultado = juntarAvisos(anterior, await avisar(env, aviso, actual, extras));
-    await alterarEncomenda(env, id, (x) => { x.avisos = { ...(x.avisos || {}), [aviso]: resultado }; return {}; });
-    if (falhou(resultado)) {
-      console.error('EMAIL NÃO ENVIADO', aviso, id, JSON.stringify(resultado), '— 500 para a Stripe reentregar');
-      return new Response('emails por enviar', { status: 500 });
-    }
-    enviou = true;
   }
+  /* Outra entrega tem o aviso reservado (e pode morrer antes de o gravar): 503 para a Stripe reentregar. O estado da
+     encomenda já ficou gravado acima; a reentrega vê o aviso feito e acaba com 200, ou, passados RESERVA_MS (2 minutos),
+     a reserva velha deixa de valer e é ela que manda. */
+  if (emCurso) return new Response('aviso a ser enviado por outra entrega', { status: 503 });
   if (!codigoCerto) return new Response('código por acertar', { status: 500 });
   // A marca do evento só quando houve efeitos que não se querem repetir: cada escrita conta.
   if (r.mudou || enviou) await env.ORDERS.put(marca, '1', { expirationTtl: TTL_EVENTO });
