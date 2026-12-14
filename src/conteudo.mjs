@@ -252,7 +252,7 @@ ${ralHtml({ ambito: 'nacional' })}
 /** Quem recebe dados (a legal-comum). A Cloudflare tem o DNS e o Worker das encomendas (worker/encomendas): guarda as
  *  encomendas feitas no site e manda os emails delas (Email Sending). Esta finalidade a legal-comum ainda não tem. */
 const destinatarios = () => {
-  const h = destinatariosHtml({ alojamento: 'github-pages', dns: 'cloudflare', email: 'google', pagamentos: 'stripe', whatsapp: true, instagram: true }, { formato: 'lista' });
+  const h = destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'google', pagamentos: 'stripe', whatsapp: true, instagram: true }, { formato: 'lista' });
   if (!h.includes('DNS do domínio.')) throw new Error('legal-comum: a linha da Cloudflare mudou; rever src/conteudo.mjs');
   return h.replace('DNS do domínio.', 'DNS do domínio; guardar as encomendas feitas no site e enviar os emails delas.');
 };
