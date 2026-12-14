@@ -150,11 +150,44 @@ jobs:
           else
             ZONA='"zone_name": "chamaecalma.pt"'
           fi
+          # O VÍDEO DA CAPA PRECISA DE PEDIDOS POR INTERVALOS: os ficheiros de um Worker ignoram o Range (a um «bytes=0-1»
+          # respondem 200 com o ficheiro inteiro) e o Safari do iOS só toca vídeo servido por intervalos. Este script (o do
+          # ithos) só corre em /assets/video/* (run_worker_first); tudo o resto é servido direto como ficheiro. Lê o
+          # ficheiro pelo ASSETS (com o _headers) e corta UM intervalo; vários, ou um mal escrito, levam o ficheiro inteiro
+          # (RFC 9110, 14.2).
+          cat > intervalos.js <<'JS'
+          export default {
+            async fetch(request, env) {
+              const res = await env.ASSETS.fetch(request);
+              const metodo = request.method;
+              if (res.status !== 200 || (metodo !== 'GET' && metodo !== 'HEAD')) return res;
+              if (!new URL(request.url).pathname.startsWith('/assets/video/')) return res;
+              const h = new Headers(res.headers);
+              h.set('accept-ranges', 'bytes');
+              const pedido = request.headers.get('range');
+              const m = pedido ? /^bytes=(\d*)-(\d*)$/.exec(pedido.trim()) : null;
+              if (!m || (m[1] === '' && m[2] === '')) return new Response(metodo === 'HEAD' ? null : res.body, { status: 200, headers: h });
+              const cheio = metodo === 'HEAD' ? await env.ASSETS.fetch(new Request(request.url, { headers: request.headers })) : res;
+              const corpo = await cheio.arrayBuffer();
+              const total = corpo.byteLength;
+              let ini; let fim;
+              if (m[1] === '') { ini = Math.max(0, total - Number(m[2])); fim = total - 1; } else {
+                ini = Number(m[1]);
+                fim = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1);
+              }
+              if (ini > fim || ini >= total) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}`, 'accept-ranges': 'bytes' } });
+              h.set('content-range', `bytes ${ini}-${fim}/${total}`);
+              h.set('content-length', String(fim - ini + 1));
+              return new Response(metodo === 'HEAD' ? null : corpo.slice(ini, fim + 1), { status: 206, headers: h });
+            },
+          };
+          JS
           cat > wrangler.json <<JSON
           {
             "name": "chama-e-calma-site",
             "compatibility_date": "2026-12-01",
-            "assets": { "directory": "./_site", "html_handling": "none", "not_found_handling": "404-page" },
+            "main": "intervalos.js",
+            "assets": { "directory": "./_site", "binding": "ASSETS", "run_worker_first": ["/assets/video/*"], "html_handling": "none", "not_found_handling": "404-page" },
             "routes": [ { "pattern": "chamaecalma.pt/*", $ZONA } ],
             "workers_dev": false,
             "preview_urls": false
