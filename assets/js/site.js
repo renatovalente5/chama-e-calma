@@ -1,6 +1,9 @@
 /* Chama & Calma — o que mexe no site: o menu, a faixa do topo, o cesto (guardado só neste browser), a ficha
    (fotografias, escolhas, quantidade), o cesto e a encomenda (portes, código, total), os separadores e as ocasiões da
    loja (mudam no sítio), as filas que deslizam e os vídeos. */
+/* As visitas do site: a página e de onde se veio, sem cookies nem nada guardado no browser. Recarregar ou voltar atrás não é outra visita. */
+try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: /^(reload|back_forward)$/.test((performance.getEntriesByType('navigation')[0] || {}).type) ? location.hostname : document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) { /* contar nunca estraga a página */ }
+
 (function () {
   'use strict';
   var H = document.documentElement;

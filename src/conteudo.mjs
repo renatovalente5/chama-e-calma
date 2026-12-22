@@ -268,7 +268,8 @@ ${identificacao()}
   <li><strong>Encomendas:</strong> nome, email, telemóvel, morada de entrega, NIF (se o der) e o texto das personalizações, para fazer, entregar e faturar a encomenda (execução do contrato e obrigações fiscais). As encomendas ficam guardadas 10 anos, como a lei fiscal obriga.</li>
   <li><strong>Pagamentos:</strong> são feitos na página segura da Stripe (MB WAY, Multibanco ou cartão); eu não vejo os dados do cartão.</li>
   <li><strong>Mensagens:</strong> o nome, o contacto e o que me escreve por email, WhatsApp ou Instagram, para responder (12 meses).</li>
-  <li><strong>Este site</strong> não usa cookies nem estatísticas. O cesto fica guardado só no seu browser (armazenamento local), para não se perder de página para página.</li>
+  <li><strong>Este site</strong> não usa cookies. O cesto fica guardado só no seu browser (armazenamento local), para não se perder de página para página.</li>
+  <li><strong>Visitas:</strong> para saber quantas são, conto as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo).</li>
 </ul>
 <h2>A quem os dou</h2>
 ${destinatarios()}
