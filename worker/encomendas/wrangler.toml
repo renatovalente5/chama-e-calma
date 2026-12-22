@@ -70,6 +70,8 @@ STRIPE_API_VERSION = "2026-07-29.dahlia"
 #   STRIPE_SECRET_KEY      a chave restrita da conta da loja (rk_live_…)
 #   STRIPE_WEBHOOK_SECRET  o whsec_… do endpoint /stripe/webhook
 #   PAINEL_SEGREDO         o mesmo do Worker do painel
+#   ENCOMENDAS_DE_TESTE    os números das compras de teste, separados por vírgulas: não contam no resumo para o painel da
+#                          R-Digital (resumo.js)
 # ---------------------------------------------------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------------------------------------------------

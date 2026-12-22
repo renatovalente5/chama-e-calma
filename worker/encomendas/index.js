@@ -30,6 +30,8 @@ import { rotaPainel } from './painel.js';
 
 // Os objetos duráveis (objecto.js): cada encomenda, o contador dos emails por endereço e o código de cada email.
 export { Encomenda, Contador, Codigos } from './objecto.js';
+// O que o painel da R-Digital lê: só totais (resumo.js).
+export { Resumo } from './resumo.js';
 
 const JANELA_DE_REENTREGA_SEGUNDOS = 3600;   // até quando vale pedir à Stripe que reentregue
 /* A reserva de um aviso (enc.avisando) deixa de valer ao fim disto: a entrega que a fez morreu antes de gravar. */
