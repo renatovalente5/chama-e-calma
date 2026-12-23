@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import worker from '../index.js';
 import { lerLoja, VERSAO_LOJA } from '../catalogo.js';
 import { METODO_STRIPE } from '../validar.js';
-import { ENTREGAS_SEM_CTT } from '../encomenda.js';
+import { ENTREGAS_POR_CTT, ENTREGAS_SEM_CTT } from '../encomenda.js';
 import { lojaPublicada, lojaCongelada, lojaBase, lojaDeEnsaio, envFalso, redeFalsa, pedir, bearer, pedidoValido, clienteValido } from './ajuda.mjs';
 
 let rede;
@@ -33,7 +33,9 @@ function conferirForma(loja, nome) {
     for (const c of p.cores) assert.ok(Object.hasOwn(loja.cores, c), `${quem}: a cor ${c} tem nome`);
     for (const a of p.aromas) assert.ok(Object.hasOwn(loja.aromas, a), `${quem}: o aroma ${a} tem nome`);
     if (p.texto !== null) {
-      assert.deepEqual(Object.keys(p.texto).sort(), ['max', 'obrigatorio', 'rotulo'], `${quem}: o texto`);
+      // `palavras` (o máximo de palavras) só vem nas velas que o têm: as travessas coração, 9 dez 2026
+      assert.deepEqual(Object.keys(p.texto).filter((k) => k !== 'palavras').sort(), ['max', 'obrigatorio', 'rotulo'], `${quem}: o texto`);
+      if ('palavras' in p.texto) assert.ok(Number.isInteger(p.texto.palavras) && p.texto.palavras > 0, `${quem}: o máximo de palavras`);
       assert.ok(typeof p.texto.rotulo === 'string' && p.texto.rotulo.trim(), `${quem}: o rótulo do texto`);
       assert.ok(Number.isInteger(p.texto.max) && p.texto.max > 0, `${quem}: o máximo do texto`);
       assert.equal(typeof p.texto.obrigatorio, 'boolean', `${quem}: obrigatório`);
@@ -41,7 +43,7 @@ function conferirForma(loja, nome) {
     assert.equal(typeof p.obs, 'boolean', `${quem}: obs`);
   }
   // as regras dos estados dependem destes ids: «enviada» é dos CTT, «pronta» e «entregue» da mão e da recolha
-  assert.deepEqual(loja.entregas.map((e) => e.id).sort(), ['ctt', ...ENTREGAS_SEM_CTT].sort(), `${nome}: as entregas`);
+  assert.deepEqual(loja.entregas.map((e) => e.id).sort(), [...ENTREGAS_POR_CTT, ...ENTREGAS_SEM_CTT].sort(), `${nome}: as entregas`);
   for (const e of loja.entregas) {
     assert.deepEqual(Object.keys(e).sort(), ['frase', 'id', 'morada', 'nome', 'preco'], `${nome}: a entrega ${e.id}`);
     assert.ok(typeof e.preco === 'number' && e.preco >= 0 && typeof e.morada === 'boolean', `${nome}: a entrega ${e.id}`);
@@ -81,7 +83,8 @@ test('cada vela que o site vende hoje encomenda-se no Worker (a primeira cor, o 
   const aVenda = loja.produtos.filter((p) => typeof p.preco === 'number');
   assert.ok(aVenda.length > 0);
   for (const p of aVenda) {
-    const linha = { produto: p.id, cor: p.cores[0] || '', aroma: p.aromas[0] || '', texto: p.texto ? 'Ana Rita Sousa e Rui'.slice(0, p.texto.max).trim() : '', obs: p.obs ? 'Sem pressa.' : '', qtd: p.minimo };
+    const cabe = p.texto ? 'Ana Rita Sousa e Rui'.split(' ').slice(0, p.texto.palavras || 99).join(' ').slice(0, p.texto.max).trim() : '';
+    const linha = { produto: p.id, cor: p.cores[0] || '', aroma: p.aromas[0] || '', texto: cabe, obs: p.obs ? 'Sem pressa.' : '', qtd: p.minimo };
     const pedido = pedidoValido({ linhas: [linha], entrega: 'recolha', cliente: clienteValido({ email: `${p.id}@exemplo.pt` }) }, loja);
     const r = await pedir(worker, env, 'POST', '/checkout', { corpo: pedido });
     assert.equal(r.status, 200, `${p.id}: ${r.texto}`);

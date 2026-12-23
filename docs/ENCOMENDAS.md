@@ -31,6 +31,7 @@ Faz-se em `src/partes.mjs` (`lojaJson`). O Worker lê só a `versao: 1`; com out
                  "texto": { "rotulo": "Nomes do casal", "max": 24, "obrigatorio": true }, "obs": true }],
   "aromas": { "alecrim": "Alecrim" }, "cores": { "bege": "Bege" },
   "entregas": [{ "id": "ctt", "nome": "Envio por CTT", "preco": 5.9, "frase": "Para Portugal continental", "morada": true },
+               { "id": "ctt-ilhas", "nome": "Envio por CTT para as ilhas", "preco": 8.9, "frase": "Para a Madeira e os Açores", "morada": true },
                { "id": "mao", "nome": "Entrega em mão", "preco": 3.5, "frase": "…", "morada": true },
                { "id": "recolha", "nome": "Recolha em Agualva-Cacém", "preco": 0, "frase": "…", "morada": false }],
   "pagamentos": ["mbway", "multibanco", "cartao"],
@@ -81,7 +82,7 @@ As regras do resto:
 - `entrega`: um dos ids de `entregas`. Se a entrega tem `morada: true`, são obrigatórios a `morada` (até 200
   caracteres), o `codigoPostal` e a `localidade` (até 80).
   - O código postal aceita `2735000`, `2735 000` e `2735-000`, e grava-se `2735-000`.
-  - Na entrega `ctt` («Portugal continental»), tem de começar por 1 a 8.
+  - Na entrega `ctt` («Portugal continental»), tem de começar por 1 a 8; na `ctt-ilhas` (a Madeira e os Açores), por 9.
   - Sem morada (a `recolha`), a morada ignora-se e não se grava.
 - `pagamento`: um dos ids de `pagamentos`.
 - `cliente`:
@@ -195,7 +196,7 @@ Os estados:
 | `pendente` | Worker | a sessão da Stripe abriu (com o Multibanco, até a referência ser paga) |
 | `paga` | webhook (ou o painel) | o pagamento entrou |
 | `pronta` | painel | está pronta para entregar em mão ou para a recolha (`mao`, `recolha`) |
-| `enviada` | painel | seguiu pelos CTT (`ctt`); a nota pode levar o registo |
+| `enviada` | painel | seguiu pelos CTT (`ctt` e `ctt-ilhas`); a nota pode levar o registo |
 | `entregue` | painel | foi entregue em mão ou recolhida (`mao`, `recolha`) |
 | `anulada` | painel | a loja anulou |
 | `reembolsada` | webhook | a Stripe devolveu o dinheiro |
@@ -215,7 +216,7 @@ O painel só pode pedir estas transições (o Worker recusa as outras com 409):
 - `enviada` → `anulada`;
 - `falhou` ou `expirou` → `paga` ou `anulada`.
 
-`pronta` e `entregue` são só para `mao` e `recolha`, e `enviada` só para `ctt`. `entregue`, `anulada` e `reembolsada`
+`pronta` e `entregue` são só para `mao` e `recolha`, e `enviada` só para `ctt` e `ctt-ilhas`. `entregue`, `anulada` e `reembolsada`
 são finais. As outras regras são as da Franja Kids:
 - um pagamento atrasado nunca rebaixa um estado;
 - um pagamento numa encomenda anulada não a põe paga: avisa só a loja;

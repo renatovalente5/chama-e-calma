@@ -331,7 +331,7 @@ export function rodapeColunas({ classe = 'rodape' } = {}) {
       <h2 class="${classe}__titulo">Encomendas</h2>
       <ul class="${classe}__info">
         <li>${icone('relogio')}<span>${esc(PRAZO_ATE)}</span></li>
-        <li>${icone('carrinha')}<span>CTT para Portugal continental ou em mão na Linha de Sintra</span></li>
+        <li>${icone('carrinha')}<span>CTT para todo o país ou em mão na Linha de Sintra</span></li>
         <li>${icone('cadeado')}<span>${esc(pagamentosTexto())}</span></li>
       </ul>
     </div>`;

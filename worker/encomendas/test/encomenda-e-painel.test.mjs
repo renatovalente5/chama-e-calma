@@ -227,14 +227,15 @@ const PODE = {
   anulada: [],
   reembolsada: [],
 };
-const daEntrega = (entrega, estado) => (['pronta', 'entregue'].includes(estado) ? entrega !== 'ctt' : estado === 'enviada' ? entrega === 'ctt' : true);
+const PELOS_CTT = ['ctt', 'ctt-ilhas'];
+const daEntrega = (entrega, estado) => (['pronta', 'entregue'].includes(estado) ? !PELOS_CTT.includes(entrega) : estado === 'enviada' ? PELOS_CTT.includes(entrega) : true);
 
 test('cada transição do painel, em cada entrega: as permitidas mudam (200), as outras recusam-se (409) com a razão', async () => {
   rede = redeFalsa();
   const env = envFalso();
   let feitas = 0;
-  for (const entrega of ['ctt', 'mao', 'recolha']) {
-    const x = await registar(worker, env, pedidoValido({ entrega, cliente: clienteValido({ email: `${entrega}@exemplo.pt` }) }));
+  for (const entrega of ['ctt', 'ctt-ilhas', 'mao', 'recolha']) {
+    const x = await registar(worker, env, pedidoValido({ entrega, cliente: clienteValido({ email: `${entrega}@exemplo.pt`, ...(entrega === 'ctt-ilhas' ? { codigoPostal: '9500-321' } : {}) }) }));
     for (const de of ESTADOS) {
       for (const para of ESTADOS) {
         await alterarEncomenda(env, x.encomenda, (enc) => { mudarEstado(enc, de, { por: 'teste' }); return {}; });
@@ -252,8 +253,8 @@ test('cada transição do painel, em cada entrega: as permitidas mudam (200), as
       }
     }
   }
-  // CTT: 2 + 2 (enviada, anulada) + 1 + 1 + 2 + 2 = 10; em mão e recolha: 2 + 3 (pronta, entregue, anulada) + 2 + 1 + 2 + 2 = 12
-  assert.equal(feitas, 10 + 12 + 12, 'as contas das permitidas');
+  // CTT (continente e ilhas): 2 + 2 (enviada, anulada) + 1 + 1 + 2 + 2 = 10; em mão e recolha: 2 + 3 (pronta, entregue, anulada) + 2 + 1 + 2 + 2 = 12
+  assert.equal(feitas, 10 + 10 + 12 + 12, 'as contas das permitidas');
   assert.equal(env.EMAIL.enviados.length, 0, 'avisar: false não manda nada');
 });
 

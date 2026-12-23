@@ -87,9 +87,10 @@ test('o código contra a quantidade: não se somam; vale o maior; num empate fic
   assert.deepEqual(x.enc.desconto, { tipo: 'codigo', codigo: 'PRIMEIRA5', percentagem: 7, cents: 1300 });
 });
 
-test('os portes de cada entrega: CTT 5,90 €, em mão 3,50 €, recolha 0 € (sem linha de portes na Stripe)', async () => {
-  for (const [entrega, portes] of [['ctt', 590], ['mao', 350], ['recolha', 0]]) {
-    const { r, enc, stripe } = await checkout(pedidoValido({ entrega, total_cents: 3499 + portes }));
+test('os portes de cada entrega: CTT 5,90 €, ilhas 8,90 €, em mão 3,50 €, recolha 0 € (sem linha de portes na Stripe)', async () => {
+  for (const [entrega, portes] of [['ctt', 590], ['ctt-ilhas', 890], ['mao', 350], ['recolha', 0]]) {
+    const cliente = entrega === 'ctt-ilhas' ? clienteValido({ codigoPostal: '9000-018', localidade: 'Funchal' }) : clienteValido();
+    const { r, enc, stripe } = await checkout(pedidoValido({ entrega, cliente, total_cents: 3499 + portes }));
     assert.equal(r.status, 200, `${entrega}: ${r.texto}`);
     assert.equal(enc.portes_cents, portes);
     assert.equal(enc.entrega, entrega);

@@ -16,7 +16,7 @@
   "empresa": {
     "nome": "Joyce Mayara Fortes Rocha",
     "nif": "268277419",
-    "morada": null,
+    "morada": "Rua Vicente Esteves, 15, 2700-845 Falagueira-Venda Nova",
     "email": "chamaecalma@gmail.com"
   },
   "pagamentos": [
@@ -30,6 +30,13 @@
       "nome": "Envio por CTT",
       "preco": 5.9,
       "frase": "Para Portugal continental",
+      "morada": true
+    },
+    {
+      "id": "ctt-ilhas",
+      "nome": "Envio por CTT para as ilhas",
+      "preco": 8.9,
+      "frase": "Para a Madeira e os Açores",
       "morada": true
     },
     {

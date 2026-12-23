@@ -542,7 +542,7 @@ try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({
       // a referência como nos multibancos e no email: 123 456 789
       var referencia = mb ? String(mb.referencia).replace(/\s/g, '').replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3') : '';
       var caixaMB = mb ? '<dl class="obrigado__multibanco"><div><dt>Entidade</dt><dd>' + escapar(mb.entidade) + '</dd></div><div><dt>Referência</dt><dd>' + escapar(referencia) + '</dd></div><div><dt>Valor</dt><dd>' + eurosC(e.total_cents) + '</dd></div>' + (validade ? '<div><dt>Pagar até</dt><dd>' + escapar(validade) + '</dd></div>' : '') + '</dl>' : '';
-      var entregaTexto = e.entrega === 'ctt' ? '' : '<p>Quando estiver pronta, combino consigo o dia e a hora ' + (e.entrega === 'recolha' ? 'da recolha' : 'da entrega') + ' por WhatsApp.</p>';
+      var entregaTexto = /^ctt/.test(e.entrega) ? '' : '<p>Quando estiver pronta, combino consigo o dia e a hora ' + (e.entrega === 'recolha' ? 'da recolha' : 'da entrega') + ' por WhatsApp.</p>';
       var linhas = (e.linhas || []).map(function (l) {
         return '<li><span><strong>' + escapar(l.nome) + '</strong>' + (l.escolhas && l.escolhas.length ? '<small>' + l.escolhas.map(escapar).join(' · ') + '</small>' : '') +
           '<small>' + l.qtd + (l.qtd === 1 ? ' unidade' : ' unidades') + '</small></span><b>' + eurosC(l.total_cents) + '</b></li>';

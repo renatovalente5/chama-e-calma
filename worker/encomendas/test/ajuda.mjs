@@ -46,6 +46,7 @@ export function lojaDeEnsaio(sobre = {}) {
     cores: { ...base.cores, ...congelada.cores },
     entregas: [
       { id: 'ctt', nome: 'Envio por CTT', preco: 5.9, frase: 'Para Portugal continental', morada: true },
+      { id: 'ctt-ilhas', nome: 'Envio por CTT para as ilhas', preco: 8.9, frase: 'Para a Madeira e os Açores', morada: true },
       { id: 'mao', nome: 'Entrega em mão', preco: 3.5, frase: 'Linha de Sintra, Amadora e Benfica', morada: true },
       { id: 'recolha', nome: 'Recolha em Agualva-Cacém', preco: 0, frase: 'Na estação de comboios, a combinar', morada: false },
     ],

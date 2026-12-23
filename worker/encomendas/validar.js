@@ -249,8 +249,16 @@ export function validarCliente(bruto, entrega) {
   const m = RE_CP.exec(limpar(b.codigoPostal));
   if (!m) throw new ErroDoPedido('Escreva o código postal como 2735-000.', { campo: 'codigoPostal' });
   const codigoPostal = `${m[1]}-${m[2]}`;
+  // Os códigos da Madeira e dos Açores começam por 9: têm outros portes (Joyce, 23 dez 2026).
+  const dasIlhas = codigoPostal.startsWith('9');
+  if (entrega.id === 'ctt' && dasIlhas) {
+    throw new ErroDoPedido('Este código postal é da Madeira ou dos Açores: escolha o envio para as ilhas.', { campo: 'codigoPostal' });
+  }
   if (entrega.id === 'ctt' && !/^[1-8]/.test(codigoPostal)) {
     throw new ErroDoPedido('O envio por CTT é só para Portugal continental: o código postal começa por 1 a 8.', { campo: 'codigoPostal' });
+  }
+  if (entrega.id === 'ctt-ilhas' && !dasIlhas) {
+    throw new ErroDoPedido('O envio para as ilhas é para a Madeira e os Açores: o código postal começa por 9.', { campo: 'codigoPostal' });
   }
   const localidade = limpar(b.localidade);
   if (!localidade) throw new ErroDoPedido('Escreva a localidade.', { campo: 'localidade' });

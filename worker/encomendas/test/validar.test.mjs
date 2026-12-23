@@ -96,7 +96,9 @@ const RECUSAS = [
   [{ cliente: clienteValido({ morada: '' }) }, 'morada', null, 'Escreva a morada.'],
   [{ cliente: clienteValido({ morada: 'R'.repeat(201) }) }, 'morada', null, 'Escreva a morada em 200 caracteres, no máximo.'],
   [{ cliente: clienteValido({ codigoPostal: '2735' }) }, 'codigoPostal', null, 'Escreva o código postal como 2735-000.'],
-  [{ cliente: clienteValido({ codigoPostal: '9000-018' }) }, 'codigoPostal', null, 'O envio por CTT é só para Portugal continental: o código postal começa por 1 a 8.'],
+  [{ cliente: clienteValido({ codigoPostal: '9000-018' }) }, 'codigoPostal', null, 'Este código postal é da Madeira ou dos Açores: escolha o envio para as ilhas.'],
+  [{ entrega: 'ctt-ilhas' }, 'codigoPostal', null, 'O envio para as ilhas é para a Madeira e os Açores: o código postal começa por 9.'],
+  [{ entrega: 'ctt-ilhas', cliente: clienteValido({ codigoPostal: '9000-018', morada: '' }) }, 'morada', null, 'Escreva a morada.'],
   [{ cliente: clienteValido({ codigoPostal: '0123-456' }) }, 'codigoPostal', null, 'O envio por CTT é só para Portugal continental: o código postal começa por 1 a 8.'],
   [{ cliente: clienteValido({ localidade: '' }) }, 'localidade', null, 'Escreva a localidade.'],
   [{ cliente: clienteValido({ localidade: 'L'.repeat(81) }) }, 'localidade', null, 'Escreva a localidade em 80 caracteres, no máximo.'],
@@ -175,7 +177,13 @@ test('o que passa: as escolhas por extenso (o texto à frente), o código postal
   // a recolha ignora a morada (e não a grava), mesmo inválida
   const recolha = validarPedido(pedidoValido({ entrega: 'recolha', cliente: clienteValido({ morada: '', codigoPostal: 'x', localidade: '' }) }), loja);
   assert.deepEqual(Object.keys(recolha.cliente).sort(), ['email', 'nif', 'nome', 'telefone']);
-  // na entrega em mão, um código postal das ilhas passa (a regra 1–8 é só dos CTT)
+  // para as ilhas, os códigos da Madeira (9000 a 9385) e dos Açores (9500 a 9980)
+  for (const codigoPostal of ['9000-018', '9400-162', '9500-321', '9980-024']) {
+    const ilhas = validarPedido(pedidoValido({ entrega: 'ctt-ilhas', cliente: clienteValido({ codigoPostal, localidade: 'Funchal' }) }), loja);
+    assert.equal(ilhas.cliente.codigoPostal, codigoPostal);
+    assert.equal(ilhas.contas.portes, 890);
+  }
+  // na entrega em mão, um código postal das ilhas passa (as regras do código postal são só dos CTT)
   assert.equal(validarPedido(pedidoValido({ entrega: 'mao', cliente: clienteValido({ codigoPostal: '9000-018' }) }), loja).cliente.codigoPostal, '9000-018');
   // o código sem distinguir maiúsculas
   assert.equal(validarPedido(pedidoComCodigo({ codigo: ' primeira5 ' }), loja).comCodigo, true);

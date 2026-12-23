@@ -63,12 +63,13 @@ export const TRANSICOES_PAINEL = Object.freeze({
   reembolsada: [],
 });
 
-/* «pronta» e «entregue» são da entrega em mão e da recolha; «enviada» é dos CTT. */
+/* «pronta» e «entregue» são da entrega em mão e da recolha; «enviada» é dos CTT (o continente e as ilhas). */
 export const ENTREGAS_SEM_CTT = Object.freeze(['mao', 'recolha']);
+export const ENTREGAS_POR_CTT = Object.freeze(['ctt', 'ctt-ilhas']);
 const SO_SEM_CTT = ['pronta', 'entregue'];
 const SO_CTT = ['enviada'];
 const semCtt = (enc) => ENTREGAS_SEM_CTT.includes(enc.entrega);
-const porCtt = (enc) => enc.entrega === 'ctt';
+const porCtt = (enc) => ENTREGAS_POR_CTT.includes(enc.entrega);
 
 /* A razão de uma transição do painel não se poder fazer, ou null quando pode. As frases são para a loja, no painel. */
 export function razaoParaNao(enc, novo) {
