@@ -229,7 +229,8 @@ São as rotas da Franja Kids (§5 de lá), sem as dos cupões nem as dos avisos:
 - `GET /painel/encomendas?estado=&desde=&ate=&q=&pagina=` → `{ encomendas: [resumo…], pagina, paginas, total }`.
   - Vêm as mais recentes primeiro.
   - O resumo leva: `encomenda`, `estado`, `entrega`, `pagamento`, `total_cents`, `cliente.nome`, `cliente.telefone`,
-    `criada_em`, `actualizada_em`, `linhas: [{ nome, qtd }]` e `linhas_a_mais`.
+    `criada_em`, `actualizada_em`, `linhas: [{ nome, qtd, produto? }]` e `linhas_a_mais`. O `produto` é o slug, e falta
+    nas encomendas de antes de 25 dez 2026.
   - O `q` procura no id, no nome, no email e no telefone, sem acentos nem maiúsculas.
 - `GET /painel/encomendas/<id>` → a encomenda inteira;
 - `POST /painel/encomendas/<id>/estado` `{ estado, nota?, por, avisar? }` → a encomenda depois de mudar.

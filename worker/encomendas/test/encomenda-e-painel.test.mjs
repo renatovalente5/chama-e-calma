@@ -4,7 +4,7 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../index.js';
-import { ESTADOS, alterarEncomenda, mudarEstado, metadadosDe } from '../encomenda.js';
+import { ESTADOS, alterarEncomenda, mudarEstado, metadadosDe, resumoDeMetadados } from '../encomenda.js';
 import { envFalso, redeFalsa, pedir, webhook, bearer, registar, pedidoValido, pedidoComCodigo, clienteValido, linhaValida, lerDoObjecto, eventoDaSessao, eventoReembolso, lojaDeEnsaio, LOJA_EMAIL } from './ajuda.mjs';
 
 let rede;
@@ -158,9 +158,9 @@ test('a lista: o resumo de cada encomenda (dos metadados), as mais recentes prim
   assert.deepEqual({ ...resumo, criada_em: 'x', actualizada_em: 'x' }, {
     encomenda: b.encomenda, estado: 'paga', entrega: 'recolha', pagamento: 'cartao', total_cents: 3499,
     cliente: { nome: 'José Conceição', telefone: '+351 935 555 444' }, criada_em: 'x', actualizada_em: 'x',
-    linhas: [{ nome: 'Anos de Casado', qtd: 1 }], linhas_a_mais: 0,
+    linhas: [{ nome: 'Anos de Casado', qtd: 1, produto: 'anos-de-casado' }], linhas_a_mais: 0,
   });
-  assert.deepEqual(r.json.encomendas[0].linhas, [{ nome: 'Anos de Casado', qtd: 1 }, { nome: 'Calma de Lavanda', qtd: 2 }]);
+  assert.deepEqual(r.json.encomendas[0].linhas, [{ nome: 'Anos de Casado', qtd: 1, produto: 'anos-de-casado' }, { nome: 'Calma de Lavanda', qtd: 2, produto: 'calma-de-lavanda' }], 'o produto de cada linha: é dele a fotografia que o painel mostra');
   const ids = async (q) => (await painel(env, 'GET', `/encomendas?${q}`)).json.encomendas.map((e) => e.encomenda);
   assert.deepEqual(await ids('estado=paga'), [b.encomenda]);
   assert.deepEqual(await ids('estado=pendente'), [c.encomenda, a.encomenda]);
@@ -196,6 +196,11 @@ test('a lista: 200 por página, e uma encomenda com muitas linhas diz quantas fi
   assert.ok(new TextEncoder().encode(JSON.stringify(m)).length <= 1000);
   assert.equal(m.linhas.length + m.mais, 40);
   assert.ok(m.mais > 0);
+});
+
+test('a lista: uma encomenda de antes, com as linhas só com o nome e a quantidade, continua a ler-se', () => {
+  assert.deepEqual(resumoDeMetadados('order:CC-20261207-7K2Q9M', { estado: 'paga', linhas: [['Anos de Casado', 1]] }).linhas, [{ nome: 'Anos de Casado', qtd: 1 }]);
+  assert.deepEqual(metadadosDe({ linhas: [{ nome: 'Anos de Casado', qtd: 2 }] }).linhas, [['Anos de Casado', 2]], 'sem produto, não fica um texto vazio');
 });
 
 test('a ficha: a encomenda inteira (a do objeto, a de agora); um número desconhecido ou mal escrito, 404', async () => {
