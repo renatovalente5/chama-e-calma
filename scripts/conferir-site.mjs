@@ -24,6 +24,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 import { historia } from '../src/datas.mjs';
 import { MARCA, EMAIL, CATALOGO, IMAGENS, FOTOS, TODOS_AROMAS } from '../src/util.mjs';
 
@@ -104,6 +105,7 @@ for (const f of paginas) {
   if (/\b9\d{2}\s?\d{3}\s?\d{3}\b|\b351\s?9\d{8}\b/.test(texto)) falha(f, 'tem um número de telefone escrito à vista: tira-o do texto (os contactos vão pelo WhatsApp)', { texto: true });
   if (/n[ãa]o (s[ãa]o )?t[óo]xic|meio ambiente/i.test(texto)) falha(f, '«não tóxicas» e «meio ambiente» são alegações que se têm de provar: tira-as do texto', { texto: true });
   if (!/Livro de Reclamações/.test(h)) falha(f, 'sem a ligação ao Livro de Reclamações no rodapé');
+  for (const e of conferirAssinatura(h)) falha(f, e);
   if (!/<div class="faixa">/.test(h) || !h.includes(MARCA.desconto.codigo)) falha(f, `falta a faixa do topo com o código ${MARCA.desconto.codigo}`);
   if (/data-pagina="inicio"/.test(h) && !/class="seccao contentor opinioes"/.test(h)) falha(f, 'a página inicial não tem as opiniões');
   // o botão dos 5% em todo o site (menos na encomenda, que tem o campo do código, e no obrigado, que vem depois dela), a

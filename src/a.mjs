@@ -13,6 +13,7 @@ import {
   cestoLigacao, menuBotao, gaveta, migalhasProduto, rodapeColunas,
 } from './partes.mjs';
 import { cabecaDePagina, cesto, encomenda, obrigado, sobre, ajuda, contactos, legal, erro, galeria, aromas } from './comuns.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 // A ordem que a Joyce pediu (4 dez): o coco com 2 pavios (o escuro, por baixo do título; no telemóvel é o único), os
 // copos com os pauzinhos dos pavios e as margaridas (em vez da cera a verter: ela pediu-o às 20:01 e disse que fica este)
@@ -70,6 +71,7 @@ function rodape() {
     <p>© ${ANO} ${esc(MARCA.nome)}</p>
     <ul><li><a href="${url('/termos/')}">Termos</a></li><li><a href="${url('/privacidade/')}">Privacidade</a></li><li>${livro()}</li></ul>
   </div>
+  ${assinatura({ tom: 'escuro' })}
 </footer>`;
 }
 

@@ -268,6 +268,7 @@ body { font-size: 15.5px; }
 .rodape__fim { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 18px 0 22px; border-top: 1px solid rgba(243, 230, 214, .22); font-size: .85rem; }
 .rodape__fim ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
 .rodape__fim a { display: inline-flex; align-items: center; min-height: 30px; }
+.assinatura-rd { color: #e3cdb9; font-size: .85rem; }
 @media (min-width: 900px) {
   .rodape__dentro { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 64px; }
   .rodape__marca, .rodape__col--encomendas { grid-column: auto; }
