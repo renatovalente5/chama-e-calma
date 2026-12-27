@@ -3,8 +3,9 @@
 // (só na pré-visualização; a morada, até ela a dar, mostra a localidade: moradaHtml no util.mjs). Os textos são na 1.ª pessoa («eu»), como ela escreve desde 2026. A identificação NÃO vai
 // no rodapé: Contactos, Termos e Privacidade. O Livro de Reclamações só no rodapé, discreto.
 import {
-  COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, textoGarantia,
-  ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes, BOTAO_ENCOMENDA, VARIACOES_DO_FEITO_A_MAO,
+  COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, formularioLivreResolucao,
+  textoGarantia, ralHtml, destinatariosHtml, direitosHtml, correioDe, avisoDe, LIVRO_URL, livroReclamacoes, BOTAO_ENCOMENDA,
+  VARIACOES_DO_FEITO_A_MAO,
 } from '../legal-comum/index.mjs';
 import { MARCA, EMAIL, esc, url, euros, porConfirmar, moradaHtml, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
 import { idPagamento } from './lib/regras.mjs';
@@ -35,6 +36,8 @@ export const descontosQuantidadeTexto = () => {
   const t = MARCA.quantidade.map((d, i) => `${d.percentagem}% ${minusc(i ? d.texto.replace(/ unidades$/, '') : d.texto)}`);
   return t.length > 1 ? `${t.slice(0, -1).join(', ')} e ${t.at(-1)}` : t[0] || '';
 };
+// a data-limite, para além do prazo de saída (DL 24/2014, art. 4.º, n.º 1, al. j)
+export const PRAZO_MAXIMO = 'Sem outra data combinada, a encomenda chega no máximo em 30 dias.';
 export const NAO_SE_SOMAM = 'Os descontos não se somam: fica o maior.';
 
 // ——— A faixa do topo: os 5% da primeira encomenda (sempre; a Joyce, 4 dez 2026) e o Natal até ao fim do prazo ———
@@ -100,6 +103,25 @@ export const LINHAS_DA_FICHA = [
   { icone: 'relogio', html: `${esc(PRAZO_CURTO)} (mais de ${PZ.unidades} unidades: ${esc(PZ.mais)})` },
   { icone: 'carrinha', html: `Envio por CTT desde ${euros(Math.min(...MARCA.entregas.filter((x) => x.id === 'ctt').map((x) => x.preco)))} ou entrega em mão na Linha de Sintra` },
 ];
+
+// ——— Por baixo do formulário da ficha, em letra pequena (27 dez 2026): se a vela tem os 14 dias para desistir (DL 24/2014,
+// art. 4.º), quem a faz, com a morada e o email, e os avisos de segurança (Regulamento (UE) 2023/988, art. 19.º). Os
+// avisos seguem o que a vela é (as palavras da frase e as ocasiões que a Joyce escreve no painel): uma vela nova já os traz.
+const PARECE_COMIDA = /\b(doces|donuts?|bolachas?|chocolates?|tabletes?|gengibre)\b/i;
+const TEM_ENFEITES = /\b(gipsofila|laços?|fitas?|celofane|sisal|casca de coco)\b/i;
+export function avisoDaVela(p) {
+  const t = `${p.nome} ${p.frase || ''}`;
+  const extra = [
+    /casca de coco/i.test(t) ? 'Apagar antes de a chama chegar perto da casca.' : '',
+    (p.ocasioes || []).some((o) => o === 'criancas' || o === 'nascimento') ? 'Não é um brinquedo.' : '',
+  ].filter(Boolean).join(' ');
+  return avisoDe([TEM_ENFEITES.test(t) ? 'vela-enfeitada' : 'vela', PARECE_COMIDA.test(t) ? 'cera-que-parece-comida' : ''], { extra });
+}
+export const letraPequena = (p) => `<div class="compra__letra">
+    <p>${p.personalizado ? 'Com o seu nome ou a sua frase, não tem os 14 dias para desistir.' : 'Tem 14 dias para desistir da compra.'} <a href="${url('/termos/#livre-resolucao')}">Saber mais</a></p>
+    <p>Feita por: ${esc(MARCA.nome)} · ${moradaHtml(e)} · ${esc(EMAIL)}</p>
+    <p><strong>Atenção:</strong> ${esc(avisoDaVela(p))} <a href="${url('/ajuda/#cuidados')}">Cuidados com a vela</a></p>
+  </div>`;
 export const NOTA_OBSERVACOES = 'Em branco, faço igual à fotografia. Se pedir algo diferente e for preciso, falo consigo antes de começar.';
 
 // ——— O cesto e a encomenda ———
@@ -132,7 +154,7 @@ export const AJUDA = {
   <li>${esc(PRAZO_ATE)}.</li>
   <li>${esc(PRAZO_MAIS)} (é o caso dos brindes).</li>
 </ul>
-<p>${esc(MARCA.natal.texto)}.</p>`,
+<p>${esc(PRAZO_MAXIMO)}</p>${HOJE <= MARCA.natal.fim ? `\n<p>${esc(MARCA.natal.texto)}.</p>` : ''}`,
     },
     {
       id: 'entregas', t: 'Entregas e portes', html: `
@@ -154,7 +176,7 @@ ${MARCA.quantidade.map((d) => `  <li><strong>${esc(d.texto)}</strong> <b>${d.per
     },
     {
       id: 'trocas', t: 'Trocas e devoluções', html: `
-<p><strong>Velas de aroma (sem personalização):</strong> tem 14 dias, a contar da entrega, para desistir da compra. <a href="${url('/termos/#livre-resolucao')}">Como fazer</a>.</p>
+<p><strong>Velas sem personalização</strong> (as de aroma e as que leva iguais à fotografia, sem nome nem frase): tem 14 dias, a contar da entrega, para desistir da compra. <a href="${url('/termos/#livre-resolucao')}">Como fazer</a>.</p>
 <p><strong>Velas personalizadas</strong> (com nome, frase ou feitas à sua medida): são feitas para si e não têm livre resolução.</p>
 <p><strong>Se a vela chegar partida ou com defeito,</strong> diga-me com uma fotografia e envio outra sem custos. Tem também a garantia legal de 3 anos.</p>
 <p>Cada vela é feita à mão: a cor e o acabamento podem variar um pouco de vela para vela.</p>`,
@@ -209,12 +231,12 @@ export const redesHtml = (classe = 'redes') => `<ul class="${classe}">${REDES().
 /* Os passos da encomenda da legal-comum, com os emails como são (worker/encomendas, docs/ENCOMENDAS.md §6): a
    confirmação chega quando o pagamento entra e leva ligações para os Termos, sem anexos (como na Franja Kids e no
    Armazém dos Pneus). */
-const AVISO_DOS_EMAILS = /Recebe logo um aviso de receção por email e, até [^<]*? a confirmação da encomenda com as condições inteiras em anexo\./;
-function comoSeFazAEncomenda() {
-  const h = COMO_SE_FAZ_A_ENCOMENDA({ canal: 'site', pagamentos: PAGAMENTOS, urlTermos: url('/termos/'), classe: 'passos-legais' });
-  if (!AVISO_DOS_EMAILS.test(h)) throw new Error('legal-comum: a frase dos emails em «Como se faz a encomenda» mudou; rever src/conteudo.mjs');
-  return h.replace(AVISO_DOS_EMAILS, 'Assim que o pagamento entra, recebe por email a confirmação da encomenda, com o resumo, as condições de desistência e a ligação para estes termos e condições.');
-}
+const comoSeFazAEncomenda = () => COMO_SE_FAZ_A_ENCOMENDA({
+  canal: 'site', pagamentos: PAGAMENTOS, urlTermos: url('/termos/'), classe: 'passos-legais',
+  confirmacaoTexto: 'Assim que o pagamento entra, recebe por email a confirmação da encomenda, com o resumo, as condições de desistência e a ligação para estes termos e condições.',
+});
+/** O formulário de desistência já com o nome, a morada e o email de quem vende; sem algum deles, com os espaços por preencher. */
+const formularioDeDesistencia = () => (e.nome && e.morada && EMAIL ? formularioLivreResolucao({ nome: e.nome, morada: e.morada, email: EMAIL }) : FORMULARIO_LIVRE_RESOLUCAO);
 
 // ——— Páginas legais (iguais nas três; noindex e fora do mapa do site) ———
 export const TERMOS = {
@@ -229,7 +251,7 @@ ${comoSeFazAEncomenda()}
 <p>Os preços são finais, com os impostos aplicáveis incluídos. Os portes de cada forma de entrega aparecem no cesto, antes de pagar. Formas de pagamento: ${esc(pagamentosTexto())}. A encomenda fica confirmada com o pagamento.</p>
 <p>Desconto de quantidade: ${esc(descontosQuantidadeTexto())}, contadas todas as unidades da encomenda. ${esc(NAO_SE_SOMAM)}</p>
 <h2>4. Prazos e entregas</h2>
-<p>As velas são feitas depois da encomenda. Até ${PZ.unidades} unidades, o envio ou a entrega é feito em até ${esc(PZ.ate)} depois do pagamento; com mais de ${PZ.unidades} unidades, a entrega prevista é em ${esc(PZ.mais)}.</p>
+<p>As velas são feitas depois da encomenda. Até ${PZ.unidades} unidades, o envio ou a entrega é feito em até ${esc(PZ.ate)} depois do pagamento; com mais de ${PZ.unidades} unidades, a entrega prevista é em ${esc(PZ.mais)}. ${esc(PRAZO_MAXIMO)}</p>
 <ul>
 ${ENTREGAS.map((x) => `  <li><strong>${esc(x.nome)}</strong> (${esc(x.frase)}): ${x.preco ? euros(x.preco) : 'sem custo'}.</li>`).join('\n')}
 </ul>
@@ -240,7 +262,7 @@ ${ENTREGAS.map((x) => `  <li><strong>${esc(x.nome)}</strong> (${esc(x.frase)}): 
 <p>${esc(LIVRE_RESOLUCAO)}</p>
 <p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
 <p>Pode dizer-me por email para ${emailHtml} ou usar este formulário:</p>
-<pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre>
+<pre>${esc(formularioDeDesistencia())}</pre>
 <h2>7. Garantia</h2>
 ${paragrafos(textoGarantia({ feitoAMao: true }))}
 <p>Se a vela chegar partida ou com defeito, diga-me por email ou WhatsApp, com uma fotografia se puder, e envio outra sem custos.</p>
@@ -249,13 +271,12 @@ ${ralHtml({ ambito: 'nacional' })}
 <p>Pode também usar o ${fora(LIVRO_URL, 'Livro de Reclamações Eletrónico')}.</p>`,
 };
 
-/** Quem recebe dados (a legal-comum). A Cloudflare tem o DNS e o Worker das encomendas (worker/encomendas): guarda as
- *  encomendas feitas no site e manda os emails delas (Email Sending). Esta finalidade a legal-comum ainda não tem. */
-const destinatarios = () => {
-  const h = destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'google', pagamentos: 'stripe', whatsapp: true, instagram: true }, { formato: 'lista' });
-  if (!h.includes('DNS do domínio.')) throw new Error('legal-comum: a linha da Cloudflare mudou; rever src/conteudo.mjs');
-  return h.replace('DNS do domínio.', 'DNS do domínio; guardar as encomendas feitas no site e enviar os emails delas.');
-};
+/** Quem recebe dados (a legal-comum). A Cloudflare tem o site, o DNS e o Worker das encomendas (worker/encomendas): guarda
+ *  as encomendas feitas no site e manda os emails delas (Email Sending). */
+const destinatarios = () => destinatariosHtml({
+  alojamento: 'cloudflare', dns: 'cloudflare', encomendas: 'cloudflare', email: correioDe(EMAIL) || undefined, pagamentos: 'stripe',
+  whatsapp: true, instagram: true, entregas: 'ctt', faturas: true, manutencao: { nome: 'R-Digital' },
+}, { formato: 'lista' });
 
 export const PRIVACIDADE = {
   titulo: 'Política de privacidade',
@@ -273,7 +294,6 @@ ${identificacao()}
 </ul>
 <h2>A quem os dou</h2>
 ${destinatarios()}
-<p>Para as entregas por CTT, a morada e o nome seguem para os CTT — Correios de Portugal.</p>
 <h2>Os seus direitos</h2>
 ${direitosHtml({ email: EMAIL })}`,
 };

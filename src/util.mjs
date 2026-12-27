@@ -69,7 +69,10 @@ export const moradaHtml = (empresa = MARCA.empresa || {}, { previa = CFG.previa,
 
 // ——— catálogo ———
 export const produtos = CATALOGO.produtos;
-export const categorias = CATALOGO.categorias;
+const HOJE = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
+// passado o prazo do Natal, a frase da categoria deixa de dizer «Encomendas até 18 de dezembro.»
+export const categorias = CATALOGO.categorias.map((c) => (c.id === 'natal' && HOJE > (MARCA.natal?.fim || '9999')
+  ? { ...c, frase: String(c.frase || '').replace(/\s*Encomendas até [^.]*\./i, '').trim() } : c));
 export const ocasioes = CATALOGO.ocasioes;
 export const AROMAS = CATALOGO.aromas;
 export const CORES = CATALOGO.cores;

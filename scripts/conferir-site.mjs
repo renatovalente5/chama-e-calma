@@ -228,6 +228,30 @@ else {
 // as fotografias do site: cada uma das usadas tem as versões web; e todas, as duas do painel (o projeto
 // chama-e-calma-painel vai buscá-las pelo nome: /assets/painel/fotos/<nome>.webp e /assets/painel/grandes/<nome>.webp)
 for (const p of catalogo.produtos) for (const f of p.fotos) if (!IMAGENS[f]) falha(site, `${p.id}: a fotografia ${f} não tem as versões web`);
+// 27 dez 2026: cada ficha diz se a vela tem os 14 dias, quem a faz e os avisos; e as páginas legais, só o que acontece.
+{
+  const textoDe = (rel) => { const f = join(site, rel); return existsSync(f) ? readFileSync(f, 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ') : ''; };
+  const morada = String(MARCA.empresa?.morada || '').trim();
+  for (const p of catalogo.produtos) {
+    const f = `/produto/${p.id}/index.html`;
+    const t = textoDe(f);
+    const diz = (cond, m) => { if (!cond) falha(site + f, m); };
+    diz(t.includes(`Feita por: ${MARCA.nome}`) && t.includes(EMAIL) && (!morada || t.includes(morada)), 'a ficha não diz quem faz a vela, com a morada e o email');
+    diz(/Atenção: .*Não deixar a vela acesa sem ninguém a ver/.test(t), 'a ficha não traz os avisos da vela');
+    diz(p.personalizado ? /não tem os 14 dias para desistir/.test(t) : /Tem 14 dias para desistir da compra/.test(t), 'a ficha não diz se a vela tem os 14 dias para desistir');
+    if (/donut|bolachas|chocolate|gengibre/i.test(p.frase)) diz(/É cera, não se come\./.test(t), 'parece comida, e a ficha não diz que não se come');
+    if ((p.ocasioes || []).includes('criancas')) diz(/Não é um brinquedo\./.test(t), 'é para crianças, e a ficha não diz que não é um brinquedo');
+  }
+  const termos = textoDe('/termos/index.html');
+  const legais = [
+    [!/em anexo/.test(termos), 'os Termos prometem um anexo que não vai'],
+    [/chega no máximo em 30 dias/.test(termos) && /chega no máximo em 30 dias/.test(textoDe('/ajuda/index.html')), 'falta a data-limite da entrega (Termos e Ajuda)'],
+    [!morada || termos.split(MARCA.empresa.nome).length > 2, 'o formulário de desistência está sem o nome de quem vende'],
+    [['CTT', 'Autoridade Tributária', 'manutenção do site e dos painéis', 'guardar as encomendas feitas no site'].every((x) => textoDe('/privacidade/index.html').includes(x)), 'a privacidade não diz todos os que recebem os dados'],
+  ];
+  if (new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' }) > MARCA.natal.fim) legais.push([!/Encomendas( de Natal)? até \d+ de/i.test(textoDe('/ajuda/index.html') + textoDe('/loja/natal/index.html')), 'o prazo do Natal já passou e ainda se vê']);
+  for (const [cond, m] of legais) if (!cond) falha(site, m);
+}
 for (const c of catalogo.categorias) if (!IMAGENS[c.foto]) falha(site, `${c.id}: a fotografia ${c.foto} não tem as versões web`);
 for (const n of Object.keys(IMAGENS).filter((x) => FOTOS[x])) {
   for (const t of ['fotos', 'grandes']) if (!existsSync(join(site, 'assets/painel', t, `${n}.webp`))) falha(site, `falta a ${t === 'fotos' ? 'miniatura' : 'grande'} do painel de ${n}`);

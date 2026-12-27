@@ -161,6 +161,8 @@ input, select, textarea { font-size: 16px !important; }
 .compra__linhas { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--linha); display: grid; gap: 10px; font-size: .925rem; color: var(--tinta-2); }
 .compra__linhas li { display: flex; gap: 10px; align-items: flex-start; }
 .compra__linhas .icone { width: 20px; height: 20px; color: var(--tinta); margin-top: 1px; }
+.compra__letra { display: grid; gap: 6px; font-size: .85rem; line-height: 1.5; color: var(--tinta-2); }
+.compra__letra a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ——— cartões de produto e de categoria ——— */
 .cartao { position: relative; display: grid; align-content: start; gap: 12px; text-decoration: none; color: inherit; min-width: 0; }

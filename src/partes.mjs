@@ -7,7 +7,7 @@ import {
 } from './util.mjs';
 import {
   LINHAS_DA_FICHA, NOTA_OBSERVACOES, ENTREGAS, PAGAMENTOS, AVISO_PERSONALIZADO, BOTAO_ENCOMENDA, pagamentosTexto, idPagamento,
-  PRAZO_ATE, PRAZO_CURTO, PRAZO_MAIS, descontosQuantidadeTexto, PAGINA_AROMAS,
+  PRAZO_ATE, PRAZO_CURTO, PRAZO_MAIS, descontosQuantidadeTexto, PAGINA_AROMAS, letraPequena,
 } from './conteudo.mjs';
 
 /** As linhas por baixo do botão da ficha; nos brindes, também o desconto de quantidade. */
@@ -135,6 +135,7 @@ export function formularioProduto(p, { classe = 'compra' } = {}) {
   <ul class="${classe}__linhas">
     ${linhasDaFicha(p).map((l) => `<li>${icone(l.icone)}<span>${l.html}</span></li>`).join('\n    ')}
   </ul>
+  ${letraPequena(p)}
 </form>`;
 }
 
