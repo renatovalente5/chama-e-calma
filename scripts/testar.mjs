@@ -215,6 +215,16 @@ conferir(true, 'as alegações procuradas no conteúdo');
   conferir(fontes('<body data-pagina="ajuda"><p>Texto</p>') === '', 'sitemap: uma página só com texto fica só com o que é comum');
 }
 
+// a letra pequena da ficha (27 dez 2026), em velas inventadas: os 14 dias ou não, e o aviso que cada vela pede
+{
+  const { avisoDaVela, letraPequena } = await import('../src/conteudo.mjs');
+  const vela = (mais = {}) => ({ nome: 'Vela', frase: 'Uma vela.', ...mais });
+  conferir(/Tem 14 dias para desistir da compra\./.test(letraPequena(vela())) && /não tem os 14 dias para desistir/.test(letraPequena(vela({ personalizado: true }))), 'a ficha: os 14 dias para desistir, menos com o nome');
+  conferir(/não se come/.test(avisoDaVela(vela({ nome: 'Vela donut' }))) && /não se come/.test(avisoDaVela(vela({ frase: 'Uma tablete de chocolate.' }))) && !/não se come/.test(avisoDaVela(vela())), 'a ficha: o que parece comida diz que não se come');
+  conferir(/Não é um brinquedo\./.test(avisoDaVela(vela({ ocasioes: ['criancas'] }))) && !/brinquedo/.test(avisoDaVela(vela())), 'a ficha: a vela para crianças diz que não é um brinquedo');
+  conferir([vela(), vela({ frase: 'Com laço.' })].every((p) => /Não deixar a vela acesa sem ninguém a ver/.test(avisoDaVela(p))), 'a ficha: todas dizem para não deixar a vela acesa sozinha');
+}
+
 console.log(`${ok} testes certos${falhas.length ? `, ${falhas.length} falhas:\n - ` + falhas.join('\n - ') : ''}`);
 // As anotações (no GitHub Actions): os problemas do conteúdo com a frase das regras (o ecrã antes de «: »), como as do
 // gerador, e as alegações (com o ecrã); o resto, com «(Não se corrige no painel.)».

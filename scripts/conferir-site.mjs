@@ -26,7 +26,8 @@ import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
 import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 import { historia } from '../src/datas.mjs';
-import { MARCA, EMAIL, CATALOGO, IMAGENS, FOTOS, TODOS_AROMAS } from '../src/util.mjs';
+import { MARCA, EMAIL, CATALOGO, IMAGENS, FOTOS, TODOS_AROMAS, esc } from '../src/util.mjs';
+import { letraPequena } from '../src/conteudo.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -230,19 +231,16 @@ else {
 // as fotografias do site: cada uma das usadas tem as versões web; e todas, as duas do painel (o projeto
 // chama-e-calma-painel vai buscá-las pelo nome: /assets/painel/fotos/<nome>.webp e /assets/painel/grandes/<nome>.webp)
 for (const p of catalogo.produtos) for (const f of p.fotos) if (!IMAGENS[f]) falha(site, `${p.id}: a fotografia ${f} não tem as versões web`);
-// 27 dez 2026: cada ficha diz se a vela tem os 14 dias, quem a faz e os avisos; e as páginas legais, só o que acontece.
+// 27 dez 2026: cada ficha diz se a vela tem os 14 dias, quem a faz e os avisos; e as páginas legais, só o que acontece. O que a
+// ficha tem de dizer sai da função que a escreve (letraPequena): nada do que a Joyce grave no painel pára aqui a publicação.
 {
-  const textoDe = (rel) => { const f = join(site, rel); return existsSync(f) ? readFileSync(f, 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ') : ''; };
-  const morada = String(MARCA.empresa?.morada || '').trim();
+  const limpo = (h) => String(h).replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const htmlDe = (rel) => { const f = join(site, rel); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
+  const textoDe = (rel) => limpo(htmlDe(rel));
+  const { nome: quemVende, morada } = MARCA.empresa || {};
   for (const p of catalogo.produtos) {
     const f = `/produto/${p.id}/index.html`;
-    const t = textoDe(f);
-    const diz = (cond, m) => { if (!cond) falha(site + f, m); };
-    diz(t.includes(`Feita por: ${MARCA.nome}`) && t.includes(EMAIL) && (!morada || t.includes(morada)), 'a ficha não diz quem faz a vela, com a morada e o email');
-    diz(/Atenção: .*Não deixar a vela acesa sem ninguém a ver/.test(t), 'a ficha não traz os avisos da vela');
-    diz(p.personalizado ? /não tem os 14 dias para desistir/.test(t) : /Tem 14 dias para desistir da compra/.test(t), 'a ficha não diz se a vela tem os 14 dias para desistir');
-    if (/donut|bolachas|chocolate|gengibre/i.test(p.frase)) diz(/É cera, não se come\./.test(t), 'parece comida, e a ficha não diz que não se come');
-    if ((p.ocasioes || []).includes('criancas')) diz(/Não é um brinquedo\./.test(t), 'é para crianças, e a ficha não diz que não é um brinquedo');
+    if (!textoDe(f).includes(limpo(letraPequena(p)))) falha(site + f, 'a ficha não traz os 14 dias, quem faz a vela e os avisos (letraPequena, em src/conteudo.mjs)');
   }
   const termos = textoDe('/termos/index.html');
   const legais = [
@@ -250,10 +248,10 @@ for (const p of catalogo.produtos) for (const f of p.fotos) if (!IMAGENS[f]) fal
     [!/durante 10 anos|guardadas 10 anos/.test(termos + textoDe('/privacidade/index.html')), 'diz que guarda as encomendas 10 anos, e o servidor apaga-as aos 400 dias (só as faturas ficam 10 anos)'],
     [/chega no máximo em 30 dias/.test(termos) && /chega no máximo em 30 dias/.test(textoDe('/ajuda/index.html')), 'falta a data-limite da entrega (Termos e Ajuda)'],
     [termos.includes(`o código ${MARCA.desconto.codigo} dá ${MARCA.desconto.percentagem}%`), 'os Termos não dizem as condições do código da primeira encomenda'],
-    [!morada || termos.split(MARCA.empresa.nome).length > 2, 'o formulário de desistência está sem o nome de quem vende'],
+    [!String(morada ?? '').trim() || termos.split(limpo(esc(quemVende))).length > 2, 'o formulário de desistência está sem o nome de quem vende'],
     [['CTT', 'Autoridade Tributária', 'manutenção do site e dos painéis', 'guardar as encomendas feitas no site'].every((x) => textoDe('/privacidade/index.html').includes(x)), 'a privacidade não diz todos os que recebem os dados'],
   ];
-  if (new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' }) > MARCA.natal.fim) legais.push([!/Encomendas( de Natal)? até \d+ de/i.test(textoDe('/ajuda/index.html') + textoDe('/loja/natal/index.html')), 'o prazo do Natal já passou e ainda se vê']);
+  if (new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' }) > MARCA.natal.fim) legais.push([!htmlDe('/ajuda/index.html').includes(`<p>${esc(MARCA.natal.texto)}.</p>`), 'o prazo do Natal já passou e ainda se vê na Ajuda']);
   for (const [cond, m] of legais) if (!cond) falha(site, m);
 }
 for (const c of catalogo.categorias) if (!IMAGENS[c.foto]) falha(site, `${c.id}: a fotografia ${c.foto} não tem as versões web`);
