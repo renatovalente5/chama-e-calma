@@ -228,6 +228,7 @@ body { font-size: 15.5px; }
 .canal__icone { width: 48px; height: 48px; border-radius: 50%; background: var(--marca); color: #fff; display: grid; place-items: center; }
 .canal__texto { display: grid; min-width: 0; }
 .canal__texto span { color: var(--tinta-2); font-size: .925rem; overflow-wrap: anywhere; }
+.canal__nota { color: var(--tinta-2); font-size: .8125rem; line-height: 1.35; }
 .canal__seta { width: 20px; height: 20px; }
 .contactos__local { display: flex; gap: 10px; align-items: flex-start; color: var(--tinta-2); }
 .erro { display: grid; justify-items: start; gap: 14px; padding: clamp(48px, 10vw, 120px) 0; }

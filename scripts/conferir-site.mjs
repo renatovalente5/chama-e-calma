@@ -102,7 +102,9 @@ for (const f of paginas) {
   const texto = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   for (const p of procurarFrasesProibidas(texto)) falha(f, `a frase «${p.frase}» não pode estar no site: tira-a do texto`, { texto: true });
   for (const fr of ['mudar de ideias', 'sem dar justificação', 'sem indicar o motivo', 'basta dizer', 'Como desistir', 'sem complicações', 'para se arrepender']) if (texto.toLowerCase().includes(fr.toLowerCase())) falha(f, `a frase «${fr}» não pode estar no site: tira-a do texto`, { texto: true });
-  if (/\b9\d{2}\s?\d{3}\s?\d{3}\b|\b351\s?9\d{8}\b/.test(texto)) falha(f, 'tem um número de telefone escrito à vista: tira-o do texto (os contactos vão pelo WhatsApp)', { texto: true });
+  // Um número à vista leva sempre o custo da chamada ao lado (DL 59/2021, art. 3.º; 27 dez 2026: até aqui era proibido
+  // tê-lo, e a lei pede o telefone de quem vende à distância: DL 24/2014, art. 4.º, n.º 1, a)).
+  if (/(?:\b351\s?)?\b9\d{2}\s?\d{3}\s?\d{3}\b(?!\s*\(?Chamada para )/.test(texto)) falha(f, 'tem um número de telefone sem o custo da chamada ao lado: tira-o do texto, ou põe a nota a seguir', { texto: true });
   if (/n[ãa]o (s[ãa]o )?t[óo]xic|meio ambiente/i.test(texto)) falha(f, '«não tóxicas» e «meio ambiente» são alegações que se têm de provar: tira-as do texto', { texto: true });
   if (!/Livro de Reclamações/.test(h)) falha(f, 'sem a ligação ao Livro de Reclamações no rodapé');
   for (const e of conferirAssinatura(h)) falha(f, e);

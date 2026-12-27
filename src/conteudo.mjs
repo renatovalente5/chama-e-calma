@@ -5,7 +5,7 @@
 import {
   COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, formularioLivreResolucao,
   textoGarantia, ralHtml, destinatariosHtml, direitosHtml, correioDe, avisoDe, LIVRO_URL, livroReclamacoes, BOTAO_ENCOMENDA,
-  VARIACOES_DO_FEITO_A_MAO,
+  VARIACOES_DO_FEITO_A_MAO, notaChamada,
 } from '../legal-comum/index.mjs';
 import { MARCA, EMAIL, esc, url, euros, porConfirmar, moradaHtml, mailto, instagramUrl, whatsappUrl, icone, fora } from './util.mjs';
 import { idPagamento } from './lib/regras.mjs';
@@ -15,11 +15,19 @@ const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) :
 export const emailHtml = `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>`;
 const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
 
+// O número à vista (Contactos, Termos e Privacidade), sempre com o custo da chamada ao lado: a lei pede o telefone de
+// quem vende à distância (DL 24/2014, art. 4.º, n.º 1, a)) e a nota (DL 59/2021, art. 3.º). Um número que a legal-comum
+// não reconheça pára a construção.
+export const TELEFONE = MARCA.telefone;
+export const NOTA_TELEFONE = TELEFONE ? notaChamada(TELEFONE) : '';
+if (TELEFONE && !NOTA_TELEFONE) throw new Error(`O telefone (${TELEFONE}) não é um número português reconhecido: sem ele não há nota do custo da chamada.`);
+
 export const identificacao = () => `<ul class="identificacao">
   <li><span>Nome</span> ${valor(e.nome, 'nome de quem vende')}</li>
   <li><span>NIF</span> ${valor(e.nif, 'NIF')}</li>
   <li><span>Morada</span> ${moradaHtml(e)}</li>
-  <li><span>Email</span> ${emailHtml}</li>
+  <li><span>Email</span> ${emailHtml}</li>${TELEFONE ? `
+  <li><span>Telemóvel</span> ${esc(TELEFONE)} (${esc(NOTA_TELEFONE)})</li>` : ''}
 </ul>`;
 
 export const livro = () => livroReclamacoes({ variante: 'discreto' });
@@ -209,7 +217,7 @@ export const CONTACTOS = {
   titulo: 'Contactos',
   frase: 'Para dúvidas sobre uma vela, encomendas grandes ou uma ideia sua.',
   canais: () => [
-    { icone: 'whatsapp', t: 'WhatsApp', d: 'Enviar mensagem', href: whatsappUrl('Olá Joyce!'), externo: true },
+    { icone: 'whatsapp', t: 'WhatsApp', d: TELEFONE || 'Enviar mensagem', nota: NOTA_TELEFONE, href: whatsappUrl('Olá Joyce!'), externo: true },
     { icone: 'email', t: 'Email', d: EMAIL, href: mailto('Olá, Chama & Calma!') },
     { icone: 'instagram', t: 'Instagram', d: '@' + MARCA.instagram, href: instagramUrl(), externo: true },
   ],
@@ -217,7 +225,7 @@ export const CONTACTOS = {
 };
 export const canalHtml = (c, classe) => {
   const miolo = `<span class="${classe}__icone">${icone(c.icone)}</span>
-  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></span>
+  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span>${c.nota ? `<small class="${classe}__nota">${esc(c.nota)}</small>` : ''}</span>
   ${icone('seta', `icone ${classe}__seta`)}`;
   return c.externo ? fora(c.href, miolo, `class="${classe}"`) : `<a class="${classe}" href="${esc(c.href)}">${miolo}</a>`;
 };

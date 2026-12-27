@@ -335,7 +335,7 @@ input, select, textarea { font-size: 16px !important; }
 .texto a { color: var(--marca); }
 .texto pre { white-space: pre-wrap; font: inherit; font-size: .9rem; background: var(--suave); padding: 16px 18px; border-radius: var(--raio-campo); margin: 12px 0 0; overflow-wrap: anywhere; }
 .identificacao { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
-.identificacao span { display: inline-block; min-width: 74px; color: var(--tinta-2); }
+.identificacao span { display: inline-block; min-width: 84px; color: var(--tinta-2); }
 .ral__lista { margin-top: 12px !important; }
 .lista-entregas { list-style: none; padding: 0 !important; display: grid; gap: 0 !important; }
 .lista-entregas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
