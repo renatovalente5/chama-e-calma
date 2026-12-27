@@ -286,7 +286,7 @@ export const PRIVACIDADE = {
 ${identificacao()}
 <h2>Que dados e para quê</h2>
 <ul>
-  <li><strong>Encomendas:</strong> nome, email, telemóvel, morada de entrega, NIF (se o der) e o texto das personalizações, para fazer, entregar e faturar a encomenda (execução do contrato e obrigações fiscais). As encomendas ficam guardadas 10 anos, como a lei fiscal obriga.</li>
+  <li><strong>Encomendas:</strong> nome, email, telemóvel, morada de entrega, NIF (se o der) e o texto das personalizações, para fazer, entregar e faturar a encomenda (execução do contrato e obrigações fiscais). As encomendas ficam guardadas o tempo que a lei obriga; as faturas, 10 anos.</li>
   <li><strong>Pagamentos:</strong> são feitos na página segura da Stripe (MB WAY, Multibanco ou cartão); eu não vejo os dados do cartão.</li>
   <li><strong>Mensagens:</strong> o nome, o contacto e o que me escreve por email, WhatsApp ou Instagram, para responder. Guardo estas mensagens enquanto fizerem falta para isso.</li>
   <li><strong>Este site</strong> não usa cookies. O cesto fica guardado só no seu browser (armazenamento local), para não se perder de página para página.</li>

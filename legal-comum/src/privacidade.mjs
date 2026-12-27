@@ -480,7 +480,7 @@ export function direitosHtml({ email, classe = 'direitos' }) {
  */
 export const prazos = Object.freeze({
   pedidosDeContacto: { texto: 'Pedidos de contacto e orçamentos: enquanto fizerem falta para responder e tratar do pedido.' },
-  encomendas: { anos: 10, texto: 'Encomendas e faturas: 10 anos, por obrigação fiscal (CIVA, art. 52.º).' },
+  encomendas: { anos: 10, texto: 'Encomendas: o tempo que a lei obriga; as faturas ficam 10 anos (CIVA, art. 52.º).' },
   registosTecnicos: { dias: 90, texto: 'Registos técnicos de acesso ao site: 90 dias.' },
 });
 

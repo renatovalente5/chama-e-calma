@@ -245,6 +245,7 @@ for (const p of catalogo.produtos) for (const f of p.fotos) if (!IMAGENS[f]) fal
   const termos = textoDe('/termos/index.html');
   const legais = [
     [!/em anexo/.test(termos), 'os Termos prometem um anexo que não vai'],
+    [!/durante 10 anos|guardadas 10 anos/.test(termos + textoDe('/privacidade/index.html')), 'diz que guarda as encomendas 10 anos, e o servidor apaga-as aos 400 dias (só as faturas ficam 10 anos)'],
     [/chega no máximo em 30 dias/.test(termos) && /chega no máximo em 30 dias/.test(textoDe('/ajuda/index.html')), 'falta a data-limite da entrega (Termos e Ajuda)'],
     [!morada || termos.split(MARCA.empresa.nome).length > 2, 'o formulário de desistência está sem o nome de quem vende'],
     [['CTT', 'Autoridade Tributária', 'manutenção do site e dos painéis', 'guardar as encomendas feitas no site'].every((x) => textoDe('/privacidade/index.html').includes(x)), 'a privacidade não diz todos os que recebem os dados'],
