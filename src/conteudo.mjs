@@ -257,7 +257,7 @@ ${identificacao()}
 ${comoSeFazAEncomenda()}
 <h2>3. Preços e pagamento</h2>
 <p>Os preços são finais, com os impostos aplicáveis incluídos. Os portes de cada forma de entrega aparecem no cesto, antes de pagar. Formas de pagamento: ${esc(pagamentosTexto())}. A encomenda fica confirmada com o pagamento.</p>
-<p>Desconto de quantidade: ${esc(descontosQuantidadeTexto())}, contadas todas as unidades da encomenda. ${esc(NAO_SE_SOMAM)}</p>
+<p>Desconto de quantidade: ${esc(descontosQuantidadeTexto())}, contadas todas as unidades da encomenda. Na primeira encomenda de cada cliente, o código ${esc(D.codigo)} dá ${D.percentagem}% sobre o valor das peças; os portes não contam. ${esc(NAO_SE_SOMAM)}</p>
 <h2>4. Prazos e entregas</h2>
 <p>As velas são feitas depois da encomenda. Até ${PZ.unidades} unidades, o envio ou a entrega é feito em até ${esc(PZ.ate)} depois do pagamento; com mais de ${PZ.unidades} unidades, a entrega prevista é em ${esc(PZ.mais)}. ${esc(PRAZO_MAXIMO)}</p>
 <ul>
