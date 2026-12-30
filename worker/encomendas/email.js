@@ -5,13 +5,14 @@
  * botão da lei sobre o pagamento (os testes procuram-na em todos os emails). O NIF do cliente nunca vai nos emails ao
  * cliente: só no da loja, que fatura.
  *
- * Cada momento é uma entrada de AVISOS. Quem a chama é o webhook da Stripe (paga, multibanco, reembolsada) e o painel
- * (paga, pronta, enviada, anulada). O «falhou» e o «expirou» não mandam nada (o §6 não os tem: a pessoa está no site,
- * e o «obrigado» diz que não se cobrou nada). avisar() manda e devolve o que aconteceu a cada destinatário
- * ({ em, cliente, loja }).
+ * Cada momento é uma entrada de AVISOS. Quem a chama é o webhook da Stripe (paga, multibanco, reembolsada,
+ * reembolso_falhou) e o painel (paga, pronta, enviada, anulada). O «falhou» e o «expirou» não mandam nada (o §6 não os
+ * tem: a pessoa está no site, e o «obrigado» diz que não se cobrou nada). avisar() manda e devolve o que aconteceu a
+ * cada destinatário ({ em, cliente, loja }).
  *
  * À loja (STORE_EMAIL, ou o empresa.email do loja.json) só vai o que lhe pede alguma coisa: a encomenda paga (fazer),
- * o pagamento que chega a uma anulada (devolvê-lo) e o reembolso feito.
+ * o pagamento que chega a uma anulada (devolvê-lo), o reembolso feito, e o que falhou (devolver o dinheiro de outra
+ * forma).
  *
  * ENDEREÇOS: o remetente é «Chama & Calma» <FROM_EMAIL>; ao cliente, o «Responder para» é a loja; à loja, o cliente (a
  * caixa da loja é um Gmail, de outro domínio que o remetente: a regra que manda para o Spam um email «de dentro» com
@@ -320,6 +321,20 @@ const AVISOS = {
         assunto: `Reembolso feito: ${enc.encomenda} — ${valor}`,
         titulo: 'Reembolso feito',
         cabecalho: `A Stripe devolveu ${valor} da encomenda ${enc.encomenda} ao cliente.`,
+        rodape: [pagamentoTexto(enc)],
+      }),
+    };
+  },
+  // Só à loja, com o contacto do cliente: ele ouve-o da Joyce, com o dinheiro devolvido de outra forma.
+  reembolso_falhou: (env, enc) => {
+    const falhado = ((enc.stripe || {}).reembolsos_falhados || []).at(-1);
+    const valor = eur(falhado ? falhado.valor_cents : enc.total_cents);
+    return {
+      cliente: null,
+      loja: emailLoja(env, enc, {
+        assunto: `O reembolso falhou: ${enc.encomenda} — ${valor}`,
+        titulo: 'O reembolso falhou',
+        cabecalho: `O reembolso de ${valor} da encomenda ${enc.encomenda} falhou, e o cliente não recebeu o dinheiro. É preciso devolvê-lo de outra forma, por exemplo por MB WAY.`,
         rodape: [pagamentoTexto(enc)],
       }),
     };

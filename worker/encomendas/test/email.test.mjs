@@ -38,6 +38,8 @@ function paraMomento(momento, base = ENC) {
   const e = clone(base);
   e.estado = momento === 'multibanco' ? 'pendente' : momento;
   if (momento === 'pronta') { e.entrega = 'mao'; e.entrega_nome = 'Entrega em mão'; e.portes_cents = 350; e.total_cents = 6697 - 335 + 350; }
+  // dois reembolsos que falharam: o email é o do último
+  if (momento === 'reembolso_falhou') { e.estado = 'reembolsada'; e.stripe.reembolsos_falhados = [{ id: 're_1', valor_cents: 1000 }, { id: 're_2', valor_cents: 1250 }]; }
   if (momento === 'multibanco') { e.stripe = { session_id: 'cs_1', payment_intent: 'pi_1', multibanco: { ...MB_EMAIL } }; e.historico = e.historico.slice(0, 1); }
   return e;
 }
@@ -48,14 +50,15 @@ const todas = () => MOMENTOS.flatMap((momento) => {
 });
 const so = (s) => String(s).replace(/\s+/g, ' ').trim();
 
-test('os momentos do §6: paga, multibanco, pronta, enviada, anulada e reembolsada (o «falhou» e o «expirou» não mandam nada)', () => {
-  assert.deepEqual([...MOMENTOS].sort(), ['anulada', 'multibanco', 'paga', 'pronta', 'reembolsada', 'enviada'].sort());
+test('os momentos do §6: paga, multibanco, pronta, enviada, anulada, reembolsada e reembolso_falhou (o «falhou» e o «expirou» não mandam nada)', () => {
+  assert.deepEqual([...MOMENTOS].sort(), ['anulada', 'multibanco', 'paga', 'pronta', 'reembolsada', 'reembolso_falhou', 'enviada'].sort());
   for (const momento of ['falhou', 'expirou', 'entregue', 'pendente']) assert.deepEqual(mensagens(env, momento, paraMomento(momento)), { cliente: null, loja: null }, momento);
 });
 
 test('cada email ao cliente: o número no assunto, a saudação, o logótipo, o número e a data, o botão, o contacto, a assinatura e o rodapé', () => {
   for (const momento of MOMENTOS) {
     const { cliente } = mensagens(env, momento, paraMomento(momento), EXTRAS);
+    if (momento === 'reembolso_falhou') { assert.equal(cliente, null, 'só à loja: o cliente ouve-o da Joyce'); continue; }
     assert.ok(cliente, momento);
     const { assunto, texto, html } = cliente;
     assert.ok(assunto.includes('CC-20261207-7K2Q9M'), `${momento}: o assunto leva o número`);
@@ -87,6 +90,7 @@ test('o texto e o HTML dizem os mesmos factos (as velas, as escolhas, os valores
     enviada: { cliente: ['A sua encomenda seguiu pelos CTT para Rua das Flores, 10, 2.º Esq., 2735-000 Agualva-Cacém.', NOTA] },
     anulada: { cliente: ['A sua encomenda foi anulada. Como já estava paga, vou devolver-lhe o valor e mando-lhe um email quando estiver feito.', NOTA] },
     reembolsada: { cliente: ['Devolvi 69,52 € ao meio de pagamento que usou. O banco pode demorar alguns dias a mostrá-lo.'], loja: ['A Stripe devolveu 69,52 € da encomenda CC-20261207-7K2Q9M ao cliente.'] },
+    reembolso_falhou: { loja: ['O reembolso de 12,50 € da encomenda CC-20261207-7K2Q9M falhou, e o cliente não recebeu o dinheiro. É preciso devolvê-lo de outra forma, por exemplo por MB WAY.', '912 345 678', 'ana.sousa@exemplo.pt', 'Pagamento: MB WAY · Stripe: pi_1'] },
   };
   let conferidos = 0;
   for (const m of todas()) {

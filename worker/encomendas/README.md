@@ -17,7 +17,7 @@ os cupões, os avisos de stock, o modo «encomenda» e as contas de cliente.
 - `GET /encomenda?e=&c=` (ou `?s=<sessão>`): o que a página «obrigado» mostra, sem dados pessoais, e a referência
   Multibanco, se houver.
 - `POST /encomenda/desistir`: o cliente fecha a encomenda por pagar; a página da Stripe fecha-se e o código fica livre.
-- `POST /stripe/webhook`: os 6 eventos do contrato, com a assinatura conferida e a idempotência por evento. Um evento
+- `POST /stripe/webhook`: os 7 eventos do contrato, com a assinatura conferida e a idempotência por evento. Um evento
   atrasado nunca rebaixa uma encomenda; pago depois de anulada só avisa a loja. Se um email falhar, responde 500 e a
   Stripe volta a entregar; só se repete o email que falhou.
 - `/painel/…` (`Authorization: Bearer <PAINEL_SEGREDO>`): a saúde, a lista, a ficha, mudar o estado, as notas e o
@@ -91,7 +91,7 @@ $WR secret put STORE_EMAIL           --config $CFG --env ensaio < $S/EMAIL_ENSAI
 1. Stripe, na conta da loja e no modo de teste:
    - formas de pagamento só cartão (com Apple Pay e Google Pay), MB WAY e Multibanco;
    - os recibos e as instruções do Multibanco desligados (os emails são deste Worker) e a língua pt-PT;
-   - a chave restrita e o webhook `/stripe/webhook` com os 6 eventos, numa versão `dahlia` (o Worker fixa
+   - a chave restrita e o webhook `/stripe/webhook` com os 7 eventos, numa versão `dahlia` (o Worker fixa
      `2026-07-29.dahlia`).
 2. Os segredos acima, nos dois ambientes.
 3. O Email Sending da Cloudflare para `chamaecalma.pt`, com o remetente `encomendas@chamaecalma.pt`.
@@ -119,8 +119,12 @@ O que o contrato não dizia, decidido pelo lado mais seguro:
   (a Stripe volta a tentar), depois 200.
 - O resultado dos emails grava-se mesmo quando falham, para a reentrega repetir só o que falhou. Um reembolso total
   volta a mandar o email se ele tinha falhado.
+- **Um reembolso que falha.** Logo ao pedir (sem saldo na Stripe, que com levantamentos diários acontece): 409 com a
+  razão, e pode pedir-se outra vez. Depois de pedido (`refund.failed`, às vezes semanas mais tarde): a Stripe não o
+  repete, o dinheiro fica com a loja, e é ela que o devolve de outra forma; o histórico, o painel e um email dizem-lho.
+  O estado não anda para trás.
 - O `GET /encomenda` não mostra a referência Multibanco quando a sessão já diz paga.
 - A ligação `tel:` usa os algarismos como foram escritos (sem +351).
 - A chave da Stripe confere-se antes de ler o `loja.json`.
 - A encomenda leva, além do §4: `entrega_nome`, `prazo`, `empresa`, `termos.aceites_em`, `stripe.multibanco`,
-  `stripe.reembolsado_cents`, `stripe.reembolso` e `avisos`.
+  `stripe.reembolsado_cents`, `stripe.reembolso`, `stripe.reembolsos_recusados`, `stripe.reembolsos_falhados` e `avisos`.
