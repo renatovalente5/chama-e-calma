@@ -237,6 +237,11 @@ São as rotas da Franja Kids (§5 de lá), sem as dos cupões nem as dos avisos:
     nas encomendas de antes de 25 dez 2026.
   - O `q` procura no id, no nome, no email e no telefone, sem acentos nem maiúsculas.
 - `GET /painel/encomendas/<id>` → a encomenda inteira;
+- `GET /painel/exportar?cursor=` → `{ encomendas: [inteiras…], cursor }`: todas, para o ficheiro que a loja descarrega no painel;
+  - Vêm 40 de cada vez, pela ordem do número, cada uma como está nesse momento. Pede-se outra vez com o `cursor` que veio,
+    até ele vir `null`.
+  - Se uma não se conseguir ler, falha o pedido inteiro: não sai um ficheiro com encomendas a menos.
+  - A lista do KV atrasa-se até um minuto, e uma encomenda acabada de fazer pode ainda não vir.
 - `POST /painel/encomendas/<id>/estado` `{ estado, nota?, por, avisar? }` → a encomenda depois de mudar.
   - Manda ao cliente o email que a transição pede (§6). Com `avisar: false`, não manda.
   - Se a encomenda mudou entretanto, responde 409 «A encomenda mudou entretanto: está «…».».
