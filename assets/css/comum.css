@@ -307,9 +307,11 @@ input, select, textarea { font-size: 16px !important; }
 .encomenda__aviso { display: flex; gap: 10px; font-size: .875rem; color: var(--tinta-2); }
 .encomenda__aviso a, .encomenda__legal a { color: var(--tinta); }
 .encomenda__legal { font-size: .85rem; color: var(--tinta-2); text-align: center; }
-/* o Worker recusou o pedido (junto do botão), e quem voltou da Stripe sem pagar (por cima de tudo) */
+/* o Worker recusou o pedido (junto do botão), e quem voltou da Stripe sem pagar (por cima de tudo, ou junto do botão se
+   foi aí que voltou) */
 .encomenda__erro { color: #9a2018; font-size: .925rem; line-height: 1.45; }
 .encomenda__voltou { margin: 0 0 28px; padding: 14px 18px; border-radius: var(--raio-campo); background: var(--suave); border-left: 3px solid var(--marca); line-height: 1.5; }
+.encomenda__resumo .encomenda__voltou { margin: 0; background: var(--superficie); font-size: .95rem; scroll-margin-bottom: 20px; }
 
 /* ——— o obrigado (depois da página de pagamento) ——— */
 .obrigado { display: grid; gap: 16px; max-width: 640px; padding-top: clamp(28px, 5vw, 56px); }

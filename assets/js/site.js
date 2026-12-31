@@ -405,8 +405,10 @@ try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({
       };
       botao.disabled = true;
       botaoTexto.textContent = 'A abrir o pagamento…';
+      avisoPagamento.hidden = true;
       var estadoHttp = 0;
-      fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) })
+      fecharAMeio()
+        .then(function () { return fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) }); })
         .then(function (r) { estadoHttp = r.status; return r.json().catch(function () { return {}; }); })
         .then(function (j) {
           if (estadoHttp === 200 && j.url) {
@@ -451,30 +453,59 @@ try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({
         });
     });
 
+    /* A encomenda que ficou a meio na página do pagamento fecha-se e fica sem efeito (POST /encomenda/desistir, sem
+       emails). `a`: o número e a chave que o «Voltar» da Stripe traz; sem eles, a que ficou guardada neste separador.
+       → '' (não havia nenhuma); 'fechada'; ou 'aberta', sem resposta ou se a página da Stripe não se fechou: não se sabe se
+       ficou paga, e guarda-se para tentar outra vez ao pagar. Se afinal ficou feita (pagou nesse instante, ou o Multibanco
+       já deu a referência), vai para o obrigado. Enquanto não se fecha, prende o código da primeira encomenda: por isso
+       a encomenda nova espera por esta resposta. */
+    var aFechar = null;
+    var fecharAMeio = function (a) {
+      a = a || separador.ler(PAGAMENTO);
+      if (aFechar || !API || !a || !a.e || !a.c) return aFechar || Promise.resolve('');
+      aFechar = fetch(API + '/encomenda/desistir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e: a.e, c: a.c }), keepalive: true })
+        .then(function (r) { return r.ok ? r.json() : r.status === 404 ? {} : null; })
+        .catch(function () { return null; })
+        .then(function (j) {
+          aFechar = null;
+          var ficouFeita = j && (j.feita === true || PAGAS.indexOf(j.estado) >= 0);
+          if (!j || (j.estado === 'pendente' && !ficouFeita)) { separador.gravar(PAGAMENTO, { e: a.e, c: a.c }); return 'aberta'; }
+          separador.largar(PAGAMENTO);
+          if (!ficouFeita) return 'fechada';
+          location.replace(BASE + '/encomenda/obrigado/?e=' + enc(a.e) + '&c=' + enc(a.c) + (typeof j.s === 'string' ? '&s=' + enc(j.s) : ''));
+          return new Promise(function () {});  // a página vai sair: não há mais nada a fazer nela
+        });
+      return aFechar;
+    };
+    /* O aviso a quem voltou sem pagar vê-se onde a pessoa está: no topo; ou, se voltou com a seta do browser ao pé do botão
+       de pagar, por cima dele (com o resumo ao lado, preso ao ecrã, no princípio do resumo: numa janela baixa, o fundo dele
+       não se vê). No iPhone, a página volta ao topo e só uns 100 ms depois desce para onde estava: antes de 300 ms não
+       se sabe. */
+    var topoDoAviso = avisoPagamento.nextElementSibling, resumo = erroEnvio.parentNode;
+    var dizerVolta = function (t, chegou) {
+      setTimeout(function () {
+        if (botao.disabled) return;  // já carregou outra vez em pagar
+        var noTopo = E.getBoundingClientRect().top >= (parseFloat(getComputedStyle(H).scrollPaddingTop) || 0);
+        var antesDe = noTopo ? topoDoAviso : getComputedStyle(resumo).position === 'sticky' ? resumo.firstElementChild : erroEnvio;
+        antesDe.parentNode.insertBefore(avisoPagamento, antesDe);
+        avisoPagamento.textContent = t;
+        avisoPagamento.hidden = false;
+        avisoPagamento.scrollIntoView({ block: 'nearest' });
+      }, Math.max(0, 300 - (Date.now() - chegou)));
+    };
     /* De volta da Stripe sem pagar: o «Voltar» da página dela traz o número e a chave (?cancelado=&c=); o «voltar» do
-       browser não traz nada, mas a encomenda ficou guardada neste separador. Nos dois casos, a página da Stripe fecha-se
-       e a encomenda fica sem efeito (POST /encomenda/desistir, sem emails). Se afinal ficou feita (pagou nesse instante,
-       ou o Multibanco já deu a referência), vai para o obrigado. */
+       browser não traz nada, mas a encomenda ficou guardada neste separador. */
     var deVoltaDaStripe = function () {
+      var chegou = Date.now();
       var q = new URLSearchParams(location.search);
       var pelaMorada = q.get('cancelado') && q.get('c') ? { e: q.get('cancelado'), c: q.get('c') } : null;
       var pendente = pelaMorada || separador.ler(PAGAMENTO);
       if (q.has('cancelado')) history.replaceState(null, '', location.pathname);  // a chave não fica na barra
-      separador.largar(PAGAMENTO);
       if (!pendente && !q.has('cancelado')) return false;
-      var naoConcluido = function () {
-        avisoPagamento.textContent = 'O pagamento não se concluiu e não se cobrou nada. Os seus dados estão aqui: confirme e carregue outra vez em «Encomendar e pagar».';
-        avisoPagamento.hidden = false;
-      };
-      if (pendente && pendente.e && pendente.c && API) {
-        fetch(API + '/encomenda/desistir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e: pendente.e, c: pendente.c }), keepalive: true })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (j) {
-            if (j && (j.feita === true || PAGAS.indexOf(j.estado) >= 0)) location.replace(BASE + '/encomenda/obrigado/?e=' + enc(pendente.e) + '&c=' + enc(pendente.c) + (typeof j.s === 'string' ? '&s=' + enc(j.s) : ''));
-            else naoConcluido();
-          })
-          .catch(naoConcluido);
-      } else naoConcluido();
+      fecharAMeio(pelaMorada).then(function (ficou) {
+        dizerVolta(ficou === 'fechada' ? 'O pagamento não se concluiu e não se cobrou nada. Os seus dados estão aqui: confirme e carregue outra vez em «Encomendar e pagar».'
+          : 'Não consegui ver se o pagamento ficou feito. Se pagou, recebe um email com o resumo. Se não, tente outra vez daqui a pouco.', chegou);
+      });
       var dados = separador.ler(DADOS);
       if (!dados || typeof dados !== 'object') return false;
       GUARDADOS.forEach(function (k) { if (typeof dados[k] === 'string' && E.elements[k]) E.elements[k].value = dados[k]; });

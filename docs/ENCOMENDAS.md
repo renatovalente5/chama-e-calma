@@ -137,6 +137,10 @@ mesmos estados e as mesmas respostas:
   responde `{ estado, feita: true, s }`;
 - sem a chave certa, 404.
 
+O site espera por esta resposta antes de abrir outra encomenda (a que ficou a meio prende o código de desconto) e diz o que
+aconteceu onde a pessoa está: no topo, ou por cima do botão de pagar. Sem resposta (ou `pendente`), não diz que não se
+cobrou nada e tenta outra vez ao pagar. A prova, no browser: `node scripts/testar-voltar.mjs`.
+
 **CORS e travão:**
 - CORS só para as origens de `ALLOWED_ORIGINS`: `https://chamaecalma.pt` no Worker a sério, e
   `http://127.0.0.1:8985` no de ensaio.
