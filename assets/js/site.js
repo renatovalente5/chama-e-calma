@@ -486,10 +486,11 @@ try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({
       setTimeout(function () {
         if (botao.disabled) return;  // já carregou outra vez em pagar
         var noTopo = E.getBoundingClientRect().top >= (parseFloat(getComputedStyle(H).scrollPaddingTop) || 0);
-        var antesDe = noTopo ? topoDoAviso : getComputedStyle(resumo).position === 'sticky' ? resumo.firstElementChild : erroEnvio;
-        antesDe.parentNode.insertBefore(avisoPagamento, antesDe);
+        var sitio = noTopo ? topoDoAviso : getComputedStyle(resumo).position === 'sticky' ? resumo.firstElementChild : erroEnvio;
+        sitio.parentNode.insertBefore(avisoPagamento, sitio);
         avisoPagamento.textContent = t;
         avisoPagamento.hidden = false;
+        if (sitio === erroEnvio) botao.scrollIntoView({ block: 'nearest' });  // o aviso empurra-o para baixo: veem-se os dois
         avisoPagamento.scrollIntoView({ block: 'nearest' });
       }, Math.max(0, 300 - (Date.now() - chegou)));
     };

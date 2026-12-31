@@ -311,7 +311,8 @@ input, select, textarea { font-size: 16px !important; }
    foi aí que voltou) */
 .encomenda__erro { color: #9a2018; font-size: .925rem; line-height: 1.45; }
 .encomenda__voltou { margin: 0 0 28px; padding: 14px 18px; border-radius: var(--raio-campo); background: var(--suave); border-left: 3px solid var(--marca); line-height: 1.5; }
-.encomenda__resumo .encomenda__voltou { margin: 0; background: var(--superficie); font-size: .95rem; scroll-margin-bottom: 20px; }
+.encomenda__resumo .encomenda__voltou { margin: 0; background: var(--superficie); font-size: .95rem; }
+.encomenda__voltou, [data-encomenda-botao] { scroll-margin-bottom: 20px; }
 
 /* ——— o obrigado (depois da página de pagamento) ——— */
 .obrigado { display: grid; gap: 16px; max-width: 640px; padding-top: clamp(28px, 5vw, 56px); }

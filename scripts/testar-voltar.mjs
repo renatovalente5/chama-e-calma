@@ -111,9 +111,9 @@ async function provar(motor) {
       await page.waitForURL(/\/stripe$/);
     };
     /* A seta do Safari do iPhone: a página volta da memória tal como ficou, ao topo, e só 100 ms depois desce para onde estava. */
-    const setaDoIphone = async ({ botaoNoFundo = false } = {}) => {
+    const setaDoIphone = async ({ botaoNoFundo = false, outraVez = false } = {}) => {
       w.checkout = `${site.replace('127.0.0.1', 'localhost')}/fica`;
-      await abrir();
+      if (outraVez) await LOJA.antesDePagar(page); else await abrir();
       if (botaoNoFundo) await page.evaluate((s) => scrollBy({ top: document.querySelector(s).getBoundingClientRect().bottom + 4 - innerHeight, behavior: 'instant' }), LOJA.botao);
       await page.click(LOJA.botao);
       await page.waitForFunction((k) => sessionStorage.getItem(k), LOJA.separador);
@@ -163,7 +163,15 @@ async function provar(motor) {
   caso('a seta do browser', async ({ page, nome }) => { await page.goBack(); await vesse(page, nome, LOJA.naoSeCobrou, { junto: 'talvez' }); });
   caso('a seta do browser, num computador', async ({ page, nome }) => { await page.goBack(); await vesse(page, nome, LOJA.naoSeCobrou, { junto: false }); }, { largura: 1280, altura: 640 });
   caso('a seta do iPhone', async ({ page, setaDoIphone, nome }) => { await setaDoIphone(); await vesse(page, nome, LOJA.naoSeCobrou, { junto: true }); }, { previa: false });
-  caso('a seta do iPhone, com o botão mesmo no fundo do ecrã', async ({ page, setaDoIphone, nome }) => { await setaDoIphone({ botaoNoFundo: true }); await vesse(page, nome, LOJA.naoSeCobrou, { junto: false }); }, { previa: false });
+  caso('a seta do iPhone, com o botão mesmo no fundo do ecrã', async ({ page, setaDoIphone, nome }) => { await setaDoIphone({ botaoNoFundo: true }); await vesse(page, nome, LOJA.naoSeCobrou, { junto: true }); }, { previa: false });
+  for (const [onde, tamanho, junto] of [['no telemóvel', {}, true], ['num computador', { largura: 1280, altura: 640 }, false]]) {
+    caso(`voltar duas vezes, ${onde}`, async ({ page, setaDoIphone, nome }) => {
+      await setaDoIphone();
+      await vesse(page, nome, LOJA.naoSeCobrou, { junto });
+      await setaDoIphone({ outraVez: true });
+      await vesse(page, `${nome}, a segunda`, LOJA.naoSeCobrou, { junto });
+    }, { previa: false, ...tamanho });
+  }
   caso('a seta do iPhone, com a resposta logo', async ({ page, setaDoIphone, w, nome }) => { w.demora = 0; await setaDoIphone(); await vesse(page, nome, LOJA.naoSeCobrou, { junto: true }); }, { previa: false });
   caso('carregar logo outra vez em pagar', async ({ page, pagar, pedidosDe }) => {
     await page.goBack();
