@@ -479,33 +479,40 @@ try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({
     };
     /* O aviso a quem voltou sem pagar vê-se onde a pessoa está: no topo; ou, se voltou com a seta do browser ao pé do botão
        de pagar, por cima dele (com o resumo ao lado, preso ao ecrã, no princípio do resumo: numa janela baixa, o fundo dele
-       não se vê). No iPhone, a página volta ao topo e só uns 100 ms depois desce para onde estava: antes de 300 ms não
-       se sabe. */
+       não se vê). Só se sabe onde ela está com a página parada: no iPhone, a que vem da memória volta ao topo e só uns 100 ms
+       depois desce para onde estava; a que se abre de novo só lá volta quando acaba de carregar. No máximo, espera-se 6
+       segundos. */
+    var parada = function () {
+      return new Promise(function (ok) {
+        var quieta = function () { setTimeout(ok, 300); };
+        if (document.readyState === 'complete') { quieta(); return; }
+        window.addEventListener('load', quieta, { once: true });
+        setTimeout(ok, 6000);
+      });
+    };
     var topoDoAviso = avisoPagamento.nextElementSibling, resumo = erroEnvio.parentNode;
-    var dizerVolta = function (t, chegou) {
-      setTimeout(function () {
-        if (botao.disabled) return;  // já carregou outra vez em pagar
-        var noTopo = E.getBoundingClientRect().top >= (parseFloat(getComputedStyle(H).scrollPaddingTop) || 0);
-        var sitio = noTopo ? topoDoAviso : getComputedStyle(resumo).position === 'sticky' ? resumo.firstElementChild : erroEnvio;
-        sitio.parentNode.insertBefore(avisoPagamento, sitio);
-        avisoPagamento.textContent = t;
-        avisoPagamento.hidden = false;
-        if (sitio === erroEnvio) botao.scrollIntoView({ block: 'nearest' });  // o aviso empurra-o para baixo: veem-se os dois
-        avisoPagamento.scrollIntoView({ block: 'nearest' });
-      }, Math.max(0, 300 - (Date.now() - chegou)));
+    var dizerVolta = function (t) {
+      if (botao.disabled) return;  // já carregou outra vez em pagar
+      var noTopo = E.getBoundingClientRect().top >= (parseFloat(getComputedStyle(H).scrollPaddingTop) || 0);
+      var sitio = noTopo ? topoDoAviso : getComputedStyle(resumo).position === 'sticky' ? resumo.firstElementChild : erroEnvio;
+      sitio.parentNode.insertBefore(avisoPagamento, sitio);
+      avisoPagamento.textContent = t;
+      avisoPagamento.hidden = false;
+      if (sitio === erroEnvio) botao.scrollIntoView({ block: 'nearest' });  // o aviso empurra-o para baixo: veem-se os dois
+      avisoPagamento.scrollIntoView({ block: 'nearest' });
     };
     /* De volta da Stripe sem pagar: o «Voltar» da página dela traz o número e a chave (?cancelado=&c=); o «voltar» do
        browser não traz nada, mas a encomenda ficou guardada neste separador. */
     var deVoltaDaStripe = function () {
-      var chegou = Date.now();
+      var quieta = parada();
       var q = new URLSearchParams(location.search);
       var pelaMorada = q.get('cancelado') && q.get('c') ? { e: q.get('cancelado'), c: q.get('c') } : null;
       var pendente = pelaMorada || separador.ler(PAGAMENTO);
       if (q.has('cancelado')) history.replaceState(null, '', location.pathname);  // a chave não fica na barra
       if (!pendente && !q.has('cancelado')) return false;
-      fecharAMeio(pelaMorada).then(function (ficou) {
-        dizerVolta(ficou === 'fechada' ? 'O pagamento não se concluiu e não se cobrou nada. Os seus dados estão aqui: confirme e carregue outra vez em «Encomendar e pagar».'
-          : 'Não consegui ver se o pagamento ficou feito. Se pagou, recebe um email com o resumo. Se não, tente outra vez daqui a pouco.', chegou);
+      Promise.all([fecharAMeio(pelaMorada), quieta]).then(function (r) {
+        dizerVolta(r[0] === 'fechada' ? 'O pagamento não se concluiu e não se cobrou nada. Os seus dados estão aqui: confirme e carregue outra vez em «Encomendar e pagar».'
+          : 'Não consegui ver se o pagamento ficou feito. Se pagou, recebe um email com o resumo. Se não, tente outra vez daqui a pouco.');
       });
       var dados = separador.ler(DADOS);
       if (!dados || typeof dados !== 'object') return false;
